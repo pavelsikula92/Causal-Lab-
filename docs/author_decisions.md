@@ -1307,3 +1307,34 @@ points, corrected in draft 1:
 - Smoke run (--quick): I1 5.8e-15, I2 max |z| 3.43, I3 OK, I4 χ²/12 = 443. It decides nothing.
 - The full run is on the author's PC with the workers of his choice: about 3 GB per worker at N_exp = 8000, about 10 h
   on 10 workers. An interrupted run continues from its cache (results/Q_quantum/Q.1c/cache).
+
+## 52. The order of work: the speed-up is verified first; the main line to gravity; side tests deferred (29 Nov, 21:14)
+
+**What led here.** The author (20:38): the laboratory follows the tests already planned and drops what is not needed;
+the goal is gravity and everything that joins the micro and the macro reality, including the technical question
+whether the substrate can be acted on (not only through mass and energy). Claude proposed a main line and a list of
+deferred tests (21:0x).
+
+**The author (21:14):** "Replikaci q1c bude již s rychlejší metodou po 1.testech. S pořadím i vedlejších testů
+souhlasím. První bude verifikace zrychlení testů."
+
+**Order of the main line.**
+1. Verification of the speed-up (diag/perf_q.py: --bench algo, threads, gpu): the faster methods must give the same
+   values as the SVD before they are used.
+2. Q.1c: the running seed-0 run is finished and evaluated as frozen (decision 51). The replication with seed 1 runs
+   with the faster method, after step 1 has passed. The faster method enters as a new revision of the test file with
+   its own hash; the card, its numbers and its criteria do not change.
+3. The ε = 20 patch with D2d rev 4, then the card F6.8j (two-part cusp term).
+4. Q.4: does the cusp term γ^{11/7} survive in the quantum sum over rays (depends on Q.1 and F6.8j only).
+5. F6.12: β, the second order of the field equation.
+6. F8.1 and F8.7: the far-field law of a point mass and the solar system (γ, β, η); the first confrontation with data.
+7. F3.14a: revision of the drift tolerance and replication (inertia of a locked causal defect).
+
+**Deferred (not dropped; nothing is deleted):** Q.2 and Q.3 (Q.4 does not depend on them; decision "C, poté A" stays,
+only its timing moves after the main line), Q.1b, Q.5, Q.6 with H4, F8.A1, F6.8i (ε ≥ 4π²), F6.8d (stays not closed
+as a physical failure, decision 33), and the tests of H3 (the √T blur after Ramos et al., test 2), which are revisited
+after the F6.8j result.
+
+**Not taken up:** the literature leads of 29 Nov (the link-based propagator of Hinrichsen and Kastrati,
+arXiv:2604.24812, as a test of its own). Mathur and Surya (arXiv:1906.07952) are used only when the Q.1c result is
+discussed, not as a new test.
