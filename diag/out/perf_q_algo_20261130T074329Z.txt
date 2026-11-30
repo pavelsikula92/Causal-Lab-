@@ -1,0 +1,11 @@
+perf_q algo: Re Q at 4 probe points (6 pairs + 4 diagonal), error against the SVD in units of 1/4; times in s (mean over 3 orders, error = max over them)
+  N 1000: K_R solve 0.2  solve_triangular 0.1  (max diff 0.0e+00)
+    |Delta| SVD 0.2   eigh(Delta^T Delta) 0.1  err 3.2e-09
+    eigh refined (singular values |Delta e_i|) 0.1  err 1.1e-12
+  N 4000: K_R solve 1.1  solve_triangular 0.3  (max diff 0.0e+00)
+    |Delta| SVD 11.9   eigh(Delta^T Delta) 3.7  err 2.0e-10
+    eigh refined (singular values |Delta e_i|) 4.2  err 5.6e-11
+  N 8000: K_R solve 5.2  solve_triangular 2.0  (max diff 0.0e+00)
+    |Delta| SVD 99.4   eigh(Delta^T Delta) 32.4  err 8.1e-10
+    eigh refined (singular values |Delta e_i|) 37.2  err 5.4e-11
+total 600 s; cpu_count 16

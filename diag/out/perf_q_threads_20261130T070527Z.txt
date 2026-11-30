@@ -1,0 +1,6 @@
+perf_q threads: N 4000, the |Delta| step (svd), 16 realisations per configuration
+  8 processes x 1 threads: wall 185 s, 312 realisations per hour (one realisation 88 s; BLAS threads seen None)
+  4 processes x 2 threads: wall 181 s, 317 realisations per hour (one realisation 44 s; BLAS threads seen None)
+  2 processes x 4 threads: wall 178 s, 323 realisations per hour (one realisation 22 s; BLAS threads seen None)
+  1 processes x 8 threads: wall 203 s, 283 realisations per hour (one realisation 12 s; BLAS threads seen None)
+total 748 s; cpu_count 16

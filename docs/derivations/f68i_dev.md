@@ -804,3 +804,54 @@ per-decade needle of f68i_d2d, at (p_c, θ_c):
   the upturn stays below the fitted range.
 - The status of §7.2 item 2 becomes: exponent 11/7 to 0.04 % (1.5707), coefficient to 0.03 % at γ = 6.25e-5 (with N′₀),
   approached monotonically.
+
+### 7.4 D2d revision 4: both ε at four γ, and p_c refined (28–30 Nov; f68i_d2d revision 4, md5 32ccc4d4)
+
+**Runs (author's PC, 6 workers, the 30-row patch, γ = 0.004, 0.001, 0.00025, 6.25e-5):**
+- ε 12: record diag/out/f68i_d2d_20261128T132843Z (21 120 s);
+- ε 20: record diag/out/f68i_d2d_20261130T131208Z (19 443 s).
+- Symmetry phases agree to 4e-8 relative at both ε.
+
+| ε | γ | 0.004 | 0.001 | 0.00025 | 0.0000625 |
+|---|---|---|---|---|---|
+| 12 | Q / normal form, recorded | 0.99322 | 1.00065 | 1.00357 | 1.00464 |
+| 12 | local exponent (to the next γ) | 1.5661 | 1.5693 | 1.5707 | |
+| 20 | Q / normal form, recorded | 1.00235 | 1.00309 | 1.00317 | 1.00322 |
+| 20 | local exponent (to the next γ) | 1.5709 | 1.5713 | 1.5714 | |
+
+- The exponent tends to 11/7 = 1.57143 at both ε. At ε 20 it is reached to 4 digits at the last step.
+- With the N′₀ factors of §7.3 (1.0050 / 1.0022), Q/nf would tend to about 1.0003 at ε 12 and 1.0010 at ε 20. The
+  0.1 % at ε 20 is constant in γ, so it sits in Ψ(20), not in the γ law.
+
+**p_c refined together with N′₀ (diag/f68i_d2d_pc.py, record diag/out/f68i_d2d_pc_20261130T135209Z; Claude's
+container, 291 s).** The upturn of N′(q) at small q (§7.3) is the offset of p_c:
+- On a grid p = p_c + dp, N′ is linear in dp at each q (to 2e-6 at ε 12, 1.5e-5 at ε 20 over dp −2e-6 … +4e-6).
+- The point dp* at which N′(q) is regular down to q = 6.9e-4 (fit N′₀ + a q^b over the whole grid, residual ≤ 3e-6):
+
+| ε | p_c (CUSPS) | p_c* | N′₀ | b | N′ of the records | Ψ factor (N′_code/N′₀)^{9/7} |
+|---|---|---|---|---|---|---|
+| 12 | 2.449046 | 2.449047219 (+1.22e-6) | 1.191493 ± 1e-6 | 0.982 | 1.1963 | 1.00519 |
+| 20 | 4.3813227 | 4.381324837 (+2.14e-6) | 1.323544 ± 1e-6 | 0.983 | 1.3264 | 1.00278 |
+
+- The fit on q ≥ 0.0055 or q ≥ 0.0011 gives the same N′₀ within 5e-6.
+- The correction is linear in q (b ≈ 0.98), i.e. ∝ c^{1/2}.
+- §7.3 extrapolated at the old p_c, through the onset of the upturn, and overestimated N′₀ (by 1.6e-4 at ε 12, 6e-4
+  at ε 20).
+- Ψ(12) = 0.12060, Ψ(20) = 0.06459.
+
+**Corrected ratios** (Q/nf divided by the factor):
+
+| ε | 0.004 | 0.001 | 0.00025 | 0.0000625 | limit (geometric steps) |
+|---|---|---|---|---|---|
+| 12 | 0.98809 | 0.99548 | 0.99839 | 0.99945 | ≈ 1.0001 |
+| 20 | 0.99957 | 1.00031 | 1.00039 | 1.00044 | ≈ 1.0005 |
+
+**Status of the cusp term after D2d.**
+- Exponent: 11/7 at both ε (1.5707 and 1.5714 at the last step).
+- Coefficient: C Ψ, with C not fitted and Ψ from the refined cusp constants, is reproduced to about 0.01 % at ε 12
+  and 0.05 % at ε 20.
+- The remaining 0.05 % at ε 20 is not attributed. Candidates:
+  - σ′ and τ′ of §6.5, taken at finite q and not re-examined;
+  - the patch, centred on the old p_c (a shift of 1e-6 moved Q/nf by 4e-5 at ε 12, §7.3).
+- For the card: the cusp constants are taken at p_c* with N′ in the limit q → 0 (this section). The tolerance of the
+  coefficient must cover the 0.05 % and the γ-convergence at the smallest γ used.
