@@ -1338,3 +1338,22 @@ after the F6.8j result.
 **Not taken up:** the literature leads of 29 Nov (the link-based propagator of Hinrichsen and Kastrati,
 arXiv:2604.24812, as a test of its own). Mathur and Surya (arXiv:1906.07952) are used only when the Q.1c result is
 discussed, not as a new test.
+
+## 53. Q.1c revision 2 noted on the card; the replication later; the main line continues (30 Nov, 08:47)
+
+**What led here.** Q.1c seed 0 ended FAILED (30 Nov 04:27 UTC; the bias at m = 10 deviant, p 0.00085). The performance
+tests (diag/perf_q.py rev 3) showed:
+- the BLAS thread split does not change the throughput;
+- the triangular solve for K_R is bitwise equal to the general solve;
+- eigh of ΔᵀΔ with the singular values recomputed as |Δe_i| agrees with the SVD within 5.4e-11 (units of ¼) at
+  N_exp 8000 and is 2.7x faster.
+
+Claude wrote revision 2 of the Q.1c test file (decision 52) and asked whether the frozen card, which names the SVD,
+gets a note.
+
+**The author (08:47):** "Ano přidej poznámku a replikaci provedem později, pokračoval bych dle seznamu"
+- The card docs/quantum/Q1c_card_draft.md gets a note on revision 2 and its verification. No number, band or
+  tolerance changes.
+- The replication of Q.1c (seed 1, revision 2) is postponed. The verdict of seed 0 stands unreplicated.
+- The work continues by the order of decision 52: next the ε = 20 patch with D2d rev 4.
+- GPU (CuPy) is skipped.

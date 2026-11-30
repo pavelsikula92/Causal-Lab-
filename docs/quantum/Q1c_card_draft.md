@@ -31,6 +31,21 @@ Then Re K_F = (K_R + K_A)/2, whose mean is exact (Q.1). The content of the card 
 |Δ| = (ΔᵀΔ)^{1/2}, so Re Q = |Δ|/2. |Δ| is computed as VSVᵀ from the singular value decomposition of Δ. This
 identity is checked as an instrument (I1).
 
+**Note, revision 2 of the test file (30 Nov 2026, decisions 52 and 53).** The computation changes, the quantities
+do not. Revision 2 (sha256 d4db20cc…, LF md5 9b8a4991) computes:
+- K_R by a triangular solve (1 − abC is unit upper triangular in the order of u), bitwise equal to the general solve;
+- |Δ| = E S Eᵀ, with E the eigenvectors of ΔᵀΔ and each singular value recomputed as |Δe_i| (no square root of an
+  eigenvalue), only at the rows of the probe points;
+- I1 against the method in use.
+
+Verification against the SVD of revision 1:
+- diag/out/perf_q_algo_20261130T074329Z.txt, author's PC: max difference 5.4e-11 in units of ¼ at N_exp 8000, |Δ|
+  99.4 s → 37.2 s;
+- smoke run: K_R bitwise equal, Re Q within 1.4e-11, I1 5e-12.
+
+The seed-0 record (FAILED) belongs to revision 1. The replication with seed 1 runs with revision 2. The metric, the
+range, the bands and the instruments' tolerances do not change.
+
 ## Reference: the continuum SJ state of the same diamond
 
 - **Computed independently of any causal set** (diag/q1c_sj.py, record diag/out/q1c_sj_20261128T105641Z):
