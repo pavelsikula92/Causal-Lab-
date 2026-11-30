@@ -1,0 +1,26 @@
+F6.8j: the cusp term at eps 30 (card docs/F6_8j_card_draft.md; part eps30)
+  constants (fixed before the run): p_c* 5.202346198, sig' 2.202061, tau' 5.295576, N'_0 1.472556, Psi 0.052139; C -0.0088324; 10 rows (ns 1, nt 2), tau >= 0 doubled
+  I1 needle eps 8 p 2.00000 theta 0.70000: one window 0.0e+00 (tol 1e-10), per decade 1.9e-08 (tol 1e-07)
+  I1 needle eps 12 p 2.40000 theta 5.08000: one window 0.0e+00 (tol 1e-10), per decade 4.3e-09 (tol 1e-07)
+  I1 needle eps 30 p 2.60117 theta 5.98260: one window 0.0e+00 (tol 1e-10), per decade 7.0e-06 (tol 1e-07)
+  I1 FAILED
+  I2 control eps 9 p 0 theta 0 (1 ray): exponent 2.8760 between gamma 0.008 and 0.004 (band [2.7, 3.3]); ratio to the series 0.8392, 0.9145 OK
+  I3 symmetry gamma 0.004 p 5.172012 dtheta 3.034e-04: J(+) +3.596156098e-03 J(-) +3.596156032e-03 rel 1.8e-08
+  I3 symmetry gamma 0.004 p 5.172012 dtheta 1.403e-03: J(+) -3.326839021e-03 J(-) -3.326839025e-03 rel 1.3e-09
+  I3 symmetry gamma 0.001 p 5.216084 dtheta 3.610e-04: J(+) -2.045481116e-04 J(-) -2.045481203e-04 rel 4.3e-08
+  I3 OK (tol 1e-06)
+  I4 count p/p_c 0.25: line theta = -p/2: 3 rays, gap 1.6e-12 (tie); scan: 1 jump(s), 1 tie(s), 0 off the line OK
+  I4 count p/p_c 0.50: line theta = -p/2: 3 rays, gap 2.1e-12 (tie); scan: 1 jump(s), 1 tie(s), 0 off the line OK
+  I4 count p/p_c 0.90: line theta = -p/2: 3 rays, gap 1.4e-12 (tie); scan: 1 jump(s), 1 tie(s), 0 off the line OK
+  I4 count p/p_c 0.98: line theta = -p/2: 3 rays, gap 6.2e-13 (tie); scan: 1 jump(s), 1 tie(s), 0 off the line OK
+  I4 count p/p_c 1.02: line theta = -p/2: 1 rays, gap inf (no tie); scan: 0 jump(s), 0 tie(s), 0 off the line OK
+  I4 count p/p_c 1.10: line theta = -p/2: 1 rays, gap inf (no tie); scan: 0 jump(s), 0 tie(s), 0 off the line OK
+  I4 count p/p_c 1.50: line theta = -p/2: 1 rays, gap inf (no tie); scan: 0 jump(s), 0 tie(s), 0 off the line OK
+  I4 count p/p_c 2.50: line theta = -p/2: 1 rays, gap inf (no tie); scan: 0 jump(s), 0 tie(s), 0 off the line OK
+  I4 mirror S_min(-p, -theta) against S_min(p, theta) at p_c/2: 5.6e-13 (tol 1e-10)
+  I4 OK
+  gamma 0.004: Q -7.543863e-07 (tails +0.0e+00 / +0.0e+00; 0 guided); prediction -1.249892e-08; Q/pred 60.35613; Q_nf/pred 60.94748; R = Q/Q_nf 0.99030
+  gamma 0.001: Q -8.611719e-08 (tails +0.0e+00 / +0.0e+00; 0 guided); prediction -1.415071e-09; Q/pred 60.85716; Q_nf/pred 60.94739; R = Q/Q_nf 0.99852
+  exponent between gamma 0.004 and 0.001: 1.5655 (11/7 = 1.5714; smooth: 3)
+  I5 node layout: Q_nf/pred 60.94739 ... 60.94748 (spread tol 0.001) OK
+  verdict of part eps30: INSTRUMENT_FAILED  [quick run: decides nothing]
