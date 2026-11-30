@@ -1,0 +1,25 @@
+Q.1c: the vacuum of one 1+1 sprinkled order (card docs/quantum/Q1c_card_draft.md, decision 51)
+  light-cone square; 12 probe pairs in 8 groups (general position); R = 48 per (m, N_exp, group); d = (Re Q - W_SJ)/(1/4)
+  m 5: reference W_SJ (grids [24, 48, 96]), max uncertainty 0.0103; offset against Minkowski (reported) +0.0357, +0.0359, +0.0406, +0.0353, +0.0362, +0.0301, +0.0350, +0.0368, +0.0234, +0.0348, +0.0370, +0.0118
+    N_exp  1000 (m^2/rho 0.0125): rms bias 0.0150  chi2/12 1.77 (p 0.0473)  median sd of one order 0.0621
+    N_exp  2000 (m^2/rho 0.0063): rms bias 0.0083  chi2/12 1.49 (p 0.12)  median sd of one order 0.0401
+    N_exp  4000 (m^2/rho 0.0031): rms bias 0.0042  chi2/12 0.57 (p 0.87)  median sd of one order 0.0307
+    N_exp  8000 (m^2/rho 0.0016): rms bias 0.0055  chi2/12 1.10 (p 0.358)  median sd of one order 0.0232
+    bias at N_exp 8000: p 0.358 -> consistent; fluctuation slope -0.465 (bootstrap -0.491, 95 % [-0.557, -0.428]) -> falls; rms-bias slope (reported) -0.531
+  m 10: reference W_SJ (grids [24, 48, 96]), max uncertainty 0.0061; offset against Minkowski (reported) +0.0046, +0.0042, +0.0068, +0.0040, +0.0031, +0.0003, +0.0040, +0.0015, -0.0027, +0.0040, -0.0008, -0.0047
+    N_exp  1000 (m^2/rho 0.0500): rms bias 0.0176  chi2/12 2.72 (p 0.0011)  median sd of one order 0.0603
+    N_exp  2000 (m^2/rho 0.0250): rms bias 0.0135  chi2/12 1.90 (p 0.0293)  median sd of one order 0.0497
+    N_exp  4000 (m^2/rho 0.0125): rms bias 0.0082  chi2/12 2.33 (p 0.00562)  median sd of one order 0.0347
+    N_exp  8000 (m^2/rho 0.0063): rms bias 0.0071  chi2/12 2.78 (p 0.00085)  median sd of one order 0.0252
+    bias at N_exp 8000: p 0.00085 -> deviant; fluctuation slope -0.429 (bootstrap -0.419, 95 % [-0.486, -0.354]) -> falls; rms-bias slope (reported) -0.467
+  m 20: reference W_SJ (grids [24, 48, 96]), max uncertainty 0.0039; offset against Minkowski (reported) -0.0017, -0.0017, +0.0013, -0.0012, -0.0011, +0.0016, -0.0020, -0.0008, +0.0016, -0.0018, +0.0002, -0.0009
+    N_exp  1000 (m^2/rho 0.2000): rms bias 0.0385  chi2/12 3.62 (p 1.95e-05)  median sd of one order 0.1251
+    N_exp  2000 (m^2/rho 0.1000): rms bias 0.0167  chi2/12 1.87 (p 0.033)  median sd of one order 0.0765
+    N_exp  4000 (m^2/rho 0.0500): rms bias 0.0175  chi2/12 2.74 (p 0.000993)  median sd of one order 0.0564
+    N_exp  8000 (m^2/rho 0.0250): rms bias 0.0066  chi2/12 1.03 (p 0.42)  median sd of one order 0.0439
+    bias at N_exp 8000: p 0.42 -> consistent; fluctuation slope -0.497 (bootstrap -0.497, 95 % [-0.562, -0.432]) -> falls; rms-bias slope (reported) -0.760
+  I1 identity: |Re Q - |Delta|/2| 7.3e-15 (tol 1e-10), |Im Q - Delta/2| 2.7e-15 (tol 1e-12) OK
+  I2 K_R mean at the timelike pairs: max |z| 3.90 (tol 4.0) OK
+  I3 general position: OK
+  I4 non-negative null (b = +m^2/rho, m 10, N_exp 2000): rms bias 1.437, chi2/12 8087.6, p 0 (must be < 1e-06) OK
+  verdict: FAILED
