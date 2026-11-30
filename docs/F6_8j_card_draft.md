@@ -1,8 +1,22 @@
-# Card F6.8j (draft 0, NOT frozen): the cusp term of the optical age term, π² < ε < 4π²
+# Card F6.8j (draft 1, NOT frozen): the cusp term of the optical age term, π² < ε < 4π²
 
-**Status: draft 0, 30 Nov 2026, for the author's decisions.** The ID F6.8j is a proposal. There is no test file yet.
-The card cannot be frozen until the test file exists and every judged point has been exercised at full resolution
-(smoke run on the critical rows, as for D2d revisions 3 and 4).
+**Status: draft 1, 30 Nov 2026.**
+- The choices follow decision 54. The test file is phases/F6_order_dynamics/F6_08j_cusp_term.py (md5 fd921176,
+  sha256 c766b222…).
+- At the author's request (17:44) the file was handed over before the smoke run had finished; the author runs the
+  parts on his PC.
+- Smoke run done so far:
+  - the copied code gives J and the patch nodes bitwise equal to diag/f68i_d2d.py;
+  - quick run of eps11: I1, I2, I3, I5 OK;
+  - the redesigned I4 at ε 11 (p/p_c 0.9, 0.98, 1.02) and ε 16 (0.9).
+- Not yet exercised: the critical rows at γ = 6.25e-5 for the new ε.
+- The card is frozen only by the author. Unless the file changes, a part run now becomes the verdict at the freeze,
+  because the cache is keyed by the file hash.
+
+**Draft 0 → 1:**
+- the constants table;
+- I4 redesigned after the first quick run (below);
+- the quick run's coarse layout noted.
 
 Origin:
 - decision of 26 Nov, 13:47 (docs/derivations/f68i_dev.md §7): F6.8i keeps measuring the smooth part Φ; a new card
@@ -74,8 +88,20 @@ The normal form is used only to place the nodes and to state the prediction.
 - σ′ and τ′ by diag/f68i_d2c.py revision 2.2 at p_c* (§6.5);
 - Ψ = 1/(σ′ τ′ N′₀^{9/7}).
 
-The constants are computed by Claude in its workspace and listed in a table on the card before the freeze. They are
-not changed after the run.
+The constants were computed by Claude in its workspace. They are written into the test file and are not changed after
+the run:
+
+| ε | p_c* | σ′ | τ′ | N′₀ | Ψ |
+|---|---|---|---|---|---|
+| 11 | 1.841531345 | 0.726640 | 6.943238 | 1.173173 | 0.161413 |
+| 16 | 3.725267499 | 1.499278 | 6.394224 | 1.259985 | 0.077498 |
+| 30 | 5.202346198 | 2.202061 | 5.295576 | 1.472556 | 0.052139 |
+
+Sources:
+- p_c* and N′₀: records diag/out/f68i_d2d_pc_20261130T142358Z (ε 11), 142637Z (ε 16), 142359Z (ε 30).
+  - p_c* lies above the d2c p_c by +1.0e-6, +0.8e-6 and +1.9e-6.
+  - The fit of N′₀ is stable within 6e-6 between the q ranges.
+- σ′ and τ′: d2c records 20261126T085437Z (ε 11) and 111759Z (ε 16, 30).
 
 ## Metrics
 
@@ -118,10 +144,24 @@ Basis of the bands (development, corrected constants):
 - **I2, the control without a cusp.** ε = 8, p = θ = 0, one ray. The local exponent between γ = 0.008 and 0.004 lies
   in [2.9, 3.1] (development: 3.05).
 - **I3, symmetry.** J(θ_c + t) = J(θ_c − t) at three phases per ε, within 1e-6 relative (development: ≤ 4e-8).
-- **I4, the cusp count.** At each judged ε, the scan of f68i_d2d (720 phases, p/p_c ∈ {0.25 … 2.5}) finds:
-  - exactly one tie per θ-circle for p < p_c, at θ = −p/2;
-  - no tie for p > p_c;
+- **I4, the cusp count.** At each judged ε, at p/p_c ∈ {0.25, 0.5, 0.9, 0.98, 1.02, 1.1, 1.5, 2.5}:
+  - on the line θ = −p/2, the two lowest rays tie (gap ≤ 1e-8, ray search with B.N_V 6400) for p < p_c, and do not
+    tie for p > p_c;
+  - a θ scan of 720 phases finds no tie off the line (|θ + p/2| > 1e-6). A tie is a jump of the first-arrival ray
+    whose refined point has a gap ≤ 1e-8. Steep but continuous changes of one ray are not ties;
   - mirror symmetry within 1e-10.
+
+  Why the redesign: the first quick run (scan only, 90 phases, B.N_V 800) failed at ε 11, p/p_c 0.98. Just below p_c
+  the three rays fall into one cell of 800 slopes, and the refined point had one ray, 8.6e-4 from the line. Checked
+  after the redesign:
+
+  | ε | p/p_c | line gap | extra jumps |
+  |---|---|---|---|
+  | 11 | 0.9 | 2e-13 | one single-ray jump, not a tie |
+  | 11 | 0.98 | 1e-13 | one single-ray jump, not a tie |
+  | 11 | 1.02 | one ray | three single-ray jumps, no tie |
+  | 16 | 0.9 | 9e-13 | none |
+
 - **I5, the node layout.** Q_nf / prediction is the same at the four γ within 1e-3 (development: 0.9935 at every γ).
 - **Failed rows.** A row that fails to compute (reported, not cached; revision 3 behaviour) is an instrument failure
   of its ε.
@@ -147,21 +187,29 @@ Basis of the bands (development, corrected constants):
 - **FAILED:** the cusp term does not hold as derived at some ε. The normal form, Ψ or the count has to be re-derived
   before F8.1 or Q.4 uses the age term.
 
-## Test file (proposed)
+## Test file
 
-phases/F6_order_dynamics/F6_08j_cusp_term.py:
-- imports the needle, patch and scan of diag/f68i_d2d.py revision 4 (md5 recorded; that file then becomes frozen
-  together with the card);
-- has its own constants table for ε 11, 16, 30 and the instruments;
-- caches each row, as D2d does.
+phases/F6_order_dynamics/F6_08j_cusp_term.py (decision 54):
+- The needle, patch and symmetry code is copied from diag/f68i_d2d.py revision 4. Its numerics are unchanged,
+  checked bitwise.
+- The shared frozen modules f68f_1b, f68f_1b_exact, f68f_1c, f68f_common and f68i_d2b_nf are imported from diag.
+- It has its own constants table and the instruments.
+- One part per ε: `python run.py F6.8j --part eps11` (eps16, eps30).
+- Rows and instruments are cached in results/F6_order_dynamics/F6.8j/cache under the hashes of the file and its
+  modules.
+- **The quick run** (ns 1, nt 2, γ 0.004 and 0.001) checks only that the code runs. Its layout is far too coarse for
+  the numbers: Q_nf/prediction ≈ 61 against 0.9935 at ns 3, nt 6.
 
 Cost: one ε is about one development run (5.4–5.9 h on the author's PC with 6 workers, measured), so three ε are about
 three such runs. Each ε is a separate run that resumes from its cache.
 
-## Decisions for the author
+## Decisions
 
-1. Part A judged now, Part B (Φ) left to F6.8i; or wait for Φ.
-2. The judged ε: 11, 16, 30 (or others; not 12 or 20).
-3. The bands: holds 0.5 % / 0.005, fails 2 % / 0.02.
-4. The test file imports diag/f68i_d2d.py revision 4 and freezes it with the card (or copies it into phases/).
-5. The ID F6.8j.
+Taken (decision 54):
+- Part A judged now; Φ stays with F6.8i.
+- Judged ε 11, 16, 30.
+- The bands above.
+- The code copied into phases.
+- The ID F6.8j.
+
+Open: the freeze of this draft with the test file's md5, by the author.
