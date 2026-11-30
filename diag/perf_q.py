@@ -17,6 +17,11 @@ test (np.linalg.solve + SVD) on the same orders, for accuracy at the probe entri
 Orders: the light-cone square of Q.1c, m = 10 (b = -m^2/rho), N_exp as given, 4 probe points in the centre; the error
 is max |Re Q_method - Re Q_SVD| over the probe pairs, in units of the amplitude 1/4.
 
+Rev 2 (30 Nov): --bench threads sets the BLAS thread count through the environment of the spawned processes
+(OPENBLAS/OMP/MKL/BLIS_NUM_THREADS) before numpy is imported there; rev 1 limited the threads with threadpoolctl
+before numpy was loaded, which had no effect, and needed threadpoolctl. The thread count seen by BLAS is reported
+when threadpoolctl happens to be installed.
+
 Usage (after Q.1c has finished, so that the machine is idle):
   python -m diag.perf_q --bench algo --n 1000,2000,4000,8000
   python -m diag.perf_q --bench threads --n 4000 --configs 8x1,4x2,2x4,1x8 --tasks 16
@@ -122,35 +127,54 @@ def bench_algo(ns, ks):
     return L
 
 
+_THREAD_VARS = ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "BLIS_NUM_THREADS")
+
+
 def _thread_worker(args):
+    # The BLAS thread count is fixed by the environment of the spawned process (set by bench_threads before the pool
+    # starts), read by numpy's BLAS when numpy is first imported here. No threadpoolctl is needed.
     n, threads, seed, method = args
+    import numpy as np
+    seen = None
     try:
-        from threadpoolctl import threadpool_limits
+        from threadpoolctl import threadpool_info
+        seen = sorted({d.get("num_threads") for d in threadpool_info() if d.get("user_api") == "blas"})
     except ImportError:
-        raise SystemExit("threadpoolctl is missing: pip install threadpoolctl --no-deps")
-    with threadpool_limits(limits=threads):
-        import numpy as np
-        C, b, pr = make_order(n, seed=seed)
-        KR = kr_triangular(C, b)
-        D = KR - KR.T
-        del KR, C
-        t = time.time()
-        (absd_svd if method == "svd" else absd_eigh)(D, pr)
-        return time.time() - t
+        pass
+    C, b, pr = make_order(n, seed=seed)
+    KR = kr_triangular(C, b)
+    D = KR - KR.T
+    del KR, C
+    t = time.time()
+    (absd_svd if method == "svd" else absd_eigh)(D, pr)
+    return time.time() - t, seen
 
 
 def bench_threads(n, configs, tasks, method):
     from multiprocessing import get_context
     L = [f"perf_q threads: N {n}, the |Delta| step ({method}), {tasks} realisations per configuration"]
-    for cfg in configs:
-        procs, threads = (int(x) for x in cfg.split("x"))
-        t0 = time.time()
-        with get_context("spawn").Pool(procs) as P:
-            times = P.map(_thread_worker, [(n, threads, 100 + i, method) for i in range(tasks)])
-        wall = time.time() - t0
-        L.append(f"  {procs} processes x {threads} threads: wall {wall:.0f} s, {tasks / wall * 3600:.0f} realisations per "
-                 f"hour (one realisation {sum(times) / len(times):.0f} s)")
-        print(L[-1], flush=True)
+    saved = {k: os.environ.get(k) for k in _THREAD_VARS}
+    try:
+        for cfg in configs:
+            procs, threads = (int(x) for x in cfg.split("x"))
+            for k in _THREAD_VARS:
+                os.environ[k] = str(threads)
+            t0 = time.time()
+            with get_context("spawn").Pool(procs) as P:
+                res = P.map(_thread_worker, [(n, threads, 100 + i, method) for i in range(tasks)])
+            wall = time.time() - t0
+            times = [r[0] for r in res]
+            seen = sorted({str(r[1]) for r in res})
+            L.append(f"  {procs} processes x {threads} threads: wall {wall:.0f} s, {tasks / wall * 3600:.0f} "
+                     f"realisations per hour (one realisation {sum(times) / len(times):.0f} s; BLAS threads seen "
+                     f"{', '.join(seen)})")
+            print(L[-1], flush=True)
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
     return L
 
 
