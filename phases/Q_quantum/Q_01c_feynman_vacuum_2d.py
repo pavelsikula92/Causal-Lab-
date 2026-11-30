@@ -15,6 +15,14 @@ K_R = aC(1 - abC)^(-1), a = 1/2, b = -m^2/rho; K_A = K_R^T; Delta = K_R - K_A; Q
 the full spectrum (no eigenvalue dropped); K_F = K_R + iQ; Im K_F = Re Q = |Delta|/2 with |Delta| = (Delta^T Delta)^(1/2),
 computed as V S V^T from the singular value decomposition of Delta (the identity is instrument I1).
 
+Revision 2 (30 Nov 2026; decision 52, the replication with the faster method): the same quantities, computed faster.
+K_R by a triangular solve (1 - abC is unit upper triangular in the order of u; bitwise equal to the general solve in
+diag/perf_q.py). |Delta| = E S E^T with E the eigenvectors of Delta^T Delta and each singular value recomputed as
+|Delta e_i| (no square root of an eigenvalue, so no sqrt(eps) loss at small singular values), and only at the rows of
+the probe points. Against the SVD of revision 1: max difference 5.4e-11 (units of 1/4) at N_exp 8000, about 2.7x
+faster (diag/out/perf_q_algo_20261130T074329Z.txt, author's PC). I1 checks the method in use against the explicit
+complex eigendecomposition. The card, its numbers and its criteria are unchanged.
+
 Reference (card "Reference")
 ----------------------------
 The continuum SJ state of the light-cone square, computed in this test independently of any causal set: the exact
@@ -65,6 +73,7 @@ import math
 from pathlib import Path
 
 import numpy as np
+from scipy.linalg import solve_triangular
 from scipy.special import j0, k0, y0
 from scipy.stats import chi2 as chi2_dist
 
@@ -208,6 +217,17 @@ def reference_task(m, grids):
 # one sprinkling with one probe group
 # =============================================================================
 
+def _abs_delta_rows(D, idx):
+    """|Delta| = (Delta^T Delta)^(1/2) at the rows/columns idx: eigenvectors E of Delta^T Delta, singular values
+    recomputed as |Delta e_i| (revision 2; diag/perf_q.py "eigh refined")."""
+    lam, E = np.linalg.eigh(D.T @ D)
+    del lam
+    sv = np.sqrt(np.einsum("ij,ij->j", DE := D @ E, DE))
+    del DE
+    W = E[idx]
+    return (W * sv) @ W.T
+
+
 def _realise(m, n_exp, seed, pairs, sign):
     pts = sorted({p for kd, k in pairs for p in _pair(kd, k)})
     us = {p[0] for p in pts}; vs = {p[1] for p in pts}
@@ -223,7 +243,7 @@ def _realise(m, n_exp, seed, pairs, sign):
     b = sign * m * m / (2.0 * n_exp)
     C = ((u[:, None] < u[None, :]) & (v[:, None] < v[None, :])).astype(float)
     M = np.eye(N) - A * b * C
-    KR = A * np.linalg.solve(M.T, C.T).T                             # K_R = a C (1 - abC)^(-1)
+    KR = A * solve_triangular(M.T, C.T, lower=True, unit_diagonal=True, check_finite=False).T  # K_R = aC(1 - abC)^(-1)
     del M, C
     reQ, kr = [], []
     D = KR - KR.T
@@ -231,13 +251,13 @@ def _realise(m, n_exp, seed, pairs, sign):
         p, q = _pair(kd, k)
         kr.append(float(KR[pos[p], pos[q]]))
     del KR
-    _, sv, Vt = np.linalg.svd(D)                                     # |Delta| = V S V^T (no squaring)
-    del D, _
-    absD = (Vt.T * sv) @ Vt
-    del Vt
+    idx = [pos[p] for p in pts]
+    absD = _abs_delta_rows(D, idx)                                   # |Delta| at the probe rows (revision 2)
+    del D
+    at = {p: i for i, p in enumerate(pts)}
     for kd, k in pairs:
         p, q = _pair(kd, k)
-        reQ.append(float(0.5 * absD[pos[p], pos[q]]))
+        reQ.append(float(0.5 * absD[at[p], at[q]]))
     return {"reQ": reQ, "kr": kr, "n": int(n), "general": bool(general)}
 
 
@@ -261,8 +281,7 @@ def i1_task(base, n_orders):
         lam, U = np.linalg.eigh(1j * D)
         P = lam > 0
         Q = (U[:, P] * lam[P]) @ U[:, P].conj().T
-        _, sv, Vt = np.linalg.svd(D)
-        absD = (Vt.T * sv) @ Vt
+        absD = _abs_delta_rows(D, list(range(n)))                    # the method in use (revision 2)
         worst_re = max(worst_re, float(np.max(np.abs(Q.real - 0.5 * absD))))
         worst_im = max(worst_im, float(np.max(np.abs(Q.imag - 0.5 * D))))
     return {"re": worst_re, "im": worst_im}
