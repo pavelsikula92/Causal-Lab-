@@ -22,8 +22,13 @@ Rev 2 (30 Nov): --bench threads sets the BLAS thread count through the environme
 before numpy was loaded, which had no effect, and needed threadpoolctl. The thread count seen by BLAS is reported
 when threadpoolctl happens to be installed.
 
+Rev 3 (30 Nov): --bench algo adds "eigh refined": the singular vectors from eigh of Delta^T Delta, each singular
+value recomputed as |Delta e_i|; --seeds repeats over several orders (max error); --k 0 skips Lanczos; --method eigh_r
+in --bench threads.
+
 Usage (after Q.1c has finished, so that the machine is idle):
   python -m diag.perf_q --bench algo --n 1000,2000,4000,8000
+  python -m diag.perf_q --bench algo --n 1000,4000,8000 --k 0 --seeds 3
   python -m diag.perf_q --bench threads --n 4000 --configs 8x1,4x2,2x4,1x8 --tasks 16
   python -m diag.perf_q --bench gpu --n 2000,4000,8000
 """
@@ -82,6 +87,16 @@ def absd_eigh(D, probes):
     return (W * np.sqrt(np.clip(lam, 0.0, None))) @ W.T
 
 
+def absd_eigh_refined(D, probes):
+    # eigh of Delta^T Delta for the singular vectors, then each singular value recomputed as |Delta e_i| (one product);
+    # this removes the sqrt(eps) loss of sqrt(lambda) at small singular values (rev 3)
+    import numpy as np
+    lam, E = np.linalg.eigh(D.T @ D)
+    sg = np.linalg.norm(D @ E, axis=0)
+    W = E[probes]
+    return (W * sg) @ W.T
+
+
 def absd_lanczos(D, probes, k):
     import numpy as np
     n = D.shape[0]
@@ -107,23 +122,37 @@ def absd_lanczos(D, probes, k):
     return X[:, probes]
 
 
-def bench_algo(ns, ks):
+def bench_algo(ns, ks, seeds):
     import numpy as np
-    L = ["perf_q algo: Re Q at 4 probe points (6 pairs + 4 diagonal), error against the SVD in units of 1/4; times in s"]
+    L = ["perf_q algo: Re Q at 4 probe points (6 pairs + 4 diagonal), error against the SVD in units of 1/4; times in s"
+         f" (mean over {seeds} orders, error = max over them)"]
     for n in ns:
-        C, b, pr = make_order(n)
-        t = time.time(); KR = kr_solve(C, b); t_solve = time.time() - t
-        t = time.time(); KR2 = kr_triangular(C, b); t_tri = time.time() - t
-        L.append(f"  N {n}: K_R solve {t_solve:.1f}  solve_triangular {t_tri:.1f}  (max diff {np.max(np.abs(KR - KR2)):.1e})")
-        D = KR - KR.T
-        del KR, KR2, C
-        t = time.time(); ref = absd_svd(D, pr); t_svd = time.time() - t
-        t = time.time(); x = absd_eigh(D, pr); t_e = time.time() - t
-        L.append(f"    |Delta| SVD {t_svd:.1f}   eigh(Delta^T Delta) {t_e:.1f}  err {np.max(np.abs(x - ref)) / 2 / 0.25:.1e}")
+        T = {"solve": 0.0, "tri": 0.0, "svd": 0.0, "eigh": 0.0, "eigh_r": 0.0}
+        E = {"tri": 0.0, "eigh": 0.0, "eigh_r": 0.0}
+        lan = {k: [0.0, 0.0] for k in ks}
+        for sd in range(1, seeds + 1):
+            C, b, pr = make_order(n, seed=sd)
+            t = time.time(); KR = kr_solve(C, b); T["solve"] += time.time() - t
+            t = time.time(); KR2 = kr_triangular(C, b); T["tri"] += time.time() - t
+            E["tri"] = max(E["tri"], float(np.max(np.abs(KR - KR2))))
+            D = KR - KR.T
+            del KR, KR2, C
+            t = time.time(); ref = absd_svd(D, pr); T["svd"] += time.time() - t
+            t = time.time(); x = absd_eigh(D, pr); T["eigh"] += time.time() - t
+            E["eigh"] = max(E["eigh"], float(np.max(np.abs(x - ref))) / 2 / 0.25)
+            t = time.time(); x = absd_eigh_refined(D, pr); T["eigh_r"] += time.time() - t
+            E["eigh_r"] = max(E["eigh_r"], float(np.max(np.abs(x - ref))) / 2 / 0.25)
+            for k in ks:
+                t = time.time(); x = absd_lanczos(D, pr, k); lan[k][0] += time.time() - t
+                lan[k][1] = max(lan[k][1], float(np.max(np.abs(x - ref))) / 2 / 0.25)
+            del D
+        T = {k: v / seeds for k, v in T.items()}
+        L.append(f"  N {n}: K_R solve {T['solve']:.1f}  solve_triangular {T['tri']:.1f}  (max diff {E['tri']:.1e})")
+        L.append(f"    |Delta| SVD {T['svd']:.1f}   eigh(Delta^T Delta) {T['eigh']:.1f}  err {E['eigh']:.1e}")
+        L.append(f"    eigh refined (singular values |Delta e_i|) {T['eigh_r']:.1f}  err {E['eigh_r']:.1e}")
         for k in ks:
-            t = time.time(); x = absd_lanczos(D, pr, k); t_l = time.time() - t
-            L.append(f"    Lanczos k {k:4d}: {t_l:.1f}  err {np.max(np.abs(x - ref)) / 2 / 0.25:.1e}")
-        print("\n".join(L[-2 - len(ks):]), flush=True)
+            L.append(f"    Lanczos k {k:4d}: {lan[k][0] / seeds:.1f}  err {lan[k][1]:.1e}")
+        print("\n".join(L[-3 - len(ks):]), flush=True)
     return L
 
 
@@ -146,7 +175,7 @@ def _thread_worker(args):
     D = KR - KR.T
     del KR, C
     t = time.time()
-    (absd_svd if method == "svd" else absd_eigh)(D, pr)
+    {"svd": absd_svd, "eigh": absd_eigh, "eigh_r": absd_eigh_refined}[method](D, pr)
     return time.time() - t, seen
 
 
@@ -215,15 +244,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bench", choices=["algo", "threads", "gpu"], required=True)
     ap.add_argument("--n", default="1000,2000,4000")
-    ap.add_argument("--k", default="200,400,800")
+    ap.add_argument("--k", default="200,400,800", help="Lanczos steps; 0 = skip Lanczos")
+    ap.add_argument("--seeds", type=int, default=1, help="orders per N in --bench algo")
     ap.add_argument("--configs", default="8x1,4x2,2x4,1x8")
     ap.add_argument("--tasks", type=int, default=16)
-    ap.add_argument("--method", choices=["svd", "eigh"], default="svd")
+    ap.add_argument("--method", choices=["svd", "eigh", "eigh_r"], default="svd")
     a = ap.parse_args()
     ns = [int(x) for x in a.n.split(",")]
     t0 = time.time()
     if a.bench == "algo":
-        L = bench_algo(ns, [int(x) for x in a.k.split(",")])
+        L = bench_algo(ns, [int(x) for x in a.k.split(",") if int(x) > 0], a.seeds)
     elif a.bench == "threads":
         L = bench_threads(ns[0], a.configs.split(","), a.tasks, a.method)
     else:
