@@ -1357,3 +1357,19 @@ gets a note.
 - The replication of Q.1c (seed 1, revision 2) is postponed. The verdict of seed 0 stands unreplicated.
 - The work continues by the order of decision 52: next the ε = 20 patch with D2d rev 4.
 - GPU (CuPy) is skipped.
+
+## 54. F6.8j: the test file copied into phases; the other choices left to Claude (30 Nov, 15:20)
+
+**What led here.** Card docs/F6_8j_card_draft.md draft 0 (30 Nov) asked five decisions: Part A only or wait for Φ; the
+judged ε; the bands; import of diag/f68i_d2d.py or a copy in phases; the ID.
+
+**The author (15:20):** "1. Zkopírovat do Phases 2. Zbytek nechám na tobě"
+- The machinery of diag/f68i_d2d.py revision 4 (needle, patch, symmetry, scan) is copied into the test file in
+  phases/F6_order_dynamics/. The shared frozen modules it uses (f68f_1b, f68f_1b_exact, f68f_1c, f68f_common,
+  f68i_d2b_nf) stay imported from diag, as F6.8f imports f68f_1c.
+- Left to Claude, taken as proposed in draft 0:
+  - Part A (the cusp term) is judged now; Part B (Φ) stays with F6.8i;
+  - judged ε 11, 16, 30;
+  - bands: holds |R − 1| ≤ 0.005 and |x − 11/7| ≤ 0.005; fails |R − 1| > 0.02 or |x − 11/7| > 0.02;
+  - the ID F6.8j.
+- The card is frozen only by the author, after the test file exists and its smoke run on the critical rows.
