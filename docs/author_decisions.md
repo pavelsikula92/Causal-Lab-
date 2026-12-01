@@ -1466,6 +1466,8 @@ Claude offered three options:
     locality but does not by itself prove the divergence of the integral.
 - **H3 stays open.** Q.4 in the form R2 is closed without a physical verdict.
 - **Next:** F6.12, then Q.2 and Q.3; R3 only with their results.
+- **Order (the author, 11:58: "přijít hned po F6.12"):** Q.2 and Q.3 come right after F6.12, before the remaining
+  items of decision 52: F8.1 + F8.7, F3.14a revision and replication, and the Q.1c replication with seed 1.
 - **Principle (the author):** "kvantová část nesmí dostat právo rozbít klasické strukturální vztahy jen proto, aby
   odstranila jeden nepříjemný člen. Potřebujeme kvantovou konstrukci, která bude s klasickou teorií kompatibilní ve
   správné limitě, ne konstrukci, která problém vyhladí za cenu ztráty zbytku teorie."
