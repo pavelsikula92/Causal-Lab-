@@ -356,3 +356,79 @@ transform imported unchanged; level 1 (mult 1), Claude's container.
 - **Level 2 (mult 2) reproduces level 1 to 1e-6:** K3_c = 1.018881 (k 0.06) and 1.071603 (k 0.12) at n = 4. The
   quadrature is converged, so the non-monotonic age dependence is a property of the cubic vertex, not a numerical
   artefact.
+
+### 10.7 Stages β2 and β3: the cones at third order and the action at third order (1 Dec; development, decides nothing)
+
+Scripts: diag/ov3_beta2.py (optics and volumes), diag/ov3_beta3.py (the action). Claude's container.
+
+**T₃ of a stratified medium.** The ray from P to Q minimises ∫e^{bh}|dx|, with h = h(ζ) and ζ = k̂·x. Its first-order
+deviation is η₁ = −k̂_⊥ φ(l), where φ = ∫G h′ and G is the Green function of −d²/dl² with fixed ends. Because F is
+stationary in η, η₁ alone fixes the length to third order (the 2n + 1 rule):
+
+    T₃ = ∫ [ h³/6 − s² h h′ φ + (s⁴/2) h″ φ² + (s²/2) h φ′² ] dl,   s² = 1 − (k̂·e)².
+
+- **For one mode e^{iql}** (q = mk(k̂·e)), φ and φ′ have closed forms:
+  - Φ_q(l) = l²E(ql) − l d E(qd);
+  - Φ′_q(l) = −l + i q l² E(ql) − d E(qd);
+  - E(x) = (e^{ix} − 1 − ix)/x².
+- **Check against the exact ray** (Snell's invariant, Gauss-Legendre to rounding):
+  - six segments, both modes;
+  - T₃ agrees to 1e-8 relative, T₂ to 1e-11;
+  - the residual falls as b⁴ down to rounding.
+- **The closed forms against an inner quadrature of the Green function:** 8e-13.
+
+**The interval volume at third order.** In prolate coordinates the flat time extent is l₀ = dt − Lσ. Expanding [l₀ + δ]₊
+gives three kinds of term:
+- bulk terms;
+- a surface term (1/L)·S[…] at σ = dt/L, from δ(l₀);
+- a derivative term (1/L²) d/dσ S[c³(σ² − te²) δ₁³/6], from δ′(l₀). It is evaluated with the analytic gradient of
+  the closed-form T₁.
+
+The brute-force check (the root of l(b) on every ray, quadrature up to the root, third finite difference in b) agrees
+for four diamonds:
+
+| Order | Agreement |
+|---|---|
+| V₁ | 1e-11 |
+| V₂ | 1e-8 |
+| V₃ | 3e-8 to 1e-5 |
+
+**Correction (Claude).** The first comparison disagreed for two reasons, both in Claude's code:
+- **The complex-step derivative failed.** T₁ is complex mode by mode, so rounding leaves an imaginary residue, and the
+  step divides it up.
+- **The brute force had a quadrature error.** σ − 1 has to be substituted as t², because the transverse radius goes
+  as √(σ − 1).
+
+**The action at third order: the order of integration swapped.** For each s, the past at the age cut is the optical
+ball T_xy(b; r) ≤ R(s) = √(T² − s/l₂).
+- Its radius in each direction is R + bρ₁ + b²ρ₂ + b³ρ₃, obtained by inverting T_xy along the ray.
+- The radial integral then gains boundary terms at ρ = R. They need H, H′ and H″, taken by centred differences: a
+  pair is smooth across the age cut.
+- No edge terms arise; the s-parametrised cut of F6.8b2/c needed them.
+- The pair integrand m P_x P_y g_k(w₀(1 + v)) is a power series in b.
+- The phase average uses 8 phases, which is exact for the harmonics ≤ 6 of third order.
+- The two modes (1, 2) are computed once per geometry and combined for each phase.
+
+**Checks (k = 0.5, T = 8, level 1):**
+
+| Check | This code | Reference |
+|---|---|---|
+| Conformal sector (index fixed, density e^{4bh}), K₂ | −0.2881086 | F6.8a −0.2881085 |
+| Conformal sector, K3_c | 1.667753 | β1 1.667746 |
+| Direction (ν = 2u = bh, density e^{bh}), second order, K̂_dir | 1.349275 | F6.8a/b2/c combination 1.34928 |
+| Uniform null (k = 0, density e^{3bh}): exactly e^{3b}·D₀ | D₁/D₀ = 3.0000000, D₂/D₀ = 4.4999973, D₃/D₀ = 4.5000042 | 3, 4.5, 4.5 |
+
+- The direction check uses the F6.8 sectors computed by Claude at the same k and T.
+- **The s panels need the geometric panels down to 1e-6.** The apex pairs make the radial integral non-smooth in s.
+  With the kernel panels from 0.22 only, K₂ was off by 7e-3.
+
+**The reading.** With u = bh/2, define D₂₀ as the A² coefficient and D₂₁ as the A²C coefficient of the phase-averaged
+density. Then:
+- K̂_dir = −8D₂₀/k²;
+- β(k) − 1 = D₂₁/(3D₂₀);
+- κ₃ = 64D₂₁/(3k²).
+
+The normalisation cancels.
+
+**First number, at k = 0.5 (n = 4, far from the local regime):** β − 1 = −0.637, κ₃ = 6.87. At this k the conformal
+cubic is also 67 % above EH. The rows k = 0.045 to 0.12 at n = 4 are running.

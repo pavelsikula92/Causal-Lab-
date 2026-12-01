@@ -782,8 +782,8 @@ def dir_contrib(args):
 
 
 def row_par(k, T, amps=((1.0, 0.0),), order=3, oind=1.0, pdens=1.0, nth=8, mult=1.0, n_s=8, s_top=12.0,
-            quad=(4, 12, 0.5, 8), hfd=0.05, chunk=12, workers=2):
-    """The row with a process pool over the directions."""
+            quad=(4, 12, 0.5, 8), hfd=0.05, chunk=12, workers=2, sym=True):
+    """The row with a process pool over the directions (sym: only cos > 0, doubled; see below)."""
     from multiprocessing import Pool
     t0 = time.time()
     cs = combos_of(amps, nth)
@@ -793,6 +793,12 @@ def row_par(k, T, amps=((1.0, 0.0),), order=3, oind=1.0, pdens=1.0, nth=8, mult=
     for i, cc in enumerate(cs):
         hx = 2.0 * float(np.real(cc[0] + cc[1]))
         tot[i] += [(pdens * hx) ** j / math.factorial(j) for j in range(order + 1)]
+    if sym:
+        # z -> -z maps (CO, th) to (-CO, -th); the phase set is closed under th -> -th, so the directions CO < 0
+        # equal those with CO > 0 (the angle nodes are symmetric and have no node at 0)
+        assert np.allclose(np.sort(cos), np.sort(-cos)) and not np.any(cos == 0.0)
+        sel = cos > 0
+        cos, wa = cos[sel], 2.0 * wa[sel]
     jobs = [(k, T, float(CO), cs, order, oind, pdens, mult, n_s, s_top, quad, hfd, chunk) for CO in cos]
     with Pool(workers) as pool:
         parts = pool.map(dir_contrib, jobs, chunksize=1)
@@ -803,10 +809,25 @@ def row_par(k, T, amps=((1.0, 0.0),), order=3, oind=1.0, pdens=1.0, nth=8, mult=
             "per_dir": [p.tolist() for p in parts], "time": time.time() - t0}
 
 
+def kappa_row(k, n, workers=2, mult=1.0, nth=8, oind=1.0, pdens=1.0):
+    """One row of the F6.12 reading: D20 from (1, 0) at second order, D21 from (1, 1) at third order;
+    K_dir = -8 D20 / k^2, beta - 1 = D21 / (3 D20), kappa3 = 64 D21 / (3 k^2) (OV3 10.2, u = b h / 2)."""
+    T = n / k
+    r2 = row_par(k, T, ((1.0, 0.0),), 2, oind, pdens, nth, mult, workers=workers)
+    r3 = row_par(k, T, ((1.0, 1.0),), 3, oind, pdens, nth, mult, workers=workers)
+    D20 = float(r2["D"][(1.0, 0.0)][2])
+    D21 = float(r3["D"][(1.0, 1.0)][3])
+    return {"k": k, "n": n, "T": T, "mult": mult, "nth": nth, "D20": D20, "D21": D21,
+            "D2_11": float(r3["D"][(1.0, 1.0)][2]), "K_dir": -8.0 * D20 / k / k, "beta_m1": D21 / (3.0 * D20),
+            "kappa3": 64.0 * D21 / (3.0 * k * k), "time": r2["time"] + r3["time"]}
+
+
 def main():
+    import json
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["row"])
+    ap.add_argument("stage", choices=["row", "rows"])
     ap.add_argument("--k", type=float, default=0.12)
+    ap.add_argument("--ks", default="0.12")
     ap.add_argument("--n", type=float, default=4.0)
     ap.add_argument("--order", type=int, default=2)
     ap.add_argument("--oind", type=float, default=1.0)
@@ -816,6 +837,18 @@ def main():
     ap.add_argument("--amps", default="1,0")
     ap.add_argument("--workers", type=int, default=2)
     a = ap.parse_args()
+    if a.stage == "rows":
+        stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+        res = []
+        for k in [float(x) for x in a.ks.split(",")]:
+            r = kappa_row(k, a.n, a.workers, a.mult, a.nth, a.oind, a.pdens)
+            res.append(r)
+            print(f"k {k:g} n {a.n:g} T {r['T']:.2f} mult {a.mult:g}: D20 {r['D20']:+.9e} D21 {r['D21']:+.9e}  "
+                  f"K_dir {r['K_dir']:.6f}  beta-1 {r['beta_m1']:+.6f}  kappa3 {r['kappa3']:+.5f}  ({r['time']:.0f} s)",
+                  flush=True)
+            with open(f"diag/out/ov3_beta3_rows_{stamp}.json", "w") as f:
+                json.dump({"args": vars(a), "rows": res}, f, indent=1)
+        return
     vals = [float(x) for x in a.amps.split(",")]
     amps = tuple((vals[i], vals[i + 1]) for i in range(0, len(vals), 2))
     r = row_par(a.k, a.n / a.k, amps, a.order, a.oind, a.pdens, a.nth, a.mult, workers=a.workers)
