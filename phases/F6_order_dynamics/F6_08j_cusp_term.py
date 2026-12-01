@@ -33,8 +33,9 @@ gamma 0.00025 and 6.25e-5. At gamma = 6.25e-5: holds if |R - 1| <= 0.005 and |x 
 unclear; INSTRUMENT_FAILED if an instrument fails. The card's verdict: FAILED if any part FAILED, PASSED if all three
 PASSED, UNDECIDED otherwise (no instrument failure).
 Instruments:
-  I1 the needle: with one window it equals f68f_1b_exact.phase_A (<= 1e-10 relative) and the per-decade needle agrees
-     to <= 1e-7, at the two development phases (eps 8 p 2 theta 0.7; eps 12 p 2.4 theta 5.08) and at one phase of the
+  I1 the needle: with one window it equals f68f_1b_exact.phase_A (<= 1e-10 relative; N_V 4001, N_PSI 4001) and the
+     per-decade needle agrees to <= 1e-7 with phase_A on the refined grid N_V 8001, N_PSI 16001 (revision of 1 Dec;
+     the 4001 grid's own error is reported), at the two development phases (eps 8 p 2 theta 0.7; eps 12 p 2.4 theta 5.08) and at one phase of the
      part's eps (p = p_c / 2, theta = -p/2 + 1);
   I2 control without a cusp: eps 9, p = theta = 0 (one ray), local exponent of J between gamma 0.008 and 0.004 in
      [2.7, 3.3] (gamma^3, not 11/7);
@@ -363,18 +364,32 @@ def patch_sum(rows, key, sig_max=16.0):
 # =============================================================================
 
 def check_task(eps, p, th):
-    """I1: the needle of this file against f68f_1b_exact.phase_A (one window, the q of EX.QS)."""
+    """I1: the needle of this file against f68f_1b_exact.phase_A (one window, the q of EX.QS). (a) Identity: the needle
+    with one window and the reference's grid (N_V 4001, N_PSI 4001) equals phase_A. (b) Accuracy: the per-decade needle
+    against phase_A on the refined grid I1_REF (N_V, N_PSI). Revision 1 Dec (author, 1 Dec): (b) compared with the
+    4001 grid, whose own trapezoid error at small q exceeds the tolerance at eps 16 (1.0e-7) and 30 (7e-6); the
+    per-decade needle is stable under NPSI x2, x4 (~1e-10) and the refined reference moves towards it."""
     qs = list(EX.QS)
     cmax = max(qs) ** 2 / 2
     pre = rays_row(eps, p, [th], cmax)[0]
-    EX.N_V = 4001
-    ref, _ = EX.phase_A(eps, p, th, pre[0], pre[1], qs=qs)
     cs = np.array([q * q / 2 for q in qs])
-    one = Needle(eps, p, th, cmax, pre=pre, nv=4001).A(cs, decades=False, npsi=EX.N_PSI, renorm=False, wfloor=0.1)
+    nv0, npsi0 = EX.N_V, EX.N_PSI
+    try:
+        EX.N_V, EX.N_PSI = 4001, 4001
+        ref, _ = EX.phase_A(eps, p, th, pre[0], pre[1], qs=qs)
+        one = Needle(eps, p, th, cmax, pre=pre, nv=4001).A(cs, decades=False, npsi=EX.N_PSI, renorm=False, wfloor=0.1)
+        EX.N_V, EX.N_PSI = I1_REF
+        ref2, _ = EX.phase_A(eps, p, th, pre[0], pre[1], qs=qs)
+    finally:
+        EX.N_V, EX.N_PSI = nv0, npsi0
     dec = Needle(eps, p, th, cmax, pre=pre).A(cs)
     r = np.array([ref[q] for q in qs])
+    r2 = np.array([ref2[q] for q in qs])
     return {"eps": eps, "p": p, "th": th, "dev_one": float(np.max(np.abs(one / r - 1))),
-            "dev_dec": float(np.max(np.abs(dec / r - 1)))}
+            "dev_dec": float(np.max(np.abs(dec / r2 - 1))), "dev_dec_4001": float(np.max(np.abs(dec / r - 1)))}
+
+
+I1_REF = (8001, 16001)       # (EX.N_V, EX.N_PSI) of the reference for I1 (b)
 
 
 def control_task(eps, p, th, gammas):
@@ -528,7 +543,8 @@ def run(p, ctx):
     for c in chk:
         if "error" not in c:
             L.append(f"  I1 needle eps {c['eps']:g} p {c['p']:.5f} theta {c['th']:.5f}: one window {c['dev_one']:.1e} "
-                     f"(tol {p['i1_one']:g}), per decade {c['dev_dec']:.1e} (tol {p['i1_dec']:g})")
+                     f"(tol {p['i1_one']:g}), per decade {c['dev_dec']:.1e} against the grid {I1_REF[0]} x "
+                     f"{I1_REF[1]} (tol {p['i1_dec']:g}; against 4001: {c['dev_dec_4001']:.1e}, reported)")
     L.append(f"  I1 {'OK' if i1_ok else 'FAILED'}")
     # I2
     i2_ok = "error" not in ctl and p["i2_lo"] <= ctl["x"] <= p["i2_hi"]

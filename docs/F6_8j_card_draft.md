@@ -1,17 +1,29 @@
-# Card F6.8j (draft 1, NOT frozen): the cusp term of the optical age term, π² < ε < 4π²
+# Card F6.8j (draft 2, NOT frozen): the cusp term of the optical age term, π² < ε < 4π²
 
-**Status: draft 1, 30 Nov 2026.**
-- The choices follow decision 54. The test file is phases/F6_order_dynamics/F6_08j_cusp_term.py (md5 fd921176,
-  sha256 c766b222…).
-- At the author's request (17:44) the file was handed over before the smoke run had finished; the author runs the
-  parts on his PC.
-- Smoke run done so far:
+**Status: draft 2, 1 Dec 2026.**
+- The choices follow decision 54. The test file is phases/F6_order_dynamics/F6_08j_cusp_term.py, revision of 1 Dec
+  (hash in the delivery note). It replaces md5 fd921176 / sha256 c766b222.
+- Smoke run:
   - the copied code gives J and the patch nodes bitwise equal to diag/f68i_d2d.py;
-  - quick run of eps11: I1, I2, I3, I5 OK;
-  - the redesigned I4 at ε 11 (p/p_c 0.9, 0.98, 1.02) and ε 16 (0.9).
-- Not yet exercised: the critical rows at γ = 6.25e-5 for the new ε.
+  - quick runs of eps11 and eps30 with the redesigned I4: I2–I5 OK at both;
+  - critical rows at γ = 6.25e-5 (ns 3, nt 6), row integral / normal form, no guide rays:
+
+    | ε | row 14 (σ̂ −0.113) | row 15 (σ̂ +0.113) | row 10 (σ̂ −1.75) |
+    |---|---|---|---|
+    | 16 | 0.99924 | 0.99905 | 0.99847 |
+    | 30 | 0.99992 | 0.99998 | 0.99972 |
+
+  - I1 failed at ε 30 in the quick run, and on the old file it also fails at ε 16. The cause is the reference grid,
+    not the needle (see I1). It is revised in draft 2.
+- The part eps11 under the old file (record 20261201T001132Z_eps11_seed0_c766b222) gave PASSED: R 0.99782,
+  x 1.5694. It is development for this card, because the file changed. All three parts run again with the revised
+  file.
 - The card is frozen only by the author. Unless the file changes, a part run now becomes the verdict at the freeze,
   because the cache is keyed by the file hash.
+
+**Draft 1 → 2:**
+- I1 (b) is compared with the refined reference (author, 1 Dec);
+- the I2 text now matches the test file (ε 9, band [2.7, 3.3]; draft 1 still had the draft-0 wording ε 8, [2.9, 3.1]).
 
 **Draft 0 → 1:**
 - the constants table;
@@ -139,10 +151,28 @@ Basis of the bands (development, corrected constants):
 
 ## Instruments (INSTRUMENT_FAILED if any fails)
 
-- **I1, the needle.** With one window, the per-decade needle reproduces f68f_1b_exact.phase_A at three phases of
-  each judged ε, within 1e-7 relative (development: ≤ 1.9e-8).
-- **I2, the control without a cusp.** ε = 8, p = θ = 0, one ray. The local exponent between γ = 0.008 and 0.004 lies
-  in [2.9, 3.1] (development: 3.05).
+- **I1, the needle.** Three phases per part: the two development phases (ε 8, p 2, θ 0.7; ε 12, p 2.4, θ 5.08) and
+  one phase of the part's ε (p = p_c/2, θ = −p/2 + 1).
+  - Identity: the needle with one window on the reference's grid (N_V 4001, N_PSI 4001) equals
+    f68f_1b_exact.phase_A within 1e-10 relative.
+  - Accuracy: the per-decade needle agrees with phase_A on the refined grid N_V 8001, N_PSI 16001 within 1e-7
+    relative. The deviation from the 4001 grid is reported only.
+  - Revision of 1 Dec (the author chose it): the first version compared the per-decade needle with the 4001 grid.
+    That grid's own trapezoid error at small q exceeds the tolerance at ε 16 (1.0075e-7) and ε 30 (7.0e-6). The
+    per-decade needle is stable under NPSI ×2 and ×4 (about 1e-10), and the refined reference moves towards it.
+    Deviation of the per-decade needle from the reference at grids 4001 / 16001 / 64001:
+
+    | phase | 4001 | 16001 | 64001 |
+    |---|---|---|---|
+    | ε 8 | 1.9e-8 | 2.9e-9 | 4.3e-10 |
+    | ε 12 | 4.3e-9 | 6.7e-10 | 1.3e-10 |
+    | ε 11 | 6.3e-8 | 1.4e-9 | 2.7e-10 |
+    | ε 16 | 1.0e-7 | 2.4e-9 | 3.6e-10 |
+    | ε 30 | 7.0e-6 | 3.7e-8 | 4.4e-8 |
+
+    At ε 30 a remainder of about 4e-8 stays at 64001; its source is not established.
+- **I2, the control without a cusp.** ε = 9, p = θ = 0, one ray. The local exponent between γ = 0.008 and 0.004 lies
+  in [2.7, 3.3] (γ³, not 11/7; the test file's band; quick runs: 2.876).
 - **I3, symmetry.** J(θ_c + t) = J(θ_c − t) at three phases per ε, within 1e-6 relative (development: ≤ 4e-8).
 - **I4, the cusp count.** At each judged ε, at p/p_c ∈ {0.25, 0.5, 0.9, 0.98, 1.02, 1.1, 1.5, 2.5}:
   - on the line θ = −p/2, the two lowest rays tie (gap ≤ 1e-8, ray search with B.N_V 6400) for p < p_c, and do not
