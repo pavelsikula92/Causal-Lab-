@@ -1,0 +1,47 @@
+Q.4-dev D1 (scan); development, decides nothing; 20261201T105136Z
+  sig scan hbar 0.03 gamma 0.1 sig 1 tau 0.000: J_h +1.1435e-01  J_0 +4.6520e-05
+  sig scan hbar 0.03 gamma 0.1 sig 1 tau 0.500: J_h +1.3519e-01  J_0 -1.6246e-05
+  sig scan hbar 0.03 gamma 0.1 sig 1 tau 2.000: J_h +1.9128e-01  J_0 +4.5083e-07
+  sig scan hbar 0.03 gamma 0.1 sig 2 tau 0.000: J_h +1.4994e-01  J_0 +2.4030e-06
+  sig scan hbar 0.03 gamma 0.1 sig 2 tau 1.414: J_h +1.7517e-01  J_0 -3.4460e-07
+  sig scan hbar 0.03 gamma 0.1 sig 2 tau 5.657: J_h +2.3308e-01  J_0 +1.3121e-08
+  sig scan hbar 0.03 gamma 0.1 sig 4 tau 0.000: J_h +1.9157e-01  J_0 +8.9895e-08
+  sig scan hbar 0.03 gamma 0.1 sig 4 tau 4.000: J_h +2.1812e-01  J_0 -8.3877e-09
+  sig scan hbar 0.03 gamma 0.1 sig 4 tau 16.000: J_h +2.5718e-01  J_0 +4.0096e-10
+  sig scan hbar 0.03 gamma 0.1 sig 8 tau 0.000: J_h +2.3318e-01  J_0 +2.9745e-09
+  sig scan hbar 0.03 gamma 0.1 sig 8 tau 11.314: J_h +2.5214e-01  J_0 -2.3790e-10
+  sig scan hbar 0.03 gamma 0.1 sig 8 tau 45.255: J_h +2.2061e-01  J_0 +1.2408e-11
+  sig scan hbar 0.03 gamma 0.1 sig 16 tau 0.000: J_h +2.5718e-01  J_0 +9.4591e-11
+  sig scan hbar 0.03 gamma 0.1 sig 16 tau 32.000: J_h +2.4572e-01  J_0 -7.1836e-12
+  sig scan hbar 0.03 gamma 0.1 sig 16 tau 128.000: J_h +6.3268e-02  J_0 +3.8985e-13
+  sig scan hbar 0.01 gamma 0.1 sig 1 tau 0.000: J_h +4.6290e-02  J_0 +4.6520e-05
+  sig scan hbar 0.01 gamma 0.1 sig 1 tau 0.500: J_h +5.6694e-02  J_0 -1.6246e-05
+  sig scan hbar 0.01 gamma 0.1 sig 1 tau 2.000: J_h +8.9050e-02  J_0 +4.5083e-07
+  sig scan hbar 0.01 gamma 0.1 sig 2 tau 0.000: J_h +6.4284e-02  J_0 +2.4030e-06
+  sig scan hbar 0.01 gamma 0.1 sig 2 tau 1.414: J_h +7.8757e-02  J_0 -3.4460e-07
+  sig scan hbar 0.01 gamma 0.1 sig 2 tau 5.657: J_h +1.2295e-01  J_0 +1.3121e-08
+  sig scan hbar 0.01 gamma 0.1 sig 4 tau 0.000: J_h +8.9100e-02  J_0 +8.9895e-08
+  sig scan hbar 0.01 gamma 0.1 sig 4 tau 4.000: J_h +1.0892e-01  J_0 -8.3877e-09
+  sig scan hbar 0.01 gamma 0.1 sig 4 tau 16.000: J_h +1.6872e-01  J_0 +4.0096e-10
+  sig scan hbar 0.01 gamma 0.1 sig 8 tau 0.000: J_h +1.2297e-01  J_0 +2.9745e-09
+  sig scan hbar 0.01 gamma 0.1 sig 8 tau 11.314: J_h +1.4982e-01  J_0 -2.3790e-10
+  sig scan hbar 0.01 gamma 0.1 sig 8 tau 45.255: J_h +2.2970e-01  J_0 +1.2408e-11
+  sig scan hbar 0.01 gamma 0.1 sig 16 tau 0.000: J_h +1.6873e-01  J_0 +9.4591e-11
+  sig scan hbar 0.01 gamma 0.1 sig 16 tau 32.000: J_h +2.0464e-01  J_0 -7.1836e-12
+  sig scan hbar 0.01 gamma 0.1 sig 16 tau 128.000: J_h +3.0931e-01  J_0 +3.8985e-13
+  gamma scan hbar 0.03 (ell 3.923e-03) sig 0 tau 0 gamma 0.4: J_h +2.7850e-02  J_blur +1.9868e-02  J_0 +1.9281e-02
+  gamma scan hbar 0.03 (ell 3.923e-03) sig 0 tau 0 gamma 0.2: J_h +3.3397e-02  J_blur +1.9971e-02  J_0 +1.7464e-02
+  gamma scan hbar 0.03 (ell 3.923e-03) sig 0 tau 0 gamma 0.1: J_h +4.4122e-02  J_blur +2.6146e-02  J_0 +1.5817e-02
+  gamma scan hbar 0.03 (ell 3.923e-03) sig 0 tau 0 gamma 0.05: J_h +6.0805e-02  J_blur +5.2684e-02  J_0 +1.4326e-02
+  gamma scan hbar 0.03 (ell 3.923e-03) sig 0 tau 0 gamma 0.025: J_h +6.3507e-02  J_blur +1.1609e-01  J_0 +1.2975e-02
+  gamma scan hbar 0.03 (ell 3.923e-03) sig 4 tau 0 gamma 0.4: J_h +6.8941e-02  J_blur +3.1299e-04  J_0 +4.5921e-06
+  gamma scan hbar 0.03 (ell 3.923e-03) sig 4 tau 0 gamma 0.2: J_h +1.2513e-01  J_blur +1.2264e-03  J_0 +6.6499e-07
+  gamma scan hbar 0.03 (ell 3.923e-03) sig 4 tau 0 gamma 0.1: J_h +1.9157e-01  J_blur +4.8272e-03  J_0 +8.9895e-08
+  gamma scan hbar 0.03 (ell 3.923e-03) sig 4 tau 0 gamma 0.05: J_h +3.0853e-02  J_blur +1.8609e-02  J_0 +1.1701e-08
+  gamma scan hbar 0.03 (ell 3.923e-03) sig 4 tau 0 gamma 0.025: J_h -6.8456e-03  J_blur +6.7827e-02  J_0 +1.4931e-09
+  gamma scan hbar 0.03 (ell 3.923e-03) sig 16 tau 0 gamma 0.4: J_h +1.3261e-01  J_blur +2.1892e-04  J_0 +5.9215e-09
+  gamma scan hbar 0.03 (ell 3.923e-03) sig 16 tau 0 gamma 0.2: J_h +2.2743e-01  J_blur +8.7129e-04  J_0 +7.5111e-10
+  gamma scan hbar 0.03 (ell 3.923e-03) sig 16 tau 0 gamma 0.1: J_h +2.5718e-01  J_blur +3.4478e-03  J_0 +9.4591e-11
+  gamma scan hbar 0.03 (ell 3.923e-03) sig 16 tau 0 gamma 0.05: J_h -1.2383e-01  J_blur +1.3462e-02  J_0 +1.1875e-11
+  gamma scan hbar 0.03 (ell 3.923e-03) sig 16 tau 0 gamma 0.025: J_h -4.5848e-06  J_blur +5.0805e-02  J_0 +1.4940e-12
+(19 s)

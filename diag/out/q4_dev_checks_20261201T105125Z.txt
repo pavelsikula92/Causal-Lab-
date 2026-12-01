@@ -1,0 +1,27 @@
+Q.4-dev D1 (checks); development, decides nothing; 20261201T105125Z
+  levels sig 0 tau 0 hbar 0.1: 11 levels up to E_0 + 1, grid 485 -> 968: max |dE| 2.4e-06, E_0 - Vmin 1.953204e-02
+  levels sig 0 tau 0 hbar 0.01: 111 levels up to E_0 + 1, grid 3109 -> 6217: max |dE| 3.2e-06, E_0 - Vmin 9.065968e-04
+  levels sig -4 tau 0 hbar 0.05: 16 levels up to E_0 + 1, grid 1242 -> 2483: max |dE| 1.5e-06, E_0 - Vmin 7.055364e-02
+  levels sig 9 tau 0 hbar 0.02: 17 levels up to E_0 + 1, grid 844 -> 1686: max |dE| 1.7e-06, E_0 - Vmin 3.000833e-02
+  levels sig -2 tau 5 hbar 0.03: 11 levels up to E_0 + 1, grid 629 -> 1256: max |dE| 1.7e-06, E_0 - Vmin 5.008462e-02
+  pure quartic hbar 0.01: E_0 / hbar^(4/3) 0.42080491 (known 0.42080497)
+  harmonic sig 9 hbar 0.02: (E_n+1 - E_n) / (hbar sqrt sig) = 1.00055, 1.00111, 1.00166, 1.00221, 1.00277 (anharmonic corrections expected)
+  Weyl sig 0 tau 0 hbar 0.1: w_h(ref Vmin)/w - 1 at c 0.3, 1, 3: -1.8e-02, -8.7e-04, -3.8e-04
+  Weyl sig 0 tau 0 hbar 0.03: w_h(ref Vmin)/w - 1 at c 0.3, 1, 3: -4.0e-04, -7.2e-05, -4.3e-05
+  Weyl sig 0 tau 0 hbar 0.01: w_h(ref Vmin)/w - 1 at c 0.3, 1, 3: -5.0e-05, -1.5e-05, -2.1e-06
+  Weyl sig -2 tau 0 hbar 0.1: w_h(ref Vmin)/w - 1 at c 0.3, 1, 3: -8.3e-02, +1.5e-04, -3.4e-04
+  Weyl sig -2 tau 0 hbar 0.03: w_h(ref Vmin)/w - 1 at c 0.3, 1, 3: -9.3e-04, +3.5e-05, -4.3e-05
+  Weyl sig -2 tau 0 hbar 0.01: w_h(ref Vmin)/w - 1 at c 0.3, 1, 3: -9.3e-04, +6.4e-06, -3.5e-06
+  Weyl sig -2 tau 0.3 hbar 0.1: w_h(ref Vmin)/w - 1 at c 0.3, 1, 3: -8.9e-02, -1.0e-03, -3.1e-04
+  Weyl sig -2 tau 0.3 hbar 0.03: w_h(ref Vmin)/w - 1 at c 0.3, 1, 3: -2.5e-03, -5.9e-05, -2.1e-05
+  Weyl sig -2 tau 0.3 hbar 0.01: w_h(ref Vmin)/w - 1 at c 0.3, 1, 3: -3.8e-04, -6.0e-05, -2.5e-06
+  Weyl sig 2 tau 0.5 hbar 0.1: w_h(ref Vmin)/w - 1 at c 0.3, 1, 3: -1.7e-03, -4.9e-03, -2.3e-04
+  Weyl sig 2 tau 0.5 hbar 0.03: w_h(ref Vmin)/w - 1 at c 0.3, 1, 3: -2.7e-03, -4.3e-04, -4.9e-05
+  Weyl sig 2 tau 0.5 hbar 0.01: w_h(ref Vmin)/w - 1 at c 0.3, 1, 3: -1.7e-05, -2.0e-05, -3.5e-07
+  blur ell 0.01 sig -2 tau 0.3: w_b/w - 1 = +1.1e-03, +2.3e-04
+  blur ell 0.001 sig -2 tau 0.3: w_b/w - 1 = +1.2e-05, +2.4e-06
+  J_h sig 0 tau 0 gamma 0.1 hbar 0.01: +2.36682857e-02 (315 levels); nodes x2 1.8e-15, grid x2 6.7e-10, tau -> -tau 0.0e+00; classical +1.58172004e-02
+  J_h sig -3 tau 0.2 gamma 0.05 hbar 0.03: -4.46700725e-02 (51 levels); nodes x2 6.7e-09, grid x2 7.2e-08, tau -> -tau 1.5e-11; classical -7.63945690e-08
+  J_h sig 4 tau 1 gamma 0.02 hbar 0.01: +1.31611161e-01 (39 levels); nodes x2 1.7e-11, grid x2 2.4e-09, tau -> -tau 2.6e-12; classical -1.19771155e-10
+  J_h sig 0 tau 0 gamma 0.003 hbar 0.03: +1.61562482e-16 (8 levels); nodes x2 2.0e+00, grid x2 0.0e+00, tau -> -tau 0.0e+00; classical +9.58463348e-03
+(11 s)

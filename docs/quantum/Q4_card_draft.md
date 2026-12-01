@@ -1,5 +1,43 @@
 # Q.4 — the cusp term under a sum with phases (card, draft 0, 1 Dec 2026)
 
+> **D1 result (1 Dec, after decision 56; development, decides nothing): the plane integral does not converge.
+> The card cannot be frozen in this form.**
+>
+> Records: diag/out/q4_dev_checks_20261201T105125Z and diag/out/q4_dev_scan_20261201T105136Z
+> (diag/q4_dev.py).
+>
+> **The numerics are stable.**
+> - Levels: grid ×2 changes them by ≤ 3e-6 absolute. The pure-quartic E_0/ħ^{4/3} is 0.42080491, against
+>   0.42080497 known.
+> - Weyl: with V_min as the reference, w_ħ → w as ħ → 0 (≤ 5e-5 at ħ 0.01, c ≥ 0.3).
+> - J_ħ: nodes ×2 change it by ≤ 7e-9 and the grid ×2 by ≤ 7e-8; τ → −τ holds to ≤ 2e-11.
+> - Blur: w_b → w as ℓ → 0.
+>
+> **The construction does not localise at the cusp.** At γ = 0.1, ħ = 0.03 (scan record):
+>
+> | point | classical J | J_ħ (R2, reference E_0) | J_blur (N2, ℓ = e₀ħ^{4/3}) |
+> |---|---|---|---|
+> | σ = 4, τ = 0 | 9.0e-8 | 0.19 | 4.8e-3 |
+> | σ = 16, τ = 0 | 9.5e-11 | 0.26 | 3.4e-3 |
+>
+> - Far from the cusp the classical J falls as σ^{−5}. J_ħ stays of order 0.1 (oscillating in γ with the level
+>   kinks), and J_blur stays of order 1e-3. Neither falls with σ or with τ, so ∫dσ dτ diverges for both.
+> - At fixed σ = 16, J_blur grows as γ^{−2} as γ falls (2.2e-4, 8.7e-4, 3.4e-3, 1.3e-2, 5.1e-2 for γ = 0.4 … 0.025).
+>
+> **Reading (unverified explanation).**
+> - The age term exists because the BD moments μ₀–μ₂ cancel the needle's short-interval (small-c) structure, and
+>   they cancel it only for the exact classical form.
+> - Each modification at the scale ħ^{4/3} or ℓ breaks that cancellation at every point of the plane:
+>   - a counted ground level, w_ħ ≈ (3πħ/2√2)c below the first gap;
+>   - level kinks;
+>   - a blurred threshold with w_b(0) > 0.
+> - The cusp-specific part is then not separable without a further choice.
+>
+> Options for the author:
+> 1. D1b: subtract a cusp-free reference at the same ħ, with a free choice of the reference.
+> 2. Close Q.4 in this form, record D1, continue with F6.12, and return with R3 after Q.2 and Q.3.
+> 3. Look for a quantisation that keeps the short-interval cancellation.
+
 **Status: draft 0, NOT frozen.** Requested by the author on 1 Dec, 10:09 ("připrav Q4 už teď"), and fourth in the order
 of decision 52.
 - Q.4 depends on Q.1 (PASSED, replicated) and on F6.8j, whose three parts are now running on the author's PC.
