@@ -4,7 +4,8 @@ The verdicts of the quantum tests (IDs Q.n) and their reading, kept apart from t
 (`docs/findings.md`). The notes and the rules of the section are in `docs/quantum/README.md`, the planned tests in
 `docs/quantum/planned_tests.csv`.
 
-State of 30 Nov 2026: the section is open (decision 49); two verdicts (Q.1 PASSED, Q.1c FAILED).
+State of 1 Dec 2026: the section is open (decision 49); two verdicts (Q.1 PASSED, Q.1c FAILED); Q.4 in the form R2
+closed without a verdict (decision 57).
 
 ## Holds
 
@@ -88,6 +89,66 @@ State of 30 Nov 2026: the section is open (decision 49); two verdicts (Q.1 PASSE
     known to depart from the continuum at small eigenvalues: Sorkin and Yazdi, arXiv:1611.10281; Afshordi et al.,
     arXiv:1207.7101), or a fluctuation near the threshold (p 0.00085 against 0.001). The replication (seed 1,
     decision 52) is the next step; none of this changes the verdict of seed 0.
+
+## Closed without a verdict
+
+- **Q.4 D1: the quantised soft mode (R2) and the classical blur (N2) change the age term over the whole plane;
+  the cusp term cannot be isolated in this form (development, no verdict; decisions 56 and 57)**
+  - **Setup:** card docs/quantum/Q4_card_draft.md draft 0 (not frozen; closed by decision 57). Script
+    diag/q4_dev.py, Claude's container, 1 Dec. Cusp normal form V(a) = a⁴/4 + σa²/2 + τa, λ = N′ = 1, dimensionless
+    ħ = 0.03.
+    - R2: w_ħ(c) = (3πħ/(2√2)) Σ_n (c − (E_n − E_0))₊, reference E_0.
+    - N2: the classical needle blurred by a Gaussian of width ℓ = e₀ħ^{4/3}, e₀ = 0.420805.
+    - Classical control: the needle of f68i_d2b_nf, whose plane integral is Cγ^{11/7}, C = −8.8324e-3.
+  - **Records:** diag/out/q4_dev_checks_20261201T105125Z, q4_dev_scan_20261201T105136Z,
+    q4_dev_domain_20261201T112256Z (.txt and .json each).
+  - **Numerics of R2 (checks): stable.**
+    - The levels pass the harmonic and pure-quartic checks and grid halving.
+    - w_ħ with V_min as the reference tends to w as ħ → 0 (Weyl/Riesz).
+    - J_ħ is stable against nodes and grid, and symmetric in τ.
+  - **Locality (scan).** Away from the cusp, J_ħ and J_blur do not fall with σ or τ, while the classical J falls
+    as σ⁻⁵.
+  - **Procedure for the plane integral (domain).**
+    - The plane is laid out in the canonical variables of the cusp: σ = γ^{4/7}σ̂, τ = γ^{6/7}τ̂.
+    - Rows: |σ̂| ≤ Σ̂, with Σ̂ = 1, 2, 4, …, 1024 (Gauss-Legendre, 3 nodes per segment).
+    - Columns: τ̂ ≤ t·max(|σ̂|, 1)^{3/2}, with t = 0.1, 0.3, 1, 4, 10, 30 (the τ segments of f68i_d2b_nf, 6 nodes
+      each).
+    - No tail fits. γ = 0.4, 0.1, 0.025 at ħ 0.03.
+  - **Classical control.**
+    - The partial integrals settle for Σ̂ ≥ 8 and t ≥ 4, at 0.908 Cγ^{11/7} for all three γ. The canonical layout
+      makes the classical term exactly self-similar, so the equal ratio is by construction.
+    - The 9 % shortfall is the σ̂ quadrature. A scratch check at γ 0.1 (Σ̂ ≤ 32, t ≤ 10) gives 0.908 with 3/6
+      nodes, 0.997 with 6/6 and 0.9993 with 8/16.
+    - In the far corner (Σ̂ ≥ 256 with t = 30, and Σ̂ = 1024 with t ≥ 4) the control itself drifts away from its
+      plateau, up to −9.9e-3 against −2.15e-4 at γ 0.1. This layout does not resolve that corner.
+  - **Results** (the partial integral at Σ̂ = 1024, t = 30; the last factor is per doubling of Σ̂):
+
+    | γ | Cγ^{11/7} | classical | blur N2 | quantum R2 |
+    |---|---|---|---|---|
+    | 0.4 | −2.09e-3 | −1.90e-3 (plateau) | +2.2e4, ×4.8 | +3.6e8, ×4.9 (×7.4 at t 0.1) |
+    | 0.1 | −2.37e-4 | −2.15e-4 (plateau) | +5.9e4, ×4.8 | −7.7e5, ×2.1; changes sign between Σ̂ 16 and 32 |
+    | 0.025 | −2.68e-5 | −2.43e-5 (plateau) | +1.5e5, ×4.8 | −0.593; −0.539, −0.550, −0.556, −0.570 at Σ̂ 64 … 512 |
+
+    - **Blur** grows steadily with Σ̂ and with t at all three γ, without settling. Its size at fixed domain grows as
+      γ falls.
+    - **R2** grows without settling at γ 0.4 and 0.1.
+    - At γ 0.025, R2 levels off near −0.55 and then drifts by a few per cent at Σ̂ ≥ 512. That drift lies where the
+      layout's own control starts to drift, so this run does not decide whether R2 converges there.
+    - Where R2 levels off, it is about 2×10⁴ times the cusp term, and most of it comes from |σ̂| ≈ 4–64, away from
+      the cusp.
+  - **Reading (decision 57).**
+    - The numerical implementation of R2 passed.
+    - Within this domain, the construction does not show the convergence over the plane that an isolated cusp term
+      needs. Where it may converge, it is dominated by the region away from the cusp.
+    - So R2 cannot test the quantum regulation of the cusp on its own. H3 stays open.
+  - **Not established:**
+    - Whether the R2 and blur integrals diverge in the mathematical sense. A finite domain shows steady growth,
+      not a proof.
+    - Whether R2 at small γ converges.
+    - How the growth depends on ħ: only ħ 0.03 was run.
+  - **Correction (Claude):** on 1 Dec Claude first called the R2 plane integral divergent from a table of three
+    points. That was too strong. The author pointed it out in decision 57, and this entry states what the domain run
+    shows instead.
 
 ## Open
 

@@ -18,6 +18,8 @@ Stages (python -m diag.q4_dev <stage> [options]):
     checks    the levels (grid halving, harmonic spacing, pure-quartic E_0), Weyl (w_h with Vmin -> w), J_h against
               doubled s nodes, symmetry in tau;
     scan      J_h, J_blur and the classical J away from the cusp (sig 1..16, three tau) and against gamma;
+    domain    the plane integral of each needle over growing domains (|sig_hat| <= 1 ... 1024, tau_hat <= 0.1 ... 30
+              max(|sig|,1)^1.5), without tail fits, at several gamma: does it settle or grow;
     plane     I_h, I_b and I_0 on the f68i_d2b_nf plane at the given hbar and gamma, with the sig tails of each
               (power fits as f68i_d2b_nf.plane) reported separately;
 Output diag/out/q4_dev_<stage>_<UTC time>.json and .txt.
@@ -312,6 +314,85 @@ def stage_scan(L, D):
             print(L[-1], flush=True)
 
 
+SIG_DOM = [1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0, 256.0, 512.0, 1024.0]
+T_DOM = [0.0, 0.1, 0.3, 1.0, 4.0, 10.0, 30.0]        # t = tau / max(|sig|, 1)^1.5; the reported cumulative columns
+
+
+def dom_row(args):
+    """Row integrals 2 int_0^{t_k s3} J dtau at one canonical sig_hat, cumulative at the T_DOM columns, for one needle.
+    The plane is laid out in the canonical variables of the cusp, sig = gamma^(4/7) sig_hat, tau = gamma^(6/7) tau_hat
+    (the scaling of the classical term; F6.8j patch_nodes), with the tau segments of f68i_d2b_nf.tau_nodes at gamma 1
+    (the tie window with 2 nt nodes for sig_hat < 0, the fold line t = 2/3^1.5), extended from t = 10 to 30. The
+    returned integrals include the tau Jacobian gamma^(6/7); the sig Jacobian gamma^(4/7) is applied by the caller."""
+    sh, gam, hb, which, nt = args
+    a_s, a_t = gam ** (4 / 7), gam ** (6 / 7)
+    s3 = max(abs(sh), 1.0) ** 1.5
+    if sh < 0:
+        tw = min(2.5 * abs(sh) ** -0.25, 0.1 * s3)
+        tb = [0.0, tw] + [t * s3 for t in NF.T_BRK_NEG if t * s3 > tw] + [30.0 * s3]
+        nts = [2 * nt] + [nt] * (len(tb) - 2)
+    else:
+        tb = [t * s3 for t in NF.T_BRK_POS] + [30.0 * s3]
+        nts = [nt] * (len(tb) - 1)
+    marks = [t * s3 for t in T_DOM[1:]]
+    segs = []
+    for (a, b), n in zip(zip(tb[:-1], tb[1:]), nts):
+        cuts = [m for m in marks if a < m < b]
+        pts = [a] + cuts + [b]
+        segs += [(u, v, n, any(abs(v - m) <= 1e-12 * s3 for m in marks)) for u, v in zip(pts[:-1], pts[1:])]
+    ell = E0_QUARTIC * hb ** (4 / 3)
+    sig = a_s * sh
+    cum, tot, t0 = [], 0.0, time.time()
+    for a, b, n, mark in segs:
+        x, w = np.polynomial.legendre.leggauss(n)
+        part = 0.0
+        for th, wt in zip(0.5 * (b - a) * (x + 1) + a, 0.5 * (b - a) * w):
+            tau = a_t * float(th)
+            if which == "q":
+                j = J_quant(sig, tau, gam, hb)[0]
+            elif which == "b":
+                j = J_blur(sig, tau, gam, ell)
+            else:
+                j = NF.J(sig, tau, gam)
+            part += wt * j
+        tot += 2.0 * a_t * part
+        if mark:
+            cum.append(tot)
+    return {"sig_hat": sh, "sig": sig, "which": which, "gam": gam, "cum": cum, "seconds": time.time() - t0}
+
+
+def stage_domain(L, D, pool, gams, hb, ns, nt):
+    """The plane integral over growing domains |sig| <= Sig, tau <= t max(|sig|,1)^1.5 (no tail fits): does it
+    settle (classical) or grow (quantum, blur)?"""
+    brk = [0.0] + SIG_DOM
+    x, w = np.polynomial.legendre.leggauss(ns)
+    nodes = []
+    for lo, hi in zip(brk[:-1], brk[1:]):
+        for xi, wi in zip(0.5 * (hi - lo) * (x + 1) + lo, 0.5 * (hi - lo) * w):
+            nodes += [(float(xi), float(wi), hi), (float(-xi), float(wi), hi)]
+    L.append(f"  domain (canonical sig_hat = sig / gamma^(4/7), tau_hat = tau / gamma^(6/7)): sig_hat nodes "
+             f"Gauss-Legendre {ns} per segment of {brk} (both signs); tau columns t = "
+             f"{T_DOM} (t = tau / max(|sig|,1)^1.5) inside the tau segments of f68i_d2b_nf.tau_nodes extended to t = 30, "
+             f"{nt} nodes each (the tie window 2 x {nt}); hbar {hb:g}")
+    for gam in gams:
+        for which in ("c", "b", "q"):
+            t0 = time.time()
+            rows = pool.map(dom_row, [(s, gam, hb, which, nt) for s, _, _ in nodes])
+            tab = np.zeros((len(SIG_DOM), len(T_DOM) - 1))
+            for (s, wi, hi), r in zip(nodes, rows):
+                k = SIG_DOM.index(hi)
+                tab[k:, :] += gam ** (4 / 7) * wi * np.array(r["cum"])
+            D.setdefault("domain", []).append({"gam": gam, "hb": hb, "which": which, "Sig_hat": SIG_DOM,
+                                               "t": T_DOM[1:], "partial": tab.tolist(), "rows": rows})
+            name = {"c": "classical", "b": "blur", "q": "quantum R2"}[which]
+            L.append(f"  [{name}] gamma {gam:g}: partial plane integrals (rows: |sig_hat| <= Sig_hat, i.e. |sig| <= "
+                     f"{gam ** (4 / 7):.4f} Sig_hat; columns: t <= " + ", ".join(f"{t:g}" for t in T_DOM[1:])
+                     + f"); classical cusp term C gamma^(11/7) = {C_CUSP * gam ** (11 / 7):+.4e}  ({time.time() - t0:.0f} s)")
+            for k, S in enumerate(SIG_DOM):
+                L.append(f"    Sig_hat {S:>4g}: " + "  ".join(f"{v:+.4e}" for v in tab[k]))
+            print("\n".join(L[-len(SIG_DOM) - 1:]), flush=True)
+
+
 def stage_plane(L, D, pool, ns, nt, gams, hbs, which):
     for hb in hbs:
         for gam in gams:
@@ -331,7 +412,7 @@ def stage_plane(L, D, pool, ns, nt, gams, hbs, which):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["checks", "scan", "plane"])
+    ap.add_argument("stage", choices=["checks", "scan", "domain", "plane"])
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--ns", type=int, default=3)
     ap.add_argument("--nt", type=int, default=6)
@@ -347,6 +428,9 @@ def main():
         stage_checks(L, D)
     elif a.stage == "scan":
         stage_scan(L, D)
+    elif a.stage == "domain":
+        with Pool(a.workers) as pool:
+            stage_domain(L, D, pool, [float(x) for x in a.gammas.split(",")], float(a.hbars), a.ns, a.nt)
     else:
         with Pool(a.workers) as pool:
             stage_plane(L, D, pool, a.ns, a.nt, [float(x) for x in a.gammas.split(",")],

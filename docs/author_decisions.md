@@ -1478,3 +1478,20 @@ Claude offered three options:
 - **Principle (the author):** "kvantová část nesmí dostat právo rozbít klasické strukturální vztahy jen proto, aby
   odstranila jeden nepříjemný člen. Potřebujeme kvantovou konstrukci, která bude s klasickou teorií kompatibilní ve
   správné limitě, ne konstrukci, která problém vyhladí za cenu ztráty zbytku teorie."
+
+**Note (Claude, 1 Dec, 13:45): what the domain run shows.** Before this decision, Claude had called the R2 plane
+integral divergent. That rested on three points, and the author was right that it proves nothing. The domain run
+(diag/out/q4_dev_domain_20261201T112256Z) states the procedure. Details are in docs/quantum/findings.md (Q.4 D1).
+- **Procedure.**
+  - The plane in the canonical variables of the cusp: |σ̂| ≤ 1024, τ̂ ≤ 30·max(|σ̂|, 1)^{3/2}.
+  - γ 0.4, 0.1, 0.025 at ħ 0.03.
+  - Partial integrals at each doubling of the domain.
+- **The classical control settles** at the cusp term. The coarse layout reaches 0.908 Cγ^{11/7}, and a finer
+  quadrature reaches 0.9993. The control does not resolve the far corner of the domain.
+- **The blur (N2) grows** at every γ, about ×4.8 per doubling, without settling.
+- **R2 grows without settling** at γ 0.4 and 0.1, up to 3.6e8 and −7.7e5, against a cusp term of order 1e-3 to 1e-4.
+- **At γ 0.025, R2 levels off** near −0.55 to −0.59 (about 2×10⁴ times the cusp term), mostly from the region away
+  from the cusp. Whether it converges is not decided within the domain.
+
+The decision stands as the author worded it: within the domain, R2 does not show the convergence that an isolated
+cusp term needs, and where it may converge, it is not local. Divergence in the mathematical sense is not claimed.
