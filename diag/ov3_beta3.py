@@ -809,17 +809,29 @@ def row_par(k, T, amps=((1.0, 0.0),), order=3, oind=1.0, pdens=1.0, nth=8, mult=
             "per_dir": [p.tolist() for p in parts], "time": time.time() - t0}
 
 
-def kappa_row(k, n, workers=2, mult=1.0, nth=8, oind=1.0, pdens=1.0):
+def kappa_row(k, n, workers=2, mult=1.0, nth=8, oind=1.0, pdens=1.0, n_s=16, part="both"):
     """One row of the F6.12 reading: D20 from (1, 0) at second order, D21 from (1, 1) at third order;
     K_dir = -8 D20 / k^2, beta - 1 = D21 / (3 D20), kappa3 = 64 D21 / (3 k^2) (OV3 10.2, u = b h / 2)."""
+    # n_s: Gauss nodes per kernel panel in s. 8 is NOT enough at small k: the edge terms of the optical ball grow
+    # like T^2 and cancel against the bulk only after the s integral (k 0.08: K_dir 1.023473 / 1.022505 / 1.022563
+    # at n_s 8 / 12 / 16, F6.8g combination 1.022564); default 16.
+    # part: "2" (D20 only), "3" (D21 only) or "both"; the parts are combined in the reading (kappa_combine).
     T = n / k
-    r2 = row_par(k, T, ((1.0, 0.0),), 2, oind, pdens, nth, mult, workers=workers)
-    r3 = row_par(k, T, ((1.0, 1.0),), 3, oind, pdens, nth, mult, workers=workers)
-    D20 = float(r2["D"][(1.0, 0.0)][2])
-    D21 = float(r3["D"][(1.0, 1.0)][3])
-    return {"k": k, "n": n, "T": T, "mult": mult, "nth": nth, "D20": D20, "D21": D21,
-            "D2_11": float(r3["D"][(1.0, 1.0)][2]), "K_dir": -8.0 * D20 / k / k, "beta_m1": D21 / (3.0 * D20),
-            "kappa3": 64.0 * D21 / (3.0 * k * k), "time": r2["time"] + r3["time"]}
+    out = {"k": k, "n": n, "T": T, "mult": mult, "nth": nth, "n_s": n_s, "part": part, "time": 0.0}
+    nan = float("nan")
+    D20 = D21 = nan
+    if part in ("2", "both"):
+        r2 = row_par(k, T, ((1.0, 0.0),), 2, oind, pdens, nth, mult, n_s=n_s, workers=workers)
+        D20 = float(r2["D"][(1.0, 0.0)][2])
+        out["time"] += r2["time"]
+    if part in ("3", "both"):
+        r3 = row_par(k, T, ((1.0, 1.0),), 3, oind, pdens, nth, mult, n_s=n_s, workers=workers)
+        D21 = float(r3["D"][(1.0, 1.0)][3])
+        out["D2_11"] = float(r3["D"][(1.0, 1.0)][2])
+        out["time"] += r3["time"]
+    out.update({"D20": D20, "D21": D21, "K_dir": -8.0 * D20 / k / k, "beta_m1": D21 / (3.0 * D20),
+                "kappa3": 64.0 * D21 / (3.0 * k * k)})
+    return out
 
 
 def main():
@@ -836,17 +848,19 @@ def main():
     ap.add_argument("--mult", type=float, default=1.0)
     ap.add_argument("--amps", default="1,0")
     ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--n_s", type=int, default=16)
+    ap.add_argument("--part", choices=["2", "3", "both"], default="both")
     a = ap.parse_args()
     if a.stage == "rows":
         stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
         res = []
         for k in [float(x) for x in a.ks.split(",")]:
-            r = kappa_row(k, a.n, a.workers, a.mult, a.nth, a.oind, a.pdens)
+            r = kappa_row(k, a.n, a.workers, a.mult, a.nth, a.oind, a.pdens, a.n_s, a.part)
             res.append(r)
-            print(f"k {k:g} n {a.n:g} T {r['T']:.2f} mult {a.mult:g}: D20 {r['D20']:+.9e} D21 {r['D21']:+.9e}  "
+            print(f"k {k:g} n {a.n:g} T {r['T']:.2f} mult {a.mult:g} n_s {a.n_s} part {a.part}: D20 {r['D20']:+.9e} D21 {r['D21']:+.9e}  "
                   f"K_dir {r['K_dir']:.6f}  beta-1 {r['beta_m1']:+.6f}  kappa3 {r['kappa3']:+.5f}  ({r['time']:.0f} s)",
                   flush=True)
-            with open(f"diag/out/ov3_beta3_rows_{stamp}.json", "w") as f:
+            with open(f"diag/out/ov3_beta3_rows_{stamp}_p{a.part}.json", "w") as f:
                 json.dump({"args": vars(a), "rows": res}, f, indent=1)
         return
     vals = [float(x) for x in a.amps.split(",")]
