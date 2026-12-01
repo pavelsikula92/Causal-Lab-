@@ -1468,6 +1468,13 @@ Claude offered three options:
 - **Next:** F6.12, then Q.2 and Q.3; R3 only with their results.
 - **Order (the author, 11:58: "přijít hned po F6.12"):** Q.2 and Q.3 come right after F6.12, before the remaining
   items of decision 52: F8.1 + F8.7, F3.14a revision and replication, and the Q.1c replication with seed 1.
+- **C2 back in the order (the author, 12:03: "zařaď C2 za F6.12 a poté budou Q testy").** C2 (direction C,
+  decision 37) is the passive fall of walls of the C0 field in 3+1:
+  - the flat torus is the control, the curved order with optical geometry H³ of radius 24 is the test;
+  - the arms are a kink at rest, a breather and a launched kink.
+  - Development stopped on 18–19 Nov with the curved kink at rest about 17 % above the continuum, unexplained by
+    the mean field. It had dropped out of the order of decision 52.
+- **The order now:** F6.8j (running) → F6.12 → C2 → Q.2 → Q.3 → F8.1 + F8.7 → F3.14a → Q.1c replication (seed 1).
 - **Principle (the author):** "kvantová část nesmí dostat právo rozbít klasické strukturální vztahy jen proto, aby
   odstranila jeden nepříjemný člen. Potřebujeme kvantovou konstrukci, která bude s klasickou teorií kompatibilní ve
   správné limitě, ne konstrukci, která problém vyhladí za cenu ztráty zbytku teorie."
