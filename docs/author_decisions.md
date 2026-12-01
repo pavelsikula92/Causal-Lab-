@@ -1415,3 +1415,57 @@ výsledek."
 - **D1** runs in Claude's container as a development diagnostic. It decides nothing.
 - **The card is frozen** only if D1 confirms numerical stability and the convergence of the plane integral, above all
   the σ-tail of the quantum correction. An interesting construction is not yet a verified physical result.
+
+## 57. Q.4 in the form R2 closed without a physical verdict; H3 open; the quantum layer must keep the classical structure (1 Dec, 11:56)
+
+**What led here.** D1 (diag/q4_dev.py; records diag/out/q4_dev_checks_20261201T105125Z, q4_dev_scan_20261201T105136Z)
+gave two results.
+- The numerics of R2 are stable: levels, Weyl limit, J against nodes and grid, symmetry.
+- The quantised needle (R2), and also the classical blur (N2), change the age term away from the cusp. There J does
+  not fall with σ or τ, while the classical J falls as σ⁻⁵.
+
+Claude offered three options:
+1. subtract a cusp-free reference;
+2. close Q.4 in this form;
+3. look for a quantisation that keeps the short-interval cancellation.
+
+**The author (11:56), option 2.** In summary:
+- **Why.** D1 found a deeper problem than the question of Q.4. R2 cannot modify only the cusp. It changes the
+  structure of the age term over the whole plane and breaks the cancellation on which the classical result rests.
+  This is not a numerical error nor a coarse grid; it is a property of the construction.
+- **Option 1 rejected.** A reference quantum needle without a cusp would add a further choice to the theory. A
+  finite difference could not tell a physical regularisation from a convenient subtraction. That would be a new
+  research problem, not a clean continuation of the test.
+- **Option 3 rejected for now.** It is important but belongs to theory. If the quantum construction breaks the
+  cancellation of short intervals, then quantising an arbitrary soft mode over a finished classical order is not
+  enough: the quantum layer must respect the structure that produces the cancellation. Finding such a construction
+  would change the assumptions and probably the definition of the quantum model. It must not become a retroactive
+  repair of Q.4.
+- **What D1 shows, kept apart:**
+
+  | Area | Conclusion |
+  |---|---|
+  | numerical implementation of R2 | passed the checks of accuracy and stability |
+  | construction R2 | failed the test of summability over the plane |
+  | hypothesis H3 | stays open; R2 could not decide it |
+
+  D1 does not refute a quantum regulation of the cusp. It shows that, in this way, it cannot be separated from a
+  change of the whole age term. R3 (a superposition of whole orders) is not claimed to solve the problem. It is the
+  conceptually better next candidate, because the quantum layer would concern the structure of causal possibilities,
+  not one local soft mode.
+- **How Q.4 is closed.**
+  - The original card and its criteria stay unchanged.
+  - The record gets the development result of D1:
+    - R2 numerically stable;
+    - the Weyl classical limit confirmed in the tested range;
+    - the quantum and the classical blur constructions change the age term outside the cusp;
+    - the plane integral does not show the required convergence;
+    - R2 is therefore not a usable construction for an isolated test of the quantum regulation of the cusp.
+  - For the divergence, the record states the procedure: the extent of the integration domain, the behaviour of
+    the contribution as the domain grows, and the dependence on γ. A table of three points shows the problem of
+    locality but does not by itself prove the divergence of the integral.
+- **H3 stays open.** Q.4 in the form R2 is closed without a physical verdict.
+- **Next:** F6.12, then Q.2 and Q.3; R3 only with their results.
+- **Principle (the author):** "kvantová část nesmí dostat právo rozbít klasické strukturální vztahy jen proto, aby
+  odstranila jeden nepříjemný člen. Potřebujeme kvantovou konstrukci, která bude s klasickou teorií kompatibilní ve
+  správné limitě, ne konstrukci, která problém vyhladí za cenu ztráty zbytku teorie."

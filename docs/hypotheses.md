@@ -94,6 +94,16 @@ regulation acts would be a candidate scale of matter.
    - Does the γ^{11/7} term then become a smooth term with its own scale L_c(ℓ_k, T, b)?
    - Is L_c related to L_* of H1?
    - A comparison with hadronic scales only with T fixed by a theory of the age (F8.8), not chosen to fit.
+   - **Q.4 in the form R2 (1 Dec, decision 57): closed without a verdict; H3 stays open.**
+     - R2 quantised the soft mode of the cusp: the needle as a count of its levels.
+     - Its development D1 was numerically stable, but the quantised needle, and also a classical blur of the same
+       width, change the age term over the whole unfolding plane, not only at the cusp.
+     - The BD cancellation of short intervals breaks, and the plane integral does not converge
+       (docs/quantum/findings.md, Q.4 D1).
+     - Lesson (the author): a quantum layer must keep the classical structure, here the short-interval cancellation,
+       in the right limit. It must not remove one term at the cost of the rest of the theory.
+     - The next candidate is a superposition of whole orders (R3), after Q.2 and Q.3. It is not claimed to solve
+       the problem.
 
 **A candidate regulator from the literature (added 28 Nov 2026, the author: "Můžem to zkusit").**
 - **The paper.** S. Ramos et al. (CPT, Aix-Marseille), Phys. Rev. D, online 2 Nov 2026, DOI 10.1103/v7p6-qcq3. Popular
