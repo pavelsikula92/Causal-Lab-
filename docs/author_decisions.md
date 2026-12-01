@@ -1373,3 +1373,45 @@ judged ε; the bands; import of diag/f68i_d2d.py or a copy in phases; the ID.
   - bands: holds |R − 1| ≤ 0.005 and |x − 11/7| ≤ 0.005; fails |R − 1| > 0.02 or |x − 11/7| > 0.02;
   - the ID F6.8j.
 - The card is frozen only by the author, after the test file exists and its smoke run on the critical rows.
+
+## 55. F6.8j: I1 compared with a refined reference; all three parts run again (1 Dec, ~09:55)
+
+**What led here.** The quick run of eps30 (record results/F6_order_dynamics/F6.8j/quick/20261130T202527Z_eps30_seed0_
+c766b222) ended INSTRUMENT_FAILED on I1. The per-decade needle differed from f68f_1b_exact.phase_A by 7.0e-6
+(tolerance 1e-7). At ε 16 the same check gave 1.0075e-7.
+- The cause is the reference, not the needle:
+  - the per-decade needle is stable under NPSI ×2 and ×4 (about 1e-10);
+  - phase_A on the 4001 grid has its own trapezoid error at small q;
+  - refined to 16001 and 64001, it moves towards the needle.
+- Meanwhile the part eps11 under the old file (sha256 c766b222) gave PASSED on the author's PC: R 0.99782, x 1.5694
+  (record 20261201T001132Z_eps11_seed0_c766b222).
+
+**The author (answer to Claude's question):** "Opravit, pustit vše".
+- I1 (b) compares the per-decade needle with phase_A on the grid N_V 8001, N_PSI 16001. The deviation from the 4001
+  grid is reported only. I1 (a), the identity at 4001, is unchanged.
+- The test file revision of 1 Dec (sha256 952f4107…, md5 a7b4593f) and card draft 2 were delivered as cl73 at the
+  author's request, before Claude's full-run smoke finished. The smoke run then passed: I1–I5 OK at ε 30.
+- All three parts run again. The eps11 record under the old file is development for the card.
+- The card text of I2 was aligned with the test file (ε 9, band [2.7, 3.3]).
+
+## 56. Q.4: the construction chosen; D1 as development; the card frozen only after D1 (1 Dec, 11:46)
+
+**What led here.** Card docs/quantum/Q4_card_draft.md draft 0 (cl74) asked five decisions:
+1. the meaning of "a sum over the rays with phases";
+2. the reference level;
+3. the null model;
+4. ħ;
+5. whether to run the development D1 now.
+
+**The author (11:46):** "Můj verdikt: R2, základní hladina, klasické rozmazání jako nulový model a bezrozměrné ħ
+schvaluji. D1 spusť jako vývojovou diagnostiku. Ostrou kartu Q.4 zmraz až podle toho, zda D1 potvrdí numerickou
+stabilitu a konvergenci. To zachovává rozdíl mezi tím, že máme zajímavou konstrukci, a tím, že máme ověřený fyzikální
+výsledek."
+- **Construction R2:** the soft mode of the cusp quantised; the needle as the count of its levels,
+  w_ħ(c) = (3πħ/(2√2)) Σ_n (c − (E_n − E_0))₊.
+- **Reference:** the ground level E_0, the quantum first arrival.
+- **Null model:** the classical needle (ħ = 0) and a classical blur of the same width.
+- **ħ:** a dimensionless parameter of the normal form.
+- **D1** runs in Claude's container as a development diagnostic. It decides nothing.
+- **The card is frozen** only if D1 confirms numerical stability and the convergence of the plane integral, above all
+  the σ-tail of the quantum correction. An interesting construction is not yet a verified physical result.
