@@ -89,20 +89,25 @@ def _frames(Y):
     return L, n, e2, e3
 
 
-def _points(Y, L, n, e2, e3, S, TE, PH):
-    """Points of the diamonds at prolate (S, TE, PH); S has the diamond index first, broadcast with TE, PH."""
+def _points(Y, L, n, e2, e3, S, TE, PH, SM1=None):
+    """Points of the diamonds at prolate (S, TE, PH); S has the diamond index first, broadcast with TE, PH.
+    SM1 = S - 1 given directly: S = 1 + em1 x keeps only ~13 digits of em1 x (em1 ~ tau^2/(2 L^2) is ~1e-4 for long
+    near-null pairs), and the transverse radius from S * S - 1 then carries a ~1e-13 relative error that the
+    cancelling optical bulk and surface terms of the volume amplify to ~1e-9 (2 Dec)."""
     c = (0.5 * L).reshape((-1,) + (1,) * (S.ndim - 1))
     xi = c * (1.0 + S * TE)
-    rp = c * np.sqrt(np.maximum((S * S - 1.0) * (1.0 - TE * TE), 0.0))
+    s2m1 = (S * S - 1.0) if SM1 is None else SM1 * (2.0 + SM1)
+    rp = c * np.sqrt(np.maximum(s2m1 * (1.0 - TE * TE), 0.0))
     sh = (-1,) + (1,) * (S.ndim - 1) + (3,)
     return (Y.reshape(sh) + xi[..., None] * n.reshape(sh)
             + rp[..., None] * (np.cos(PH)[..., None] * e2.reshape(sh) + np.sin(PH)[..., None] * e3.reshape(sh)))
 
 
-def _dpoints(L, n, e2, e3, S, TE, PH):
+def _dpoints(L, n, e2, e3, S, TE, PH, SM1=None):
     c = (0.5 * L).reshape((-1,) + (1,) * (S.ndim - 1))
     dxi = c * TE * np.ones_like(S)
-    drp = c * S * np.sqrt(np.maximum(1.0 - TE * TE, 0.0)) / np.sqrt(np.maximum(S * S - 1.0, 1e-300))
+    s2m1 = (S * S - 1.0) if SM1 is None else SM1 * (2.0 + SM1)
+    drp = c * S * np.sqrt(np.maximum(1.0 - TE * TE, 0.0)) / np.sqrt(np.maximum(s2m1, 1e-300))
     sh = (-1,) + (1,) * (S.ndim - 1) + (3,)
     return dxi[..., None] * n.reshape(sh) + drp[..., None] * (np.cos(PH)[..., None] * e2.reshape(sh)
                                                               + np.sin(PH)[..., None] * e3.reshape(sh))
@@ -137,7 +142,8 @@ def vols(med, Y, tau2, order, oind=1.0, pdens=1.0, quad=(4, 16, 1.0, 12), nl=Non
     ts, wt = np.polynomial.legendre.leggauss(n_te)
     phs = 2.0 * math.pi * (np.arange(n_phi) + 0.5) / n_phi
     wph = 2.0 * math.pi / n_phi
-    S = 1.0 + em1[:, None, None, None] * xs[None, :, None, None]
+    SM1 = em1[:, None, None, None] * xs[None, :, None, None]
+    S = 1.0 + SM1
     TE = ts[None, None, :, None]
     PH = phs[None, None, None, :]
     c = 0.5 * L
@@ -146,7 +152,7 @@ def vols(med, Y, tau2, order, oind=1.0, pdens=1.0, quad=(4, 16, 1.0, 12), nl=Non
     W = W * np.ones((1, 1, 1, n_phi))
     l0 = (L * em1)[:, None, None, None] * (1.0 - xs)[None, :, None, None]
     V0 = (W * l0).sum((1, 2, 3))
-    Z = _points(Y, L, n, e2, e3, S, TE, PH)
+    Z = _points(Y, L, n, e2, e3, S, TE, PH, SM1)
     hz = pdens * med.h(Z)
     f = [None, hz, hz * hz / 2.0, hz ** 3 / 6.0]
     Ya = np.broadcast_to(Y[:, None, None, None, :], Z.shape)
@@ -164,11 +170,12 @@ def vols(med, Y, tau2, order, oind=1.0, pdens=1.0, quad=(4, 16, 1.0, 12), nl=Non
     if order >= 3:
         V.append((W * (f[3] * l0 + f[2] * dl[1] + f[1] * dl[2] + dl[3])).sum((1, 2, 3)))
     if oind != 0.0 and order >= 2:
-        Ss = (1.0 + em1)[:, None, None] * np.ones((1, n_te, n_phi))
+        SM1s = em1[:, None, None] * np.ones((1, n_te, n_phi))
+        Ss = 1.0 + SM1s
         TEs = ts[None, :, None]
         PHs = phs[None, None, :]
         Ws = wt[None, :, None] * wph * c[:, None, None] ** 3 * (Ss * Ss - TEs * TEs) / L[:, None, None] * np.ones((1, 1, n_phi))
-        Zs = _points(Y, L, n, e2, e3, Ss, TEs, PHs)
+        Zs = _points(Y, L, n, e2, e3, Ss, TEs, PHs, SM1s)
         Ys = np.broadcast_to(Y[:, None, None, :], Zs.shape)
         Xs = np.zeros_like(Zs)
         a = med.seg(Ys, Zs, nl)
@@ -179,7 +186,7 @@ def vols(med, Y, tau2, order, oind=1.0, pdens=1.0, quad=(4, 16, 1.0, 12), nl=Non
         if order >= 3:
             hs = pdens * med.h(Zs)
             V[3] = V[3] + (Ws * (hs * s1 * s1 / 2.0 + s1 * s2)).sum((1, 2))
-            dZ = _dpoints(L, n, e2, e3, Ss, TEs, PHs)
+            dZ = _dpoints(L, n, e2, e3, Ss, TEs, PHs, SM1s)
             _, _, gya = med.T1_grad(Ys, Zs)
             _, gzb, _ = med.T1_grad(Zs, Xs)
             ds1 = -oind * ((gya + gzb) * dZ).sum(-1)
@@ -424,7 +431,8 @@ def vols_multi(k, Y, tau2, cs, order, oind=1.0, pdens=1.0, quad=(4, 16, 1.0, 12)
     ts, wt = np.polynomial.legendre.leggauss(n_te)
     phs = 2.0 * math.pi * (np.arange(n_phi) + 0.5) / n_phi
     wph = 2.0 * math.pi / n_phi
-    S = 1.0 + em1[:, None, None, None] * xs[None, :, None, None]
+    SM1 = em1[:, None, None, None] * xs[None, :, None, None]
+    S = 1.0 + SM1
     TE = ts[None, None, :, None]
     PH = phs[None, None, None, :]
     c = 0.5 * L
@@ -432,24 +440,25 @@ def vols_multi(k, Y, tau2, cs, order, oind=1.0, pdens=1.0, quad=(4, 16, 1.0, 12)
         * c[:, None, None, None] ** 3 * (S * S - TE * TE) * np.ones((1, 1, 1, n_phi))
     l0 = (L * em1)[:, None, None, None] * (1.0 - xs)[None, :, None, None]
     V0 = (W * l0).sum((1, 2, 3))
-    Z = _points(Y, L, n, e2, e3, S, TE, PH)
+    Z = _points(Y, L, n, e2, e3, S, TE, PH, SM1)
     pb = PointBasis(k, Z)
     Ya = np.broadcast_to(Y[:, None, None, None, :], Z.shape)
     Xa = np.zeros_like(Z)
     if oind != 0.0:
         sa, sb = SegBasis(k, Ya, Z, nl), SegBasis(k, Z, Xa, nl)
-        Ss = (1.0 + em1)[:, None, None] * np.ones((1, n_te, n_phi))
+        SM1s = em1[:, None, None] * np.ones((1, n_te, n_phi))
+        Ss = 1.0 + SM1s
         TEs = ts[None, :, None]
         PHs = phs[None, None, :]
         Ws = wt[None, :, None] * wph * c[:, None, None] ** 3 * (Ss * Ss - TEs * TEs) / L[:, None, None] \
             * np.ones((1, 1, n_phi))
-        Zs = _points(Y, L, n, e2, e3, Ss, TEs, PHs)
+        Zs = _points(Y, L, n, e2, e3, Ss, TEs, PHs, SM1s)
         Ys = np.broadcast_to(Y[:, None, None, :], Zs.shape)
         Xs = np.zeros_like(Zs)
         ssa, ssb = SegBasis(k, Ys, Zs, nl), SegBasis(k, Zs, Xs, nl)
         pbs = PointBasis(k, Zs)
         if order >= 3:
-            dZ = _dpoints(L, n, e2, e3, Ss, TEs, PHs)
+            dZ = _dpoints(L, n, e2, e3, Ss, TEs, PHs, SM1s)
             ga, gb = T1GradBasis(k, Ys, Zs), T1GradBasis(k, Zs, Xs)
     v = np.zeros((nc, 4, Y.shape[0]))
     for i, cc in enumerate(cs):
@@ -606,7 +615,8 @@ def vols_v(k, Y, tau2, cs, order, oind=1.0, pdens=1.0, quad=(4, 16, 1.0, 12), nl
     ts, wt = np.polynomial.legendre.leggauss(n_te)
     phs = 2.0 * math.pi * (np.arange(n_phi) + 0.5) / n_phi
     wph = 2.0 * math.pi / n_phi
-    S = 1.0 + em1[:, None, None, None] * xs[None, :, None, None]
+    SM1 = em1[:, None, None, None] * xs[None, :, None, None]
+    S = 1.0 + SM1
     TE = ts[None, None, :, None]
     PH = phs[None, None, None, :]
     c = 0.5 * L
@@ -614,7 +624,7 @@ def vols_v(k, Y, tau2, cs, order, oind=1.0, pdens=1.0, quad=(4, 16, 1.0, 12), nl
          * c[:, None, None, None] ** 3 * (S * S - TE * TE) * np.ones((1, 1, 1, n_phi)))
     l0 = ((L * em1)[:, None, None, None] * (1.0 - xs)[None, :, None, None]) * np.ones((1, 1, n_te, n_phi))
     V0 = (W * l0).sum((1, 2, 3))
-    Z = _points(Y, L, n, e2, e3, S, TE, PH)
+    Z = _points(Y, L, n, e2, e3, S, TE, PH, SM1)
     hz = pdens * _h_all(k, Z, cs)                                    # (nc, N, ns, nte, nph)
     Wc = W[None]
     l0c = l0[None]
@@ -635,12 +645,13 @@ def vols_v(k, Y, tau2, cs, order, oind=1.0, pdens=1.0, quad=(4, 16, 1.0, 12), nl
         V3 = (Wc * (hz ** 3 / 6.0 * l0c + hz * hz / 2.0 * dl[1] + hz * dl[2] + dl[3])).sum((2, 3, 4))
     del hz, dl
     if oind != 0.0 and order >= 2:
-        Ss = (1.0 + em1)[:, None, None] * np.ones((1, n_te, n_phi))
+        SM1s = em1[:, None, None] * np.ones((1, n_te, n_phi))
+        Ss = 1.0 + SM1s
         TEs = ts[None, :, None]
         PHs = phs[None, None, :]
         Ws = (wt[None, :, None] * wph * c[:, None, None] ** 3 * (Ss * Ss - TEs * TEs) / L[:, None, None]
               * np.ones((1, 1, n_phi)))[None]
-        Zs = _points(Y, L, n, e2, e3, Ss, TEs, PHs)
+        Zs = _points(Y, L, n, e2, e3, Ss, TEs, PHs, SM1s)
         Ys = np.broadcast_to(Y[:, None, None, :], Zs.shape)
         Xs = np.zeros_like(Zs)
         a_ = SegBasisV(k, Ys, Zs, nl).T_all(cs, 2)
@@ -651,7 +662,7 @@ def vols_v(k, Y, tau2, cs, order, oind=1.0, pdens=1.0, quad=(4, 16, 1.0, 12), nl
         if order >= 3:
             hs = pdens * _h_all(k, Zs, cs)
             V3 = V3 + (Ws * (hs * s1 * s1 / 2.0 + s1 * s2)).sum((2, 3))
-            dZ = _dpoints(L, n, e2, e3, Ss, TEs, PHs)[None]
+            dZ = _dpoints(L, n, e2, e3, Ss, TEs, PHs, SM1s)[None]
             _, gya = _t1grads_all(k, Ys, Zs, cs)
             gzb, _ = _t1grads_all(k, Zs, Xs, cs)
             ds1 = -oind * ((gya + gzb) * dZ).sum(-1)

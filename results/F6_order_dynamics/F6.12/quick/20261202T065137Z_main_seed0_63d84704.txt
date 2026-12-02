@@ -1,0 +1,9 @@
+3+1, eps rho = 1 (l_k = 1); metric -e^{-2u}dt^2 + e^{2u}dx^2, u = (b/2) h, h = A cos kz + C cos 2kz (8 phases); age cut T = n/k, judged n = 4; n_s 4, quad [4, 12, 0.5, 8]
+  I1 not evaluated (quick run)
+  I2 T3 against the exact ray: max rel 3.8e-06 (tol 1e-06); vols_v against vol123: max rel 1.9e-11 (tol 1e-06) -> FAILS
+  I3 uniform null (k = 0, T 8): D1/D0 3.0000000, D2/D0 4.5000024, D3/D0 4.5000248 (3, 4.5, 4.5); max rel dev 5.5e-06 (tol 1e-05) -> OK
+  I5 K_hat_dir against F6.8g:  (tol 0.0001) -> OK
+  k       n   T        K_hat_dir   beta - 1     kappa3      D20             D21
+  0.5     4   8        3.101851    +0.347257    -8.617122   -9.693285e-02   -1.009819e-01
+  beta0 at n = 4: nan (PASSED |beta0 - 1| <= 0.01, FAILED > 0.03)
+cost: 1961 s

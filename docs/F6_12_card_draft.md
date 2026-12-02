@@ -1,65 +1,72 @@
-# Card F6.12 (draft, NOT frozen): β of the order, the cubic static action along the exponential metric at n = kT = 4
+# Card F6.12 (draft 1, NOT frozen): β of the order, the cubic static action along the exponential metric at n = kT = 4
 
-**Status: draft 0, 21 Nov 2026, for the author's decisions.** The ID F6.12 is a proposal. There is no code yet. The card
-cannot be frozen until the code exists and every judged point has been exercised at full resolution.
+**Status: draft 1, 2 Dec 2026.**
+- Test file: phases/F6_order_dynamics/F6_12_beta_cubic.py (new; hash in the delivery note).
+- Development code: diag/ov3_beta2.py (optics and volumes to third order) and diag/ov3_beta3.py (the action).
+- Derivation: docs/derivations/order_variation_OV3.md, sections 10.1–10.7; diag/ov3_beta_sym.py (sympy).
+- The card is frozen only by the author, after a full development run in which every judged point and every
+  instrument has run at full resolution.
 
-Derivation: docs/derivations/order_variation_OV3.md, section 10; diag/ov3_beta_sym.py (sympy).
+**Draft 0 → 1:**
+- the code exists (route (a), perturbative, as decided in draft 0);
+- method: the order of integration swapped (s outer, the optical ball at the age cut), so no edge terms are needed;
+- I3: the A³ null is replaced by the uniform null k = 0. The A³ coefficient vanishes by the phase average for any code,
+  so it checks nothing. The uniform medium has the exact answer e^{3bh};
+- I2 compares the volumes of the action code with the independent prolate code vol123, which is itself checked against
+  brute-force volumes;
+- the numerics notes from development (below).
 
 ## Why
 
-The paper's field equation of the order is computed to first order only (Part V, "The field equation, by order in the
-field": second order (β) not computed). β is the first number of the second order.
-
-**One number is needed (OV3 10.1, sympy).** For the most general local static action with two derivatives, the
-point-mass solution to second order gives β − 1 = −κ₃/8, where κ₃ is the cubic action along the first-order solution:
-- that solution is (ω, ν) = (−U, 2U), the exponential metric g = −e^{−2U} dt² + e^{2U} dx²;
-- along it the EH action is −2(∇U)² at every order, so EH has κ₃ = 0 and β = 1.
-
-The test is therefore a **null test of the order's cubic action** along one direction. The six cubic coefficients need
-not be separated.
+The paper's field equation of the order is computed to first order only. β is the first number of the second order.
+For the most general local static two-derivative action, the point-mass solution to second order gives β − 1 = −κ₃/8,
+where κ₃ is the cubic action along the first-order solution (ω, ν) = (−U, 2U), i.e. along the exponential metric
+g = −e^{−2U}dt² + e^{2U}dx² (OV3 10.1). Along it the EH action is −2(∇U)² at every order: EH has κ₃ = 0 and β = 1. The
+test is therefore a null test of the order's cubic action along one direction.
 
 ## What is computed
 
-E(A, C): the expected smeared BD action per unit four-volume for the static planar metric
+The expected smeared BD action (3+1, ερ = 1, ℓ_k = 1) of the static planar metric
 
-    g = −e^{−2u} dt² + e^{2u} dx²,   u(z) = A cos kz + C cos 2kz,
+    g = −e^{−2u} dt² + e^{2u} dx²,   u = (b/2) h,   h(z) = A cos kz + C cos 2kz   (8 phases),
 
-in the young-field reading of F6.8g: a past cut at age T = n/k with n = 4. Units ερ = 1, ℓ_k = 1.
+read at the age cut T = n/k (the young field of F6.8g), as a power series in b to third order.
+- D₂₀ = the A² coefficient: K̂_dir = −8 D₂₀/k².
+- D₂₁ = the A²C coefficient: κ₃ = 64 D₂₁/(3k²), β(k) − 1 = D₂₁/(3 D₂₀) = −κ₃/(8 K̂_dir).
 
-- **Quadratic part:** E₂ = −K̂_dir (A² + 4C²) k².
-- **Cubic part:** E₃ = κ₃(k) (3/4) A²C k², i.e. κ₃ = (2/3) ∂³E/∂A²∂C / k² at A = C = 0.
-- **The response:** β(k) − 1 = −κ₃(k) / (8 K̂_dir(k)).
-- **Cross-check of the quadratic part:** K̂_dir = (16 K̂_ab − 6 K̂_c − 8 K̂_bb)/2 from the F6.8g rows (1.014 / 1.044 at
-  k 0.06 / 0.12). Recomputing it is a check of the code.
-
-**Method: route (a) of OV3 10.3, perturbative and exact order by order.**
-- the Mecke formula with the exact expected kernel g_k, expanded to third order;
-- the interval volumes to third order in the cone perturbation ν = 2u, a new Fermat term T₃ for a stratified medium;
-- the density e^{4ω+3ν} = e^{2u}, expanded to third order;
-- the age cut at third order.
-
-No finite differences in amplitude.
+**Method (OV3 10.7).** For each s, the past at the age cut is the optical ball T_xy(b; r) ≤ R(s) = √(T² − s/l₂). Its
+radius is inverted to third order along each direction; the radial integral gains boundary terms at R. The pair
+integrand m P_x P_y g_k(w₀(1 + v)) is a series in b; the interval volumes are taken to third order (T₃ of the stratified
+medium; bulk, surface and δ′ terms). No finite differences in amplitude. One task of the test is one direction of one
+row.
 
 **Rows (judged):** k = 0.045, 0.06, 0.08, 0.10, 0.12 at n = 4 (T = 89 … 33), as in F6.8g.
 **Reported:** the same at n = 3 and 6.
 
-## Reading (to be stated before the run)
+## Reading (stated before the run)
 
-At fixed n, fit κ₃(k) = κ₃0 − k² (d₁ ln(1/k) + d₀) over the five k (the fit form of F6.8g). Then β₀ = 1 − κ₃0/8, since
+At n = 4, fit κ₃(k) = κ₃0 − k²(d₁ ln(1/k) + d₀) over the five k (the fit form of F6.8g). Then β₀ = 1 − κ₃0/8, since
 K̂_dir → 1.
 
 ## Instruments (INSTRUMENT_FAILED if any fails)
 
-- **I1, the conformal cubic (stage β1 of OV3 10.3; the known answer).** The same code with ν = 0 (ω = u: the order is
-  unchanged, only the density changes) must give the EH cubic 12 ω(∇ω)², i.e. 9 A²C k², at k → 0. The conformal cubic
-  intercept must be 1 within a tolerance to be fixed after development (proposal 2e-3).
-- **I2, the third-order volumes (stage β2).** T₃ against brute-force interval volumes (the K.18b code generalised to
-  the two-mode profile), at small amplitude, for a set of intervals, including near-null ones. Tolerance to be fixed
-  after development.
-- **I3, the exact null.** A single mode (C = 0) has no cubic term, because a half-period shift maps A → −A. The A³
-  coefficient computed by the full code must vanish to rounding (proposal: below 1e-9 of the A²C coefficient).
-- **I4, the level.** The rows (0.045, n 4) and (0.12, n 4) at level 2 against level 1, |Δκ₃| ≤ 2e-3 (as F6.8g I3).
-- **I5, the quadratic part.** K̂_dir from this code against the F6.8g rows, within 1e-4.
+- **I1, the conformal cubic.** The same code with the index fixed and density e^{4bh} gives K3_c = D₃(1,1)/(4.5k²), the
+  A²C coefficient relative to EH. Its fit intercept over the five k at n = 4 must be 1 within 2e-3. (β1: 0.99926 over
+  0.045–0.12.)
+- **I2, the geometry.** T₃ against the exact ray (Snell, Richardson over b = 0.02, 0.01), max relative error ≤ 1e-4
+  (the quick run gives 3.8e-6, the Richardson truncation of the reference); the series volumes of the action code
+  against vol123, max relative difference ≤ 1e-6 (1.9e-11).
+- **I3, the uniform null.** k = 0, density e^{3bh}, one phase: D₁/D₀, D₂/D₀, D₃/D₀ = 3, 4.5, 4.5, relative deviation
+  ≤ 1e-5.
+- **I4, the level.** The rows (0.045, n 4) and (0.12, n 4) at level 2 (mult 2: radial and angular nodes) against
+  level 1: |Δκ₃| ≤ 2e-3.
+- **I5, the quadratic part.** K̂_dir against the F6.8g combination (16 K̂_ab − 6 K̂_c − 8 K̂_bb)/2 at n = 4 (frozen
+  record), within 1e-4 at each judged k.
+
+The tolerances of I2, I4 and I5 are proposals. Quick run (k 0.5, n_s 4; record
+results/F6_order_dynamics/F6.12/quick/20261202T065137Z_main_seed0_63d84704): mechanically fine; I2 T₃ 3.8e-6 (the
+first tolerance 1e-6 was below the reference's own error and is raised to 1e-4), volumes 1.9e-11; I3 5.5e-6 at n_s 4. The development run fixes whether they hold with margin; they are not
+widened after the frozen run.
 
 ## Criterion (proposal)
 
@@ -69,29 +76,38 @@ K̂_dir → 1.
 
 ## Reported, not judged
 
-- κ₃(k) and β(k) for every row. This is the collinear form factor of the cubic vertex at that k, not the β of a point
-  mass at that scale (OV3 10.2).
-- The fits at n = 3, 4, 6.
-- K̂_dir(k).
+- κ₃(k), β(k), K̂_dir(k), D₂₀, D₂₁ for every row. κ₃(k) at finite k is the collinear form factor of the cubic vertex,
+  not the β of a point mass at that scale (OV3 10.2).
+- The fits at n = 3 and 6.
+- K3_c(k) of I1.
 
 ## What this test cannot say (OV3 10.4)
 
 - **The young-field local limit is expected to give β = 1.** The BD continuum theorem plus covariance predict it. The
   test checks this at cubic order, as F6.8g did at quadratic order.
-- **It does not give the β of the Sun's field.** That field is old: ε = b(kT)² ≫ 1, where F6.8f shows no saturation.
-  That is the age problem (F6.8i).
+- **It does not give the β of the Sun's field.** That field is old: ε = b(kT)² ≫ 1. F6.8j (PASSED in its runs, card
+  not yet frozen) gives the cusp form of the age term there; the β of an old field is a separate question.
 
-## Cost
+## Development (1–2 Dec; not results)
 
-- **Unknown until stage β2 exists.** β1 is an extension of F6.8a, about one day of development. β2 (T₃ and its
-  brute-force check) is the main work, several days.
-- One row costs a few times an F6.8g row; F6.8g took 4091 s on 8 workers.
+Checks at k = 0.5, T = 8 (OV3 10.7): conformal K₂ −0.2881086 against F6.8a −0.2881085; K3_c 1.667753 against β1
+1.667746; K̂_dir 1.349275 against the F6.8 combination 1.34928; uniform null 3.0000000 / 4.4999973 / 4.5000042.
+
+Numerics found on the rows k ≤ 0.12 (all fixed in the test file):
+- **n_s = 16.** With 8 Gauss nodes per kernel panel in s, K̂_dir at k 0.08 was 1.023473 against 1.022563 at 16
+  (F6.8g 1.022564).
+- **The sliver digits.** S = 1 + (σ_max − 1)x kept only ~13 digits of σ − 1 (~1e-4 for long near-null pairs). The
+  transverse radius from S² − 1 then had a ~1e-13 relative error. The optical bulk and surface terms of the second-order
+  volume cancel ~4000-fold for these pairs, so this became ~1e-9 noise in the volume and ~1e-3 in K̂_dir at k 0.06
+  (1.015195 against F6.8g 1.014082). σ − 1 is now passed directly, as F6.8c did. The noise in the volume fell from 1e-9
+  to 1e-11, and one direction at k 0.06 changed by 4.7e-10 between mult 1 and 3, against 2.4e-8 before.
+- **Fixed node rule.** The node counts of the volume quadrature are fixed per row (adv = 2kT), not per chunk of pairs.
+- vols_v against vol123: max relative difference 1.9e-11 (three intervals, one 20 long and near-null).
+
+The rows computed before the sliver fix (records diag/out/ov3_beta3_rows_*, 1–2 Dec) are superseded.
 
 ## Decisions for the author
 
-1. The reduction: β from the single cubic number κ₃ along the exponential metric (OV3 10.1). Accept?
-2. Route (a), perturbative (recommended), or route (b), finite amplitude with brute-force volumes (needs a precision
-   of ~1e-10 relative, not shown by the existing code).
-3. The order of work: β1 (conformal cubic) first, as a development step and later as I1; then β2; then the card is
-   completed and frozen.
-4. The ID F6.12, and the criterion |β₀ − 1| ≤ 0.01 / > 0.03.
+1. The test file as written (one task per direction; judged n = 4; reported n = 3, 6; I1–I5 as above).
+2. The development run on the author's PC with this file. Its rows decide whether the I2, I4, I5 tolerances hold with
+   margin. Then the freeze.
