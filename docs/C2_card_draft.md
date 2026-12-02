@@ -1,0 +1,98 @@
+# Card C2 (draft 0, NOT frozen): does a wall of the C0 field fall on a curved 3+1 order as the continuum predicts?
+
+**Status: draft 0, 2 Dec 2026, for the author's decisions.** Proposed ID **F5.8** (F5.3 is C1; F5.4–F5.7 are taken).
+No test file yet. The development script is diag/c2_dev.py with diag/c2_meanfield.py and diag/cl14_c2_window.py (all on
+the author's PC since cl14, 19 Nov). Development: 18–19 Nov (direction C, the author: "the rule has to follow from the
+physics of the light cone and the substrate"), project notes and cl14.
+
+## Why
+
+B2 (F5.2c2, PASSED) showed that walls of a field fall alike in a prescribed curved 2+1 order. C1 (F5.3, PASSED,
+replicated) showed that the field of the C0 instrument on a curved 3+1 order follows the **exact mean** of the rule
+(curvature along the whole null segment), not the local conformally coupled field. C2 joins the two: an extended
+defect (a sine-Gordon kink of the C0 field) in a curved 3+1 order. Does it move as the continuum predicts for its
+passive weight? This is the weak equivalence principle for an extended field defect in 3+1. The planned sequel (agreed
+18 Nov) is a 3+1 active test (F5.2d-like), then mutual (F5.2b-like).
+
+## Model (as in development)
+
+- **Order:** Poisson sprinkling, density ρ, of the metric −Π² dt² + Π⁻² dx² (+ flat y, z), Π² = (x + ℓ)/ℓ, ℓ = 24.
+  Its optical metric is H³ of radius ℓ (closed form). y and z periodic (minimum image), which needs L > 2T: wrapped
+  cones otherwise (development error of 19 Nov, runs with L 5, T 4, discarded).
+- **Field:** the C0 rule (MV8 + counterterm, order-only Green function), sine-Gordon potential μ sin φ; the kink starts
+  at rest (arm rest) or moving with v = ±0.3 (arms launch, launchm).
+- **Continuum 3+1 reference:** φ_tt = Π⁴ φ_xx − Π² μ sin φ. The passive weight is E − 2σ, so the kink **rises** at the
+  particle rate (continuum +0.4418 at t 6.5 against a particle −0.4347; development).
+- **Readout:** the kink centre x_c(t) from a profile fit, at t = 0.5, 1, 1.5, 2, 2.5, 3.
+
+## What development showed (not results)
+
+- **Early offset explained.** At t 0.5 the discrete kink is ahead of the local continuum by ~9–10 % of the gravity
+  part, the same at ρ 15/30/60 (64 seeds each). The C1 mean field (the exact mean, nonlocal) predicts it without
+  tuning: residual +0.8 ± 0.5 % pooled over ρ.
+- **The "17 %" at t 3 was not reproduced.** It came from 4 seeds at L 9, T 4. L 7, T 3.3 (16 curved + 17 flat):
+  curved − flat at t 3 −1.3 ± 6 %; pooled L9 + L7 at t 3: +1.6 ± 4.9 %.
+- **cl14 (author's PC, 256 + 256 seeds, ρ 60, L 5, T 2.45):** R(0.5) +0.22 ± 0.35 %, R(1.0) +1.30 ± 1.12 %, R(1.5)
+  +3.07 ± 1.28 % (R = residual beyond the mean field). The flat control had +2.96 ± 1.07 % at t 1 (2.8 SE). The mirror
+  test showed the engine exactly symmetric (E = 0 in flat), so it was a fluctuation. The control rule "within 2 SE" has
+  a 5 % false-alarm rate: a design weakness, corrected below.
+- **Launch arms:** the discrete kink runs ~+0.02 ahead in flat too (not protected by symmetry: v sets a direction),
+  so launch arms are read as curved − flat.
+
+## Question
+
+> In a prescribed curved 3+1 order, does the C0 kink move as the reference predicts, within a few per cent of the
+> gravity part, up to t = 3?
+
+**The reference (decision 1 below):**
+- (a) the C1 mean field (exact mean of the rule; it explains the early offset), or
+- (b) the local continuum PDE (then the early ~9 % is a known nonlocal offset, reported, not judged), or
+- both, with (a) judged and (b) reported (proposal).
+
+## Measured quantity
+
+For each t in {1, 2, 3} and each arm:
+- D(t) = mean over seeds of [x_c,curved(t) − x_c,flat(t)] (paired: same seed numbers, independent sprinklings);
+- R(t) = [D(t) − D_ref(t)] / D_ref(t), with D_ref the gravity part of the reference;
+- the standard error from the seed-to-seed spread.
+
+Window: L 7, T 3.3, readouts to t 3 (L > 2T asserted), ρ 30; 256 curved + 256 flat seeds per arm (proposal; the SE of
+R at t 3 then ~1.5 %, from development).
+
+## Instruments (INSTRUMENT_FAILED if any fails)
+
+- **I1 mirror.** One flat sprinkling mirrored x → −x: x_c → −x_c and φ → 2π − φ within 1e-10.
+- **I2 flat control.** Flat rest arm, mean x_c(t) within 3 SE of 0 at every t (the theorem gives exactly 0; 3 SE in
+  place of 2 SE, after cl14).
+- **I3 the reference.** The mean-field solve grid-converged (Δx, Δt halved: change ≤ 1e-4 in x_c); it reproduces the
+  discrete kink widths at t 0.5 within 1 %.
+- **I4 the cut.** The candidate cut at safety 1.4 against 1.15 on two curved seeds: the same x_c(3) to 1e-4.
+
+## Criterion (proposal)
+
+For the rest arm and the mean of the two launch arms:
+- **PASSED** if |R(t)| ≤ 0.05 at t = 2 and 3, and |R(t)| − 2 SE ≤ 0.05 at t = 1;
+- **FAILED** if |R(t)| − 2 SE > 0.10 at any judged t;
+- **UNDECIDED** otherwise.
+
+Reported, not judged: R against the local continuum; R at t 0.5, 1.5, 2.5; the kink widths; the launch arms
+separately; the residual beyond the mean field per t.
+
+## What this test cannot say
+
+- It is a passive test in a prescribed order. It says nothing about how the defect curves the order (active mass) or
+  about the dynamics of the order.
+- One curvature scale (ℓ = 24) and one density; the ρ scan of development (15/30/60) is reported, not repeated.
+
+## Cost
+
+Development: ~30 s per curved and ~11 s per flat seed at ρ 30 in the short window (L 5, T 2.45); the L 7, T 3.3 window
+is several times longer per seed. 2 × 256 seeds × 3 arms is hours on the author's PC with 14 workers.
+
+## Decisions for the author
+
+1. The reference: (a) mean field judged, (b) local continuum reported (proposal), or another split.
+2. The judged times (1, 2, 3) and the window L 7, T 3.3, ρ 30.
+3. The bands: |R| ≤ 0.05 holds, |R| − 2 SE > 0.10 fails.
+4. The arms: rest judged alone, or rest and launch (proposal: both, launch as curved − flat).
+5. The ID F5.8.
