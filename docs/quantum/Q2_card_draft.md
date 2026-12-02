@@ -35,6 +35,19 @@ E K_A(x, y) = ½J₀ pieces joined by the crossing relation,
     ab² ρ² ∫∫ ½J₀(mτ_xz) ½J₀(mτ_wy) [segment z→w crosses t_s in A] dz dw   (+ the end terms with z = x or w = y),
 evaluated numerically once per geometry. This is the reference, exact at every density, as ½J₀ was for Q.1.
 
+**The exact mean is computed (development, 2 Dec, diag/q2_mean.py).** The crossing relation z → w is parametrised
+by its crossing point x_c, its velocity v and the times α below and β above the line (dz dw = (α + β) dα dβ dv dx_c);
+the α and β integrals are separable, the v and x_c panels are split where the cone limits change branch. Check: with
+the opening = the whole line, the sum of the classes must give ½J₀(mτ_xy).
+
+| m | detector | sum of all classes | ½J₀(mτ) |
+|---|---|---|---|
+| 5 | (2, 0) | −0.1229705 | −0.1229679 |
+| 5 | (2, 0.3) | −0.1197109 | −0.1197107 |
+| 10 | (2, 0) | +0.0834785 | +0.0835123 |
+
+(The m = 10 row is at the coarser nodes of the pattern below, 4e-4 relative; the nodes are set per point in the test.)
+
 ## 2. Geometry (proposal)
 
 - 1+1, region the light-cone square of Q.1 scaled to hold a source x = (0, 0), the screen at t_s = 1, the detector line
@@ -42,6 +55,32 @@ evaluated numerically once per geometry. This is the reference, exact at every d
 - Openings: separation s = 0.4, width w = 0.1; m ∈ {5, 10} (the fringe spacing in x is set by m and s).
 - Densities N_exp ∈ {2000, 8000, 32000} in the region (ρ scales; the region and m are fixed, as in Q.1).
 - R = 1000 realisations per (m, N_exp); seeds derive_seed(base, "Q.2", m, N_exp, r).
+
+**The continuum pattern for this geometry** (t_s 1, t_d 2, openings centred at ∓0.2, width 0.1; development):
+
+| y | m 5: E K_A | E K_B | I = 2 E K_A E K_B | m 10: E K_A | E K_B | I |
+|---|---|---|---|---|---|---|
+| −0.6 | −0.117 | +0.001 | −0.0003 | −0.031 | −0.014 | +0.0009 |
+| −0.5 | +0.276 | −0.006 | −0.0035 | +0.264 | −0.006 | −0.0031 |
+| −0.4 | +0.208 | −0.011 | −0.0044 | +0.101 | +0.007 | +0.0014 |
+| −0.3 | −0.221 | −0.013 | +0.0059 | −0.240 | +0.015 | −0.0071 |
+| −0.2 | −0.116 | −0.016 | +0.0038 | −0.042 | +0.017 | −0.0015 |
+| −0.1 | −0.062 | −0.022 | +0.0028 | +0.006 | +0.018 | +0.0002 |
+| 0 | −0.035 | −0.035 | +0.0025 | +0.016 | +0.016 | +0.0005 |
+
+(symmetric in y → −y with A ↔ B.)
+- **The interference term changes sign with y:** twice on each side at m 5, three times at m 10. The non-negative null
+  cannot do this.
+- **The geometric shadow dominates near y ∈ [−0.5, −0.3]:** there the single relation source → detector crosses
+  inside opening A and contributes a = ½ by itself (the T0 term). The diffracted part (chains with elements) is what
+  carries the sign changes elsewhere. Decision 3 below: keep the shadow, or place the detectors where the direct
+  relation is blocked (|y| < 0.3 or |y| > 0.5 with these openings), so that the pattern is purely diffractive.
+- **Noise of one order.** Q.1 gives 6–7 % of |½J₀| per order at m 5–10 and N_exp 16000 for τ = 1. Here τ reaches 2
+  and |I| is 1e-3 to 7e-3 against |K_A| up to 0.28: a single order resolves the sign of I only where |I| is largest,
+  and only at the higher densities. The ensemble mean resolves the whole pattern.
+- **Cost.** The sprinkled region (the union of the diamonds from the source to the detectors) has area ~2.6, so
+  ρ = 32000 means ~80 000 elements per realisation; the recursion with the crossing mask is O(N²) per class. This is
+  ~25× a Q.1 realisation at N 16000. The densities of the test are therefore a decision (4).
 
 ## 3. Measured quantities
 
@@ -97,5 +136,6 @@ The bands are fixed before the run and not widened after.
    (failed at seed 0, replication pending).
 2. The screen by crossing classes (proposal), or another construction (e.g. links instead of relations, a removed
    strip plus links: chains can still jump; order-only screens are an open question).
-3. Geometry, masses and densities of section 2.
-4. The criterion of section 6.
+3. The detectors: across the geometric shadow (the table above), or only where the direct relation is blocked.
+4. Geometry, masses and densities of section 2 (cost ~25× Q.1 per realisation at ρ 32000).
+5. The criterion of section 6.

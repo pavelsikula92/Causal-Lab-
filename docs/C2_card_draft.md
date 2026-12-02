@@ -56,8 +56,9 @@ For each t in {1, 2, 3} and each arm:
 - R(t) = [D(t) − D_ref(t)] / D_ref(t), with D_ref the gravity part of the reference;
 - the standard error from the seed-to-seed spread.
 
-Window: L 7, T 3.3, readouts to t 3 (L > 2T asserted), ρ 30; 256 curved + 256 flat seeds per arm (proposal; the SE of
-R at t 3 then ~1.5 %, from development).
+Window: L 7, T 3.3, readouts to t 3 (L > 2T asserted), ρ 30. Seeds (proposal): rest arm 256 curved + 256 flat;
+launch arms 128 + 128 each. Development: 16 curved + 17 flat seeds gave SE ~6 % of the gravity part at t 3, so 256 + 256
+give ~1.5 % (rest) and 128 + 128 ~2 % (launch).
 
 ## Instruments (INSTRUMENT_FAILED if any fails)
 
@@ -84,15 +85,31 @@ separately; the residual beyond the mean field per t.
   about the dynamics of the order.
 - One curvature scale (ℓ = 24) and one density; the ρ scan of development (15/30/60) is reported, not repeated.
 
-## Cost
+## Implementation (to be written after the decisions)
 
-Development: ~30 s per curved and ~11 s per flat seed at ρ 30 in the short window (L 5, T 2.45); the L 7, T 3.3 window
-is several times longer per seed. 2 × 256 seeds × 3 arms is hours on the author's PC with 14 workers.
+- **Engine:** diag/c2_dev.py unchanged (the rule of C0/F5.3 with the exact curved relation; cut of the candidate set
+  on τ² with safety 1.15; periodic y, z with L > 2T asserted). Its arms rest / launch / launchm share one sprinkling per
+  seed.
+- **Readout:** the centre of the kink by a profile fit at the readout times (development: the readout patch of the
+  late window, scratch scripts late.py / scan.py; to be moved into the test file). The fit guess is rounded to 1e-3
+  (a guess of ~1e-17 freezes least_squares; development).
+- **Reference:** diag/c2_meanfield.py (the C1 mean field: Mecke kernel in the exact H³ geometry, nonlinear
+  time-dependent solve) for decision 1 (a); the continuum PDE φ_tt = Π⁴φ_xx − Π²μ sin φ for (b).
+- **Seeds:** derive_seed(base, "F5.8", geometry, seed); curved and flat seeds independent (paired by number only).
+- **Parts:** curved, flat and reference separately, so that each resumes from its own cache.
+
+## Cost (measured in development, one core of Claude's workspace)
+
+- L 7, T 3.3, ρ 30, arm rest: median 612 s per curved seed (16 seeds, ~140 000 elements), 155 s per flat seed (17).
+- Rest arm, 256 + 256 seeds: 256 × (612 + 155) s ≈ 55 CPU-h. Both launch arms at 128 + 128 seeds each, if run as
+  separate tasks: another ≈ 55 CPU-h (less if the arms share the sprinkling within one task; to be measured).
+- On the author's PC (8 workers, cores ~1.5–2× faster) that is roughly 4 h (rest only) or 8 h (all arms).
+- The mean-field reference is minutes.
 
 ## Decisions for the author
 
 1. The reference: (a) mean field judged, (b) local continuum reported (proposal), or another split.
-2. The judged times (1, 2, 3) and the window L 7, T 3.3, ρ 30.
+2. The judged times (1, 2, 3), the window L 7, T 3.3, ρ 30, and the seed counts (cost above).
 3. The bands: |R| ≤ 0.05 holds, |R| − 2 SE > 0.10 fails.
 4. The arms: rest judged alone, or rest and launch (proposal: both, launch as curved − flat).
 5. The ID F5.8.

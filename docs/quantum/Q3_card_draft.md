@@ -72,7 +72,28 @@ This is a **measurement with a declared reading**, not a pass/fail of the Born r
     until that estimate exists);
   - if |κ| grows with ρ: a departure from the Born rule at finite thickness (FAILED, to be read before any claim).
 
-## 7. What this test cannot say
+## 7. How μ(X) is computed
+
+- One forward recursion per open set X (7 sets), on the same realisation, in the order of t:
+  k_j = a(C_xj M_xj + b Σ_{i<j} k_i C_ij M_ij), with the mask M_ij = 1 unless the relation i → j enters or leaves the
+  slab outside the strips of X, and k_j = 0 for an element j inside the slab but outside the strips of X.
+- μ(X) = k_y², at every detector y at once (the recursion gives k for every element).
+- The split by the number of strips a chain visits (0, 1, 2, 3) is obtained from the same recursions by
+  inclusion–exclusion (reported: the multi-strip fraction).
+- Cost per realisation: 7 recursions of the Q.2 type (Q.2 needs 2–3).
+
+## 8. Development needed before the freeze
+
+- **D1, the size of the effect.** At small N (N_exp ~ 2000–8000, ~100 realisations, h = 0.05 and 0.2): the
+  multi-strip fraction of the transmitted weight and κ at the central detector. If κ is below the per-order noise at
+  every density the test can afford, the card has no readable question; this decides whether it goes on.
+- **D2, a continuum estimate of κ** for the same geometry (decision 3): the multi-strip chains have an exact mean by
+  the method of Q.2 extended to several slab elements; the products in μ do not, so the estimate is of the mean
+  amplitudes, and their finite-ρ covariance is measured in D1.
+- **D3, the Sawant et al. reference** (non-classical paths) read and its κ scale noted, before any comparison is
+  written on the card.
+
+## 9. What this test cannot say
 
 - The amplitudes are the retarded chain propagator with fixed real a, b (Q.1). The Born rule here is an assumption of
   the measure μ = K², not a result: the test asks whether the **structure of histories** on an order keeps I₃ = 0, not
