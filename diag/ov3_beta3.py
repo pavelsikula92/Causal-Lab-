@@ -575,10 +575,18 @@ def _t1grads_all(k, P, Q, cs):
     return gP, gQ
 
 
+# ADV_FIX: when set, the axial phase advance that fixes nl and n_te for every pair. With None they follow the largest
+# L of the current chunk of pairs, so the node counts change between chunks (a ~1e-10 relative step in the radial
+# integrand). This is NOT the main error at small k (2 Dec): the dominant one is roundoff in the optical second-order
+# volume, where the bulk term W dl2 and the surface term Ws s1^2/2 cancel ~4000-fold for long near-null pairs
+# (k 0.06, L ~ 60, s 1: each ~610 V0, noise ~2.5e-10 V0 each); see the notes in OV3 10.7.
+ADV_FIX = None
+
+
 def vols_v(k, Y, tau2, cs, order, oind=1.0, pdens=1.0, quad=(4, 16, 1.0, 12), nl=None):
     """vols_multi vectorised over the media."""
     L, n, e2, e3 = _frames(Y)
-    adv = float(np.max(2.0 * k * L))
+    adv = float(ADV_FIX) if ADV_FIX is not None else float(np.max(2.0 * k * L))
     if nl is None:
         nl = int(12 + math.ceil(2.0 * adv))
     nc = cs.shape[0]
@@ -739,7 +747,9 @@ def row_multi(k, T, amps=((1.0, 0.0),), order=3, oind=1.0, pdens=1.0, nth=8, mul
 
 def dir_contrib(args):
     """The contribution of one direction cos(n, khat) = CO (without its weight): (nc, order + 1)."""
-    k, T, CO, cs, order, oind, pdens, mult, n_s, s_top, quad, hfd, chunk = args
+    k, T, CO, cs, order, oind, pdens, mult, n_s, s_top, quad, hfd, chunk = args[:13]
+    global ADV_FIX
+    ADV_FIX = args[13] if len(args) > 13 else None
     nc = cs.shape[0]
     nv = direction(float(CO))
     se = s_panels(s_top)
@@ -782,7 +792,7 @@ def dir_contrib(args):
 
 
 def row_par(k, T, amps=((1.0, 0.0),), order=3, oind=1.0, pdens=1.0, nth=8, mult=1.0, n_s=8, s_top=12.0,
-            quad=(4, 12, 0.5, 8), hfd=0.05, chunk=12, workers=2, sym=True):
+            quad=(4, 12, 0.5, 8), hfd=0.05, chunk=12, workers=2, sym=True, adv_fix=None):
     """The row with a process pool over the directions (sym: only cos > 0, doubled; see below)."""
     from multiprocessing import Pool
     t0 = time.time()
@@ -799,7 +809,7 @@ def row_par(k, T, amps=((1.0, 0.0),), order=3, oind=1.0, pdens=1.0, nth=8, mult=
         assert np.allclose(np.sort(cos), np.sort(-cos)) and not np.any(cos == 0.0)
         sel = cos > 0
         cos, wa = cos[sel], 2.0 * wa[sel]
-    jobs = [(k, T, float(CO), cs, order, oind, pdens, mult, n_s, s_top, quad, hfd, chunk) for CO in cos]
+    jobs = [(k, T, float(CO), cs, order, oind, pdens, mult, n_s, s_top, quad, hfd, chunk, adv_fix) for CO in cos]
     with Pool(workers) as pool:
         parts = pool.map(dir_contrib, jobs, chunksize=1)
     for w, part in zip(wa, parts):
@@ -809,7 +819,7 @@ def row_par(k, T, amps=((1.0, 0.0),), order=3, oind=1.0, pdens=1.0, nth=8, mult=
             "per_dir": [p.tolist() for p in parts], "time": time.time() - t0}
 
 
-def kappa_row(k, n, workers=2, mult=1.0, nth=8, oind=1.0, pdens=1.0, n_s=16, part="both"):
+def kappa_row(k, n, workers=2, mult=1.0, nth=8, oind=1.0, pdens=1.0, n_s=16, part="both", adv_fix="auto"):
     """One row of the F6.12 reading: D20 from (1, 0) at second order, D21 from (1, 1) at third order;
     K_dir = -8 D20 / k^2, beta - 1 = D21 / (3 D20), kappa3 = 64 D21 / (3 k^2) (OV3 10.2, u = b h / 2)."""
     # n_s: Gauss nodes per kernel panel in s. 8 is NOT enough at small k: the edge terms of the optical ball grow
@@ -817,15 +827,18 @@ def kappa_row(k, n, workers=2, mult=1.0, nth=8, oind=1.0, pdens=1.0, n_s=16, par
     # at n_s 8 / 12 / 16, F6.8g combination 1.022564); default 16.
     # part: "2" (D20 only), "3" (D21 only) or "both"; the parts are combined in the reading (kappa_combine).
     T = n / k
-    out = {"k": k, "n": n, "T": T, "mult": mult, "nth": nth, "n_s": n_s, "part": part, "time": 0.0}
+    if adv_fix == "auto":
+        adv_fix = 2.0 * k * T                     # every pair has L <= T: one node rule for the whole row
+    out = {"k": k, "n": n, "T": T, "mult": mult, "nth": nth, "n_s": n_s, "part": part, "adv_fix": adv_fix,
+           "time": 0.0}
     nan = float("nan")
     D20 = D21 = nan
     if part in ("2", "both"):
-        r2 = row_par(k, T, ((1.0, 0.0),), 2, oind, pdens, nth, mult, n_s=n_s, workers=workers)
+        r2 = row_par(k, T, ((1.0, 0.0),), 2, oind, pdens, nth, mult, n_s=n_s, workers=workers, adv_fix=adv_fix)
         D20 = float(r2["D"][(1.0, 0.0)][2])
         out["time"] += r2["time"]
     if part in ("3", "both"):
-        r3 = row_par(k, T, ((1.0, 1.0),), 3, oind, pdens, nth, mult, n_s=n_s, workers=workers)
+        r3 = row_par(k, T, ((1.0, 1.0),), 3, oind, pdens, nth, mult, n_s=n_s, workers=workers, adv_fix=adv_fix)
         D21 = float(r3["D"][(1.0, 1.0)][3])
         out["D2_11"] = float(r3["D"][(1.0, 1.0)][2])
         out["time"] += r3["time"]
