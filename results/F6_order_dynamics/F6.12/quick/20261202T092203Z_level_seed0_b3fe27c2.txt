@@ -1,0 +1,4 @@
+3+1, eps rho = 1 (l_k = 1); metric -e^{-2u}dt^2 + e^{2u}dx^2, u = (b/2) h, h = A cos kz + C cos 2kz (8 phases); age cut T = n/k, judged n = 4; n_s 2, quad [4, 12, 0.5, 8]; groups ['level']
+  I4 k 0.5 n 4: kappa3 level 1 +2206.396881, level 2 +2206.396883, |diff| 2.8e-06; K_dir 403.603279 / 403.603279 -> OK
+  part level is the instrument I4 of F6.12: PASSED means that I4 holds
+cost: 2456 s

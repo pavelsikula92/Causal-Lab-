@@ -1,0 +1,4 @@
+3+1, eps rho = 1 (l_k = 1); metric -e^{-2u}dt^2 + e^{2u}dx^2, u = (b/2) h, h = A cos kz + C cos 2kz (8 phases); age cut T = n/k, judged n = 4; n_s 2, quad [4, 12, 0.5, 8]; groups ['report']
+  k       n   T        K_hat_dir   beta - 1     kappa3      D20             D21
+  0.5     3   6        253.710068    -1.000134    +2029.952278   -7.928440e+00   +2.378850e+01
+cost: 397 s

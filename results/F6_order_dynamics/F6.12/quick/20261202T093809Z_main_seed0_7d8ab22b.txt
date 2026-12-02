@@ -1,0 +1,9 @@
+3+1, eps rho = 1 (l_k = 1); metric -e^{-2u}dt^2 + e^{2u}dx^2, u = (b/2) h, h = A cos kz + C cos 2kz (8 phases); age cut T = n/k, judged n = 4; n_s 2, quad [4, 12, 0.5, 8]; groups ['conf', 'geom', 'judge', 'null']
+  I1 not evaluated (quick run)
+  I2 T3 against the exact ray: max rel 3.8e-06 (tol 0.0001); vols_v against vol123: max rel 1.9e-11 (tol 1e-06) -> OK
+  I3 uniform null (k = 0, T 8): D1/D0 3.0000000, D2/D0 4.4999999, D3/D0 4.4999996 (3, 4.5, 4.5); max rel dev 9.0e-08 (tol 1e-05) -> OK
+  I5 K_hat_dir against F6.8g: no judged k in F6.8g (quick) (tol 0.0001) -> OK
+  k       n   T        K_hat_dir   beta - 1     kappa3      D20             D21
+  0.5     4   8        403.603279    -0.683343    +2206.396881   -1.261260e+01   +2.585621e+01
+  beta0 at n = 4: nan (PASSED |beta0 - 1| <= 0.01, FAILED > 0.03); the verdict of the test also needs part level (I4)
+cost: 567 s

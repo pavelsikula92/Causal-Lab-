@@ -7,6 +7,14 @@
 - The card is frozen only by the author, after a full development run in which every judged point and every
   instrument has run at full resolution.
 
+**Revision of the test file, 2 Dec (after the first development run on the author's PC was stopped at 8/714 tasks;
+the whole run would have taken ~40 h on 8 workers, against Claude's estimate of 6–10 h):**
+- three parts: **main** (the judged rows at n = 4, I1, I2, I3, I5 and the reading), **level** (I4) and **report**
+  (n = 3 and 6, reported only);
+- the verdict of the test is that of part main, provided that part level passes (otherwise INSTRUMENT_FAILED);
+- every direction is cached, so an interrupted part continues where it stopped;
+- cost from the first tasks on the author's PC (±50 %): main ~70, level ~85, report ~170 CPU-h.
+
 **Draft 0 → 1:**
 - the code exists (route (a), perturbative, as decided in draft 0);
 - method: the order of integration swapped (s outer, the optical ball at the age cut), so no edge terms are needed;
@@ -58,8 +66,8 @@ K̂_dir → 1.
   against vol123, max relative difference ≤ 1e-6 (1.9e-11).
 - **I3, the uniform null.** k = 0, density e^{3bh}, one phase: D₁/D₀, D₂/D₀, D₃/D₀ = 3, 4.5, 4.5, relative deviation
   ≤ 1e-5.
-- **I4, the level.** The rows (0.045, n 4) and (0.12, n 4) at level 2 (mult 2: radial and angular nodes) against
-  level 1: |Δκ₃| ≤ 2e-3.
+- **I4, the level (part level).** The rows (0.045, n 4) and (0.12, n 4) at level 2 (mult 2: radial and angular
+  nodes) against level 1: |Δκ₃| ≤ 2e-3.
 - **I5, the quadratic part.** K̂_dir against the F6.8g combination (16 K̂_ab − 6 K̂_c − 8 K̂_bb)/2 at n = 4 (frozen
   record), within 1e-4 at each judged k.
 

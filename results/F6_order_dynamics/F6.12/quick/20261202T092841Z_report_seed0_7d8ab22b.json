@@ -1,0 +1,94 @@
+{
+ "id": "F6.12",
+ "part": "report",
+ "seed": 0,
+ "quick": true,
+ "status": "RECORDED",
+ "test_file": "phases/F6_order_dynamics/F6_12_beta_cubic.py",
+ "test_sha256": "7d8ab22bb92421d14c4c123e3368faf5aae023efc950856d1eb14406e1369378",
+ "core_sha256": "4bffabab92250f713b62474d22a7741eca9ec922e6b2eaa677a40cdeeaf6e42e",
+ "files_changed_during_run": false,
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+  "laboratory": "1.0.0"
+ },
+ "time_utc": "20261202T092841Z",
+ "duration_s": 396.6,
+ "params": {
+  "ks": [
+   0.5
+  ],
+  "n_judge": 4.0,
+  "n_report": [
+   3.0
+  ],
+  "check": [
+   0.5
+  ],
+  "conformal": false,
+  "n_s": 2,
+  "s_top": 12.0,
+  "quad": [
+   4,
+   12,
+   0.5,
+   8
+  ],
+  "hfd": 0.05,
+  "nth": 8,
+  "null_T": 8.0,
+  "tol_I1": 0.002,
+  "tol_t3": 0.0001,
+  "tol_vol": 1e-06,
+  "tol_null": 1e-05,
+  "tol_level": 0.002,
+  "tol_I5": 0.0001,
+  "tol_pass": 0.01,
+  "tol_fail": 0.03,
+  "cache": false,
+  "groups": [
+   "report"
+  ]
+ },
+ "lines": [
+  "3+1, eps rho = 1 (l_k = 1); metric -e^{-2u}dt^2 + e^{2u}dx^2, u = (b/2) h, h = A cos kz + C cos 2kz (8 phases); age cut T = n/k, judged n = 4; n_s 2, quad [4, 12, 0.5, 8]; groups ['report']",
+  "  k       n   T        K_hat_dir   beta - 1     kappa3      D20             D21",
+  "  0.5     3   6        253.710068    -1.000134    +2029.952278   -7.928440e+00   +2.378850e+01",
+  "cost: 397 s"
+ ],
+ "data": {
+  "rows": [
+   {
+    "k": 0.5,
+    "n": 3.0,
+    "T": 6.0,
+    "D20": -7.9284396108649275,
+    "D21": 23.78850325423885,
+    "K_dir": 253.71006754767768,
+    "beta_m1": -1.0001338818145127,
+    "kappa3": 2029.9522776950487
+   }
+  ],
+  "instrument": {},
+  "D": {
+   "('d2', 0.5, 3.0)": {
+    "(1.0, 0.0)": [
+     0.15725208168637622,
+     -1.7359346765350953e-14,
+     -7.9284396108649275
+    ]
+   },
+   "('d3', 0.5, 3.0)": {
+    "(1.0, 1.0)": [
+     0.15725208168637622,
+     2.420337120808723e-14,
+     -11.398857204242505,
+     23.78850325423885
+    ]
+   }
+  }
+ }
+}
