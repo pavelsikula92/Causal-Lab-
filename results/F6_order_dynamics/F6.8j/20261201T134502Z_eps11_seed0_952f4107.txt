@@ -1,0 +1,31 @@
+F6.8j: the cusp term at eps 11 (card docs/F6_8j_card_draft.md; part eps11)
+  constants (fixed before the run): p_c* 1.841531345, sig' 0.726640, tau' 6.943238, N'_0 1.173173, Psi 0.161413; C -0.0088324; 30 rows (ns 3, nt 6), tau >= 0 doubled
+  I1 needle eps 8 p 2.00000 theta 0.70000: one window 0.0e+00 (tol 1e-10), per decade 2.9e-09 against the grid 8001 x 16001 (tol 1e-07; against 4001: 1.9e-08, reported)
+  I1 needle eps 12 p 2.40000 theta 5.08000: one window 0.0e+00 (tol 1e-10), per decade 6.7e-10 against the grid 8001 x 16001 (tol 1e-07; against 4001: 4.3e-09, reported)
+  I1 needle eps 11 p 0.92077 theta 0.53962: one window 0.0e+00 (tol 1e-10), per decade 1.4e-09 against the grid 8001 x 16001 (tol 1e-07; against 4001: 6.3e-08, reported)
+  I1 OK
+  I2 control eps 9 p 0 theta 0 (1 ray): exponent 2.8760 between gamma 0.008 and 0.004 (band [2.7, 3.3]); ratio to the series 0.8392, 0.9145 OK
+  I3 symmetry gamma 0.004 p 1.813504 dtheta 2.443e-05: J(+) -2.470880938e-03 J(-) -2.470880924e-03 rel 6.0e-09
+  I3 symmetry gamma 0.004 p 1.813504 dtheta 9.397e-05: J(+) -1.445994467e-02 J(-) -1.445994467e-02 rel 4.4e-10
+  I3 symmetry gamma 6.25e-05 p 1.844134 dtheta 2.783e-06: J(+) +1.313091220e-03 J(-) +1.313091154e-03 rel 5.0e-08
+  I3 OK (tol 1e-06)
+  I4 count p/p_c 0.25: line theta = -p/2: 3 rays, gap 1.8e-13 (tie); scan: 1 jump(s), 1 tie(s), 0 off the line OK
+  I4 count p/p_c 0.50: line theta = -p/2: 3 rays, gap 2.6e-13 (tie); scan: 1 jump(s), 1 tie(s), 0 off the line OK
+  I4 count p/p_c 0.90: line theta = -p/2: 3 rays, gap 2.3e-13 (tie); scan: 2 jump(s), 1 tie(s), 0 off the line OK
+  I4 count p/p_c 0.98: line theta = -p/2: 3 rays, gap 1.3e-13 (tie); scan: 2 jump(s), 1 tie(s), 0 off the line OK
+  I4 count p/p_c 1.02: line theta = -p/2: 1 rays, gap inf (no tie); scan: 3 jump(s), 0 tie(s), 0 off the line OK
+  I4 count p/p_c 1.10: line theta = -p/2: 1 rays, gap inf (no tie); scan: 3 jump(s), 0 tie(s), 0 off the line OK
+  I4 count p/p_c 1.50: line theta = -p/2: 1 rays, gap inf (no tie); scan: 0 jump(s), 0 tie(s), 0 off the line OK
+  I4 count p/p_c 2.50: line theta = -p/2: 1 rays, gap inf (no tie); scan: 0 jump(s), 0 tie(s), 0 off the line OK
+  I4 mirror S_min(-p, -theta) against S_min(p, theta) at p_c/2: 5.2e-14 (tol 1e-10)
+  I4 OK
+  gamma 0.004: Q -3.735390e-08 (tails -1.3e-10 / -7.5e-12; 0 guided); prediction -3.869421e-08; Q/pred 0.96536; Q_nf/pred 0.99353; R = Q/Q_nf 0.97165
+  gamma 0.001: Q -4.300991e-09 (tails -6.5e-12 / -1.5e-12; 0 guided); prediction -4.380783e-09; Q/pred 0.98179; Q_nf/pred 0.99347; R = Q/Q_nf 0.98824
+  gamma 0.00025: Q -4.902859e-10 (tails -5.4e-13 / -2.5e-13; 0 guided); prediction -4.959724e-10; Q/pred 0.98853; Q_nf/pred 0.99348; R = Q/Q_nf 0.99502
+  gamma 6.25e-05: Q -5.566453e-11 (tails -5.5e-14 / -3.3e-14; 0 guided); prediction -5.615174e-11; Q/pred 0.99132; Q_nf/pred 0.99349; R = Q/Q_nf 0.99782
+  exponent between gamma 0.004 and 0.001: 1.5593 (11/7 = 1.5714; smooth: 3)
+  exponent between gamma 0.001 and 0.00025: 1.5665 (11/7 = 1.5714; smooth: 3)
+  exponent between gamma 0.00025 and 6.25e-05: 1.5694 (11/7 = 1.5714; smooth: 3)
+  I5 node layout: Q_nf/pred 0.99347 ... 0.99353 (spread tol 0.001) OK
+  judged at gamma 6.25e-05: |R - 1| 0.00218 (holds <= 0.005, fails > 0.02); |x - 11/7| 0.00203 (holds <= 0.005, fails > 0.02)
+  verdict of part eps11: PASSED
