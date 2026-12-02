@@ -10,6 +10,34 @@ The largest gap: no matter-like structure has yet arisen from the dynamics by it
 
 ## Holds
 
+- **F6.8j: on π² < ε < 4π² the leading small-γ optical age term of an old field is the cusp term, with exponent 11/7
+  and coefficient C Ψ(ε)/(2π) per cusp, C universal and not fitted: at ε = 11 / 16 / 30 the ratio to the normal form is
+  R = 0.99782 / 0.99995 / 1.00059 and the local exponent 1.5694 / 1.5713 / 1.5712 at γ = 6.25e-5 (PASSED)**
+  (chain; card docs/F6_8j_card_draft.md draft 2, frozen 2 Dec by decision 58; decisions 52-55; test
+  phases/F6_order_dynamics/F6_08j_cusp_term.py, sha256 952f4107, LF md5 a7b4593f; three parts run by the author 1-2 Dec,
+  6 workers, 17 062 / 17 310 / 17 269 s; results/F6_order_dynamics/F6.8j/20261201T134502Z_eps11_seed0_952f4107.json,
+  20261201T202810Z_eps16_seed0_952f4107.json, 20261202T015023Z_eps30_seed0_952f4107.json).
+  - **Criterion:** per ε at γ = 6.25e-5, holds if |R − 1| ≤ 0.005 and |x − 11/7| ≤ 0.005; the verdict PASSED needs all
+    three ε to hold.
+
+    | ε | R at γ 0.004 / 0.001 / 0.00025 / 6.25e-5 | exponents between successive γ | \|R − 1\| | \|x − 11/7\| |
+    |---|---|---|---|---|
+    | 11 | 0.97165 / 0.98824 / 0.99502 / 0.99782 | 1.5593 / 1.5665 / 1.5694 | 0.00218 | 0.00203 |
+    | 16 | 0.99782 / 0.99922 / 0.99968 / 0.99995 | 1.5705 / 1.5711 / 1.5713 | 0.00005 | 0.00018 |
+    | 30 | 1.00011 / 1.00012 / 1.00023 / 1.00059 | 1.5714 / 1.5713 / 1.5712 | 0.00059 | 0.00022 |
+
+  - **Instrument (all OK in every part):** I1 the needle against the refined reference (per decade 1.4e-9 / 2.4e-9 /
+    3.7e-8, tol 1e-7); I2 the control ε 9 (exponent 2.876 in [2.7, 3.3]); I3 the symmetry of the patch (≤ 1.1e-7, tol
+    1e-6); I4 the count of rays on both sides of p_c (no ray off the line; mirror ≤ 9.4e-14); I5 the node layout
+    (spread of Q_nf/prediction ≤ 6e-5, tol 1e-3).
+  - **Reported:**
+    - Q_nf/prediction is 0.9935 at every ε and γ (independent of ε; the card does not judge it).
+    - At ε = 11 and 16, R approaches 1 as γ falls. At ε = 30 it moves slightly away from 1 (1.00011 → 1.00059), within
+      the band; not explained. At ε = 30, I1 is the closest to its tolerance (3.7e-8 of 1e-7).
+  - **What it says:** at fixed ε the age term scales as k^{15/7}, not k⁵; F8.1 and Q.4 use this form. It says nothing
+    about ε ≥ 4π² or whether the static response of an old field converges (F6.8i, deferred).
+  - **History:** the eps11 part under the first file (sha256 c766b222) also gave PASSED (R 0.99782, x 1.5694); it is
+    development, because I1 was revised (decision 55).
 - **F6.8g: at the fixed age n = kT = 4 all three static stiffnesses of the expected BD action tend to their
   Einstein-Hilbert values at long wavelength: K0 = 0.99943 (optical), 0.99993 (conformal), 0.99995 (mixed); at
   k l_k = 0.06 / 0.12 they are 0.937 / 0.800 (optical), 0.952 / 0.849 (conformal), 0.952 / 0.849 (mixed) (PASSED)**

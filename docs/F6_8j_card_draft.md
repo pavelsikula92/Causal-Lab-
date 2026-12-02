@@ -1,6 +1,12 @@
-# Card F6.8j (draft 2, NOT frozen): the cusp term of the optical age term, π² < ε < 4π²
+# Card F6.8j (draft 2, FROZEN 2 Dec 2026): the cusp term of the optical age term, π² < ε < 4π²
 
-**Status: draft 2, 1 Dec 2026.**
+**Status: FROZEN by the author, 2 Dec 2026, 08:31 (decision 58: "zmrž a pokud byl passed tak ať je passed").** The
+text of draft 2 is frozen unchanged. The test file is unchanged (sha256 952f4107…, LF md5 a7b4593f), so the three part
+runs on it are the verdict (as stated below): eps11 results/F6_order_dynamics/F6.8j/20261201T134502Z_eps11_seed0_952f4107,
+eps16 20261201T202810Z_eps16_seed0_952f4107, eps30 20261202T015023Z_eps30_seed0_952f4107. **Verdict: PASSED** (all three
+ε hold; instruments I1–I5 OK in every part).
+
+**Status before the freeze: draft 2, 1 Dec 2026.**
 - The choices follow decision 54. The test file is phases/F6_order_dynamics/F6_08j_cusp_term.py, revision of 1 Dec
   (hash in the delivery note). It replaces md5 fd921176 / sha256 c766b222.
 - Smoke run:

@@ -1495,3 +1495,20 @@ integral divergent. That rested on three points, and the author was right that i
 
 The decision stands as the author worded it: within the domain, R2 does not show the convergence that an isolated
 cusp term needs, and where it may converge, it is not local. Divergence in the mathematical sense is not claimed.
+
+## 58. F6.8j frozen; verdict PASSED (2 Dec, 08:31)
+
+**What led here.** All three parts of F6.8j ran on the revised file of decision 55 (sha256 952f4107, LF md5 a7b4593f) on
+the author's PC, 6 workers:
+- eps11 (17 062 s): |R − 1| 0.00218, |x − 11/7| 0.00203;
+- eps16 (17 310 s): 0.00005, 0.00018;
+- eps30 (17 269 s): 0.00059, 0.00022.
+
+Every part holds (bands 0.005) and every instrument passed. The card (draft 2) said that a part run on an unchanged file
+becomes the verdict at the freeze.
+
+**The author:** "F6.8j - zmrž a pokud byl passe tak ať je passed".
+- Card docs/F6_8j_card_draft.md draft 2 frozen unchanged (status line added).
+- Verdict **PASSED**; recorded in docs/findings.md (Holds) and docs/planned_tests.csv.
+- The test file is not touched (its hash keys the records).
+- Reported with the result: at ε = 30, R moves slightly away from 1 as γ falls (1.00011 → 1.00059), within the band.
