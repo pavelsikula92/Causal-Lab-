@@ -564,6 +564,105 @@ class SegBasisV:
         return out
 
 
+def _T_fermat(sb, cs, order):
+    """The non-local (Fermat) parts of T2, T3 of the segments of a SegBasisV: [0, F2, F3] (the local parts
+    Int h^p / p! dl are handled by _slack without cancellation)."""
+    k = sb.k
+    nc = cs.shape[0]
+    sh = (nc,) + sb.shape
+    out = [0.0, 0.0, 0.0]
+    if order < 2:
+        return out
+    h0 = (_coef(cs, (1.0, 1.0)) @ sb.E).reshape(sh)
+    h1 = (_coef(cs, (1j * k, 2j * k)) @ sb.E).reshape(sh)
+    phi = (_coef(cs, (1.0, 1.0)) @ sb.PHI).reshape(sh)
+    wl, S2 = sb.wl[None], sb.s2[None]
+    out[1] = (wl * (-0.5 * S2 * h1 * phi)).sum(-1)
+    if order >= 3:
+        h2 = (_coef(cs, (-k * k, -4.0 * k * k)) @ sb.E).reshape(sh)
+        dphi = (_coef(cs, (1.0, 1.0)) @ sb.DPHI).reshape(sh)
+        out[2] = (wl * (-S2 * h0 * h1 * phi + 0.5 * S2 * S2 * h2 * phi * phi + 0.5 * S2 * h0 * dphi * dphi)).sum(-1)
+    return out
+
+
+def _slack(k, Y, L, n, e2, e3, S, SM1, TE, PH, cs, order, oind, nl, Txy, tau2, dt0, Z):
+    """dl_j = dts_j - oind^j (A_j + B_j) at the points Z (prolate S, TE, PH; S - 1 = SM1 given exactly), without
+    subtracting O(L) numbers (3 Dec). Along the axis xi in [0, L] the broken path y -> z -> x is the straight one
+    displaced by a transverse offset growing linearly to z and back; its local parts Int h^p/p! dl differ from the
+    straight ones by Int [(l(h(q)) - l(h(p))) lam + l(h(p)) (lam - 1)] dxi, with h(q) - h(p) per mode from
+    e^{i m k dz} - 1 = 2i sin(m k dz/2) e^{i m k dz/2} and lam - 1 = a^2/(1 + lam). With dts_j = (L/dt0) T_j + rho_j and
+    L/dt0 = 1 - delta, delta = tau^2/(dt0 (dt0 + L)):
+        dl_j = oind^j (T_j - A_j - B_j)_unit - delta T_j + rho_j,  T_j - A_j - B_j = -Lambda_j + Fermat parts."""
+    nc = cs.shape[0]
+    N = Y.shape[0]
+    c = (0.5 * L).reshape((-1,) + (1,) * (S.ndim - 1))
+    shp = np.broadcast_shapes(S.shape, TE.shape, PH.shape)
+    S, SM1, TE, PH = (np.broadcast_to(a, shp) for a in (S, SM1, TE, PH))
+    xi = c * (1.0 + S * TE)                                          # axial distance of z from y
+    rp = c * np.sqrt(np.maximum(SM1 * (2.0 + SM1) * (1.0 - TE * TE), 0.0))
+    sh_ = (-1,) + (1,) * (S.ndim - 1)
+    rz = rp * (np.cos(PH) * (e2 @ KHAT).reshape(sh_) + np.sin(PH) * (e3 @ KHAT).reshape(sh_))
+    yz = (Y @ KHAT).reshape(sh_)
+    nz = (n @ KHAT).reshape(sh_)
+    Lb = L.reshape(sh_)
+    u, wu = _gl(0.0, 1.0, nl)
+    U, WU = u.reshape((1,) * S.ndim + (-1,)), wu.reshape((1,) * S.ndim + (-1,))
+    M = _coef(cs, (1.0, 1.0))                                        # (nc, 4)
+    Lam = [0.0, 0.0, 0.0]
+    for piece in (0, 1):
+        # signed axial extent ln of the piece (z may lie beyond a focus: xi < 0 or xi > L); the piece's length is
+        # hypot(ln, rp); its excess over the signed straight extent, hypot - ln, in a form without cancellation
+        if piece == 0:
+            ln = xi
+            xg = xi[..., None] * U
+            dz = rz[..., None] * U
+        else:
+            ln = Lb - xi
+            xg = xi[..., None] + (Lb - xi)[..., None] * U
+            dz = rz[..., None] * (1.0 - U)
+        dlen = np.hypot(ln, rp)
+        exc = np.where(ln > 0.0, rp * rp / (dlen + np.abs(ln)), dlen - ln)
+        zp = yz[..., None] + nz[..., None] * xg
+        base, dlt = [], []
+        for m in (1, 2):
+            ep = np.exp(1j * m * k * zp)
+            th = m * k * dz
+            d = ep * (2j * np.sin(0.5 * th) * np.exp(0.5j * th))
+            base += [ep.real, ep.imag]
+            dlt += [d.real, d.imag]
+        sh = (nc,) + xg.shape
+        hp = (M @ np.stack(base).reshape(4, -1)).reshape(sh)
+        dh = (M @ np.stack(dlt).reshape(4, -1)).reshape(sh)
+        hq = hp + dh
+        wd = (dlen[..., None] * WU)[None]
+        we = (exc[..., None] * WU)[None]
+        Lam[0] = Lam[0] + (wd * dh + we * hp).sum(-1)
+        if order >= 2:
+            Lam[1] = Lam[1] + (wd * dh * (hq + hp) / 2.0 + we * hp * hp / 2.0).sum(-1)
+        if order >= 3:
+            Lam[2] = Lam[2] + (wd * dh * (hq * hq + hq * hp + hp * hp) / 6.0 + we * hp ** 3 / 6.0).sum(-1)
+    Fe = [0.0, 0.0, 0.0]
+    if order >= 2:
+        sxy = SegBasisV(k, Y, np.zeros_like(Y), nl + 8)
+        fxy = _T_fermat(sxy, cs, order)
+        Ya = np.broadcast_to(Y.reshape((N,) + (1,) * (S.ndim - 1) + (3,)), Z.shape)
+        fa = _T_fermat(SegBasisV(k, Ya, Z, nl), cs, order)
+        fb = _T_fermat(SegBasisV(k, Z, np.zeros_like(Z), nl), cs, order)
+        ex = lambda a_: a_.reshape(a_.shape + (1,) * (S.ndim - 1))
+        for j in (1, 2):
+            if j < order:
+                Fe[j] = ex(fxy[j]) - fa[j] - fb[j]
+    delta = tau2 / (dt0 * (dt0 + L))
+    T1, T2, T3 = Txy[:, 0], Txy[:, 1], Txy[:, 2]
+    ex = lambda a_: a_.reshape(a_.shape + (1,) * (S.ndim - 1))
+    q = tau2 / dt0 ** 3
+    rho = [0.0 * T1, T1 * T1 * q / 2.0, q * (T1 * T2 - L * T1 ** 3 / (2.0 * dt0 * dt0))]
+    dl = {}
+    for j in range(1, order + 1):
+        dl[j] = oind ** j * (-Lam[j - 1] + Fe[j - 1]) - ex(delta * Txy[:, j - 1]) + ex(rho[j - 1])
+    return dl
+
+
 def _h_all(k, Z, cs):
     zeta = Z @ KHAT
     E = np.stack([np.cos(k * zeta), np.sin(k * zeta), np.cos(2 * k * zeta), np.sin(2 * k * zeta)]).reshape(4, -1)
@@ -596,6 +695,9 @@ ADV_FIX = None
 # r1^2 ~ R^2 and r1^3 ~ R^3 gave the uniform null at T 89 a third-order error of -4.9e-5 (D21 at k 0.045: 1.8e-5).
 EDGE_ANALYTIC = True
 EDGE_H = 0.5
+# SLACK_EXACT (3 Dec): the slack dl_j of the broken path y -> z -> x is computed by _slack, without subtracting O(L)
+# numbers (its first order carried ~1e-16/em1 ~ 1e-12 relative noise for long near-null pairs).
+SLACK_EXACT = True
 
 
 def vols_v(k, Y, tau2, cs, order, oind=1.0, pdens=1.0, quad=(4, 16, 1.0, 12), nl=None):
@@ -635,7 +737,9 @@ def vols_v(k, Y, tau2, cs, order, oind=1.0, pdens=1.0, quad=(4, 16, 1.0, 12), nl
     Wc = W[None]
     l0c = l0[None]
     dd = lambda j: dts[:, j - 1][:, :, None, None, None]
-    if oind != 0.0:
+    if oind != 0.0 and SLACK_EXACT:
+        dl = _slack(k, Y, L, n, e2, e3, S, SM1, TE, PH, cs, order, oind, nl, Txy, tau2, dt0, Z)
+    elif oind != 0.0:
         Ya = np.broadcast_to(Y[:, None, None, None, :], Z.shape)
         A_ = SegBasisV(k, Ya, Z, nl).T_all(cs, order)
         B_ = SegBasisV(k, Z, np.zeros_like(Z), nl).T_all(cs, order)
@@ -660,10 +764,14 @@ def vols_v(k, Y, tau2, cs, order, oind=1.0, pdens=1.0, quad=(4, 16, 1.0, 12), nl
         Zs = _points(Y, L, n, e2, e3, Ss, TEs, PHs, SM1s)
         Ys = np.broadcast_to(Y[:, None, None, :], Zs.shape)
         Xs = np.zeros_like(Zs)
-        a_ = SegBasisV(k, Ys, Zs, nl).T_all(cs, 2)
-        b_ = SegBasisV(k, Zs, Xs, nl).T_all(cs, 2)
-        s1 = dts[:, 0][:, :, None, None] - oind * (a_[0] + b_[0])
-        s2 = dts[:, 1][:, :, None, None] - oind ** 2 * (a_[1] + b_[1])
+        if SLACK_EXACT:
+            sl = _slack(k, Y, L, n, e2, e3, Ss, SM1s, TEs, PHs, cs, min(order, 2), oind, nl, Txy, tau2, dt0, Zs)
+            s1, s2 = sl[1], sl[2]
+        else:
+            a_ = SegBasisV(k, Ys, Zs, nl).T_all(cs, 2)
+            b_ = SegBasisV(k, Zs, Xs, nl).T_all(cs, 2)
+            s1 = dts[:, 0][:, :, None, None] - oind * (a_[0] + b_[0])
+            s2 = dts[:, 1][:, :, None, None] - oind ** 2 * (a_[1] + b_[1])
         V2 = V2 + (Ws * s1 * s1 / 2.0).sum((2, 3))
         if order >= 3:
             hs = pdens * _h_all(k, Zs, cs)
