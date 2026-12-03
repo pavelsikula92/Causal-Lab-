@@ -1531,3 +1531,36 @@ F6.8g is all in the pure optical sector at k = 0.045: K_bb 0.961733 against 0.96
 that age (T 89) are 1e-4 to 2e-4 in K_bb units, so the I5 tolerance 1e-4 was below their demonstrated accuracy (Claude's
 card design error). Development continues: the pair sum is to be reformulated relative to the uniform medium on the same
 nodes.
+
+## 60. F6.12: rewrite the volumes and rescue k = 0.045; then work towards the next tests (3 Dec, 23:20)
+
+**What led here.**
+- The development run of part main (cl82) ended INSTRUMENT_FAILED on I5. The uniform null at the judged ages showed
+  that the third order was numerically broken at T ≥ 67.
+- Claude offered two options:
+  1. rewrite the volumes so that k 0.045 is usable;
+  2. judge k 0.06–0.12 only.
+
+**The author: "První možnost, poté pracuj na postupu který vede k dalším testům a pak mi je dodej. Nebudu poté u
+počítače tak mohu nechat některé delší běžet."**
+- Option 1 is taken.
+- Then Claude prepares the next tests and delivers them, so that longer runs can go while the author is away.
+
+**Done (3–4 Dec).**
+- diag/ov3_beta3.py:
+  - analytic edge derivatives and 9-point stencils (EDGE_ANALYTIC, EDGE_H 0.5);
+  - the slack of the broken path without subtracting O(L) numbers (SLACK_EXACT).
+- Uniform null at T 89, third order: dD₃ −4.9e-5 → 2.1e-9 (mult 2), 4.0e-8 (mult 1). The signal D₂₁ of k 0.045 is
+  1.8e-5.
+- Card F6.12 draft 2:
+  - I3 also at the judged ages, against the exact flat density;
+  - I5 tolerance 1e-3, the demonstrated accuracy of F6.8g at T 89.
+
+**C2 (F5.8) development run, card draft 1, not frozen** (3 Dec, author's PC, 31 958 s; record
+results/F5_gravity/F5.8/20261203T232935Z_all_seed0_045b40dd).
+- All judged R are within the bands:
+  - rest: +0.020 ± 0.014 (t 1), +0.029 ± 0.018 (t 2), +0.041 ± 0.015 (t 3);
+  - launch mean: +0.017 ± 0.009, +0.022 ± 0.011, +0.031 ± 0.009.
+- I1–I4 OK.
+- Status under the draft-1 criterion: PASSED. The verdict waits for the author's freeze.
+- Reported: R grows with t (rest: 0.5 % at t 0.5 to 4.1 % at t 3, 2.8 SE at t 3).

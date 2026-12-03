@@ -1,0 +1,12 @@
+1+1 screen t_s 1, detectors t 2, x -0.6 ... 0.6 (7); openings [(-0.25, -0.15), (0.15, 0.25)]; m [5.0, 10.0]; rho [500.0, 2000.0]; R 40
+  I2 completeness max 3.9e-15 (tol 1e-10); I3 exact means, nodes doubled: max change 3.8e-10 of max 0.208; I4 mirror 0.0e+00 -> I2 OK, I3 OK, I4 OK
+  m 5 rho 500 (N ~1512): M1 max |z| A/B 2.10/2.69 (chi2/n 1.43/1.71); I1 full max |z| 2.41; M2 1.421; sign fraction nan on 0 strong positions
+  m 5 rho 2000 (N ~6043): M1 max |z| A/B 1.75/1.44 (chi2/n 1.10/0.72); I1 full max |z| 2.95; M2 0.820; sign fraction nan on 0 strong positions
+  m 10 rho 500 (N ~1523): M1 max |z| A/B 1.04/2.35 (chi2/n 0.39/1.52); I1 full max |z| 3.16; M2 6.390; sign fraction nan on 0 strong positions
+  m 10 rho 2000 (N ~6051): M1 max |z| A/B 1.72/2.25 (chi2/n 1.03/1.41); I1 full max |z| 1.68; M2 1.788; sign fraction nan on 0 strong positions
+  I1 K_full against J0/2: OK (all |z| <= 3.5)
+  M2 exponent at m 5: 0.397 (band [0.35, 0.65])
+  M2 exponent at m 10: 0.919 (band [0.35, 0.65])
+  null (b > 0, m 5, rho 2000): min over y of the mean cross term +6316.3432, fraction of negative cross terms 0.000 (reported)
+  M1 max |z| over all 2.69 (n_se 3.5, fail 5); sign fractions at the highest density ['nan', 'nan']
+cost: 121 s

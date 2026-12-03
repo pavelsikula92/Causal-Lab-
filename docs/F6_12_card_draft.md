@@ -1,6 +1,31 @@
-# Card F6.12 (draft 1, NOT frozen): β of the order, the cubic static action along the exponential metric at n = kT = 4
+# Card F6.12 (draft 2, NOT frozen): β of the order, the cubic static action along the exponential metric at n = kT = 4
 
-**Status: draft 1, 2 Dec 2026.**
+**Status: draft 2, 4 Dec 2026** (draft 1: 2 Dec). The author chose option 1 on 3 Dec (decision 60): rewrite the
+volumes so that the row k = 0.045 is usable, then the development run.
+
+**Draft 1 → 2 (after the development run of part main on the author's PC, 3 Dec, record
+results/F6_order_dynamics/F6.12/20261203T045857Z_main_seed0_7d8ab22b: INSTRUMENT_FAILED on I5):**
+- **What failed.** K̂_dir against F6.8g differed by 8e-6, 1.5e-5, 6e-5, 3.9e-4 and 1.8e-3 at k = 0.12 … 0.045. The
+  difference was all in the pure optical sector: at k 0.045, K_c and K_ab agree with F6.8g to 1e-6, K_bb 0.961733
+  against 0.961275.
+- **Why (Claude's design errors).**
+  - I3 tested the uniform null only at T = 8, not at the judged ages. There the third order was broken: at T 89 the
+    null error of D₃ was −4.9e-5, against the signal D₂₁ = 1.8e-5 of k 0.045. The κ₃ of k ≤ 0.06 in that run are
+    not valid.
+  - I5 asked 1e-4, below F6.8g's own null at T 89 (2e-4 in K_bb units, ×4 in K̂_dir).
+- **Fixed in the code (diag/ov3_beta3.py, 3–4 Dec).**
+  - The radial derivatives at the ball edge that have a closed form (H₀′, H₀″, T₁′, T₁″) are no longer taken by
+    finite differences.
+  - The others (T₂′, H₁′) use 9-point stencils of 8th order with step 0.5.
+  - The slack of the broken path y → z → x is computed without subtracting O(L) numbers (_slack: local parts along
+    the axis with exact differences per mode; Fermat parts directly). Before, the first-order slack carried ~1e-12
+    relative noise for long near-null pairs, which the edge terms (×R²) and the cancellation over s amplified.
+  - Uniform null at T 89, third order (mult 2): dD₁ 1.5e-8 → 1.1e-10, dD₂ 1.4e-7 → 2.2e-10, dD₃ −1.26e-5 → 2.1e-9
+    (1.2e-4 of D₂₁ at k 0.045). At T 67: dD₂ 8e-11, dD₃ −1.5e-9.
+- **I3 now also runs at the judged ages.** At T = 4/k for every judged k, against the exact flat density s₀(T) (a 1D
+  integral, in the test file): |dD₂|/|D₂₀| ≤ 1e-3 and |dD₃|/|D₂₁| ≤ 1e-2.
+- **I5: tolerance 1e-3.** This is the demonstrated accuracy of F6.8g at T 89, not a widening after a frozen run.
+- The rows of the run of 3 Dec are superseded (old code).
 - Test file: phases/F6_order_dynamics/F6_12_beta_cubic.py (new; hash in the delivery note).
 - Development code: diag/ov3_beta2.py (optics and volumes to third order) and diag/ov3_beta3.py (the action).
 - Derivation: docs/derivations/order_variation_OV3.md, sections 10.1–10.7; diag/ov3_beta_sym.py (sympy).
@@ -64,12 +89,14 @@ K̂_dir → 1.
 - **I2, the geometry.** T₃ against the exact ray (Snell, Richardson over b = 0.02, 0.01), max relative error ≤ 1e-4
   (the quick run gives 3.8e-6, the Richardson truncation of the reference); the series volumes of the action code
   against vol123, max relative difference ≤ 1e-6 (1.9e-11).
-- **I3, the uniform null.** k = 0, density e^{3bh}, one phase: D₁/D₀, D₂/D₀, D₃/D₀ = 3, 4.5, 4.5, relative deviation
-  ≤ 1e-5.
+- **I3, the uniform null.** k = 0, density e^{3bh}, one phase.
+  - At T 8: D₁/D₀, D₂/D₀, D₃/D₀ = 3, 4.5, 4.5, relative deviation ≤ 1e-5.
+  - At the age T = 4/k of every judged row, against the exact s₀(T): |dD₂|/|D₂₀(k)| ≤ 1e-3 and
+    |dD₃|/|D₂₁(k)| ≤ 1e-2 (draft 2).
 - **I4, the level (part level).** The rows (0.045, n 4) and (0.12, n 4) at level 2 (mult 2: radial and angular
   nodes) against level 1: |Δκ₃| ≤ 2e-3.
 - **I5, the quadratic part.** K̂_dir against the F6.8g combination (16 K̂_ab − 6 K̂_c − 8 K̂_bb)/2 at n = 4 (frozen
-  record), within 1e-4 at each judged k.
+  record), within 1e-3 at each judged k. Draft 1 had 1e-4, below F6.8g's own null at T 89; see draft 2.
 
 The tolerances of I2, I4 and I5 are proposals. Quick run (k 0.5, n_s 4; record
 results/F6_order_dynamics/F6.12/quick/20261202T065137Z_main_seed0_63d84704): mechanically fine; I2 T₃ 3.8e-6 (the
