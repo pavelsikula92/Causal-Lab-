@@ -595,7 +595,7 @@ ADV_FIX = None
 # (T2', H1') use 9-point 8th-order stencils with the step EDGE_H. The 5-point FD with step 0.05 multiplied by
 # r1^2 ~ R^2 and r1^3 ~ R^3 gave the uniform null at T 89 a third-order error of -4.9e-5 (D21 at k 0.045: 1.8e-5).
 EDGE_ANALYTIC = True
-EDGE_H = 0.25
+EDGE_H = 0.5
 
 
 def vols_v(k, Y, tau2, cs, order, oind=1.0, pdens=1.0, quad=(4, 16, 1.0, 12), nl=None):
