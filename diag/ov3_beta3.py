@@ -590,6 +590,12 @@ def _t1grads_all(k, P, Q, cs):
 # volume, where the bulk term W dl2 and the surface term Ws s1^2/2 cancel ~4000-fold for long near-null pairs
 # (k 0.06, L ~ 60, s 1: each ~610 V0, noise ~2.5e-10 V0 each); see the notes in OV3 10.7.
 ADV_FIX = None
+# EDGE_ANALYTIC (3 Dec): at the ball edge the radial derivatives known in closed form (H0', H0'' of the flat order-0
+# integrand f(s)/dt0, T1' = oind h(y), T1'' = oind CO h'(z_y)) are not taken by finite differences, and the others
+# (T2', H1') use 9-point 8th-order stencils with the step EDGE_H. The 5-point FD with step 0.05 multiplied by
+# r1^2 ~ R^2 and r1^3 ~ R^3 gave the uniform null at T 89 a third-order error of -4.9e-5 (D21 at k 0.045: 1.8e-5).
+EDGE_ANALYTIC = True
+EDGE_H = 0.25
 
 
 def vols_v(k, Y, tau2, cs, order, oind=1.0, pdens=1.0, quad=(4, 16, 1.0, 12), nl=None):
@@ -776,26 +782,46 @@ def dir_contrib(args):
                 F, _ = pair_series_v(k, r[:, None] * nv[None, :], np.full(r.size, s), cs, order, oind, pdens, quad)
                 acc += (F * (wr[j0:j0 + chunk] * r * r)[None, None, :]).sum(-1)
             if oind != 0.0 and order >= 1:
-                rb = R + np.array([-2.0, -1.0, 0.0, 1.0, 2.0]) * hfd
-                Fb, vb = pair_series_v(k, rb[:, None] * nv[None, :], np.full(5, s), cs, min(order, 2), oind, pdens,
-                                       quad)
+                if EDGE_ANALYTIC:
+                    he, ce = EDGE_H, 4
+                    rb = R + np.arange(-4.0, 5.0) * he
+                    c1 = np.array([1 / 280, -4 / 105, 1 / 5, -4 / 5, 0.0, 4 / 5, -1 / 5, 4 / 105, -1 / 280]) / he
+                    c2 = np.array([-1 / 560, 8 / 315, -1 / 5, 8 / 5, -205 / 72, 8 / 5, -1 / 5, 8 / 315, -1 / 560]) / he ** 2
+                    d1 = lambda f: f @ c1
+                    d2 = lambda f: f @ c2
+                else:
+                    ce = 2
+                    rb = R + np.array([-2.0, -1.0, 0.0, 1.0, 2.0]) * hfd
+                    d1 = lambda f: (f[..., 0] - 8 * f[..., 1] + 8 * f[..., 3] - f[..., 4]) / (12 * hfd)
+                    d2 = lambda f: (-f[..., 0] + 16 * f[..., 1] - 30 * f[..., 2] + 16 * f[..., 3] - f[..., 4]) \
+                        / (12 * hfd * hfd)
+                Fb, vb = pair_series_v(k, rb[:, None] * nv[None, :], np.full(rb.size, s), cs, min(order, 2), oind,
+                                       pdens, quad)
                 H = Fb * (rb * rb)[None, None, :]
                 t = vb["Txy"]
-                d1 = lambda f: (f[..., 0] - 8 * f[..., 1] + 8 * f[..., 3] - f[..., 4]) / (12 * hfd)
-                d2 = lambda f: (-f[..., 0] + 16 * f[..., 1] - 30 * f[..., 2] + 16 * f[..., 3] - f[..., 4]) \
-                    / (12 * hfd * hfd)
-                t1, t2, t3 = t[:, 0, 2], t[:, 1, 2], t[:, 2, 2]
+                t1, t2, t3 = t[:, 0, ce], t[:, 1, ce], t[:, 2, ce]
                 t1p, t1pp, t2p = d1(t[:, 0]), d2(t[:, 0]), d1(t[:, 1])
+                if EDGE_ANALYTIC:
+                    zy = R * CO
+                    e1, e2 = np.exp(1j * k * zy), np.exp(2j * k * zy)
+                    t1p = oind * 2.0 * np.real(cs[:, 0] * e1 + cs[:, 1] * e2)
+                    t1pp = oind * CO * 2.0 * np.real(1j * k * cs[:, 0] * e1 + 2j * k * cs[:, 1] * e2)
                 r1 = -t1
                 r2 = -t2 - t1p * r1
                 r3 = -t3 - t1p * r2 - t1pp * r1 * r1 / 2.0 - t2p * r1
-                H0, H0p, H0pp = H[:, 0, 2], d1(H[:, 0]), d2(H[:, 0])
+                H0, H0p, H0pp = H[:, 0, ce], d1(H[:, 0]), d2(H[:, 0])
+                if EDGE_ANALYTIC:
+                    a_ = s / _L2
+                    q_ = R * R + a_
+                    fs = H0 * math.sqrt(q_) / (R * R)
+                    H0p = fs * R * (R * R + 2.0 * a_) / q_ ** 1.5
+                    H0pp = fs * a_ * (2.0 * a_ - R * R) / q_ ** 2.5
                 acc[:, 1] += H0 * r1
                 if order >= 2:
-                    H1, H1p = H[:, 1, 2], d1(H[:, 1])
+                    H1, H1p = H[:, 1, ce], d1(H[:, 1])
                     acc[:, 2] += H0 * r2 + H1 * r1 + H0p * r1 * r1 / 2.0
                 if order >= 3:
-                    H2 = H[:, 2, 2]
+                    H2 = H[:, 2, ce]
                     acc[:, 3] += (H0 * r3 + H1 * r2 + H2 * r1 + H0p * r1 * r2 + H1p * r1 * r1 / 2.0
                                   + H0pp * r1 ** 3 / 6.0)
             tot += w_s * acc
