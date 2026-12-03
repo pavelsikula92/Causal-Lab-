@@ -1,9 +1,14 @@
-# Card C2 (draft 0, NOT frozen): does a wall of the C0 field fall on a curved 3+1 order as the continuum predicts?
+# Card C2 (draft 1, NOT frozen): does a wall of the C0 field fall on a curved 3+1 order as the continuum predicts?
 
-**Status: draft 0, 2 Dec 2026, for the author's decisions.** Proposed ID **F5.8** (F5.3 is C1; F5.4–F5.7 are taken).
-No test file yet. The development script is diag/c2_dev.py with diag/c2_meanfield.py and diag/cl14_c2_window.py (all on
-the author's PC since cl14, 19 Nov). Development: 18–19 Nov (direction C, the author: "the rule has to follow from the
-physics of the light cone and the substrate"), project notes and cl14.
+**Status: draft 1, 3 Dec 2026. Not frozen.** The author accepted decisions 1–3 on 3 Dec (decision 59):
+- the reference is the C1 mean field (judged); the local continuum is reported;
+- the window is L 7, T 3.3, ρ 30, with 256 + 256 seeds;
+- the bands are |R| ≤ 0.05 (holds) and |R| − 2 SE > 0.10 (fails).
+
+Decisions 4 (arms) and 5 (ID F5.8) were taken as proposed. All three arms share one sprinkling per seed, so the launch
+arms run on all 256 + 256 seeds at almost no extra cost.
+
+Test file: phases/F5_gravity/F5_08_wall_fall_3p1.py (hash in the delivery note). Every seed is cached.
 
 ## Why
 

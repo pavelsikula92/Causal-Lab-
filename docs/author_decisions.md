@@ -1512,3 +1512,22 @@ becomes the verdict at the freeze.
 - Verdict **PASSED**; recorded in docs/findings.md (Holds) and docs/planned_tests.csv.
 - The test file is not touched (its hash keys the records).
 - Reported with the result: at ε = 30, R moves slightly away from 1 as γ falls (1.00011 → 1.00059), within the band.
+
+## 59. C2 (F5.8): the reference, the window and the bands (3 Dec, 09:56)
+
+Claude asked three questions of card docs/C2_card_draft.md:
+1. Is the C1 mean field the judged reference, with the local continuum reported?
+2. Is the window L 7, T 3.3, ρ 30, with 256 + 256 seeds?
+3. Are the bands |R| ≤ 0.05 (holds) and |R| − 2 SE > 0.10 (fails)?
+
+**The author: "ok".**
+- All three are accepted.
+- Decisions 4 (rest and launch arms; launch read as curved − flat) and 5 (ID F5.8) are taken as proposed.
+- The card is draft 1. The test file phases/F5_gravity/F5_08_wall_fall_3p1.py goes to the author's PC.
+- The card is frozen only by the author.
+
+**F6.12 meanwhile.** The development run of part main (cl82) ended INSTRUMENT_FAILED on I5 only. The difference from
+F6.8g is all in the pure optical sector at k = 0.045: K_bb 0.961733 against 0.961275. Both methods' own k = 0 nulls at
+that age (T 89) are 1e-4 to 2e-4 in K_bb units, so the I5 tolerance 1e-4 was below their demonstrated accuracy (Claude's
+card design error). Development continues: the pair sum is to be reformulated relative to the uniform medium on the same
+nodes.
