@@ -1,6 +1,8 @@
-# Q.2 — two-route interference of the chain propagator on a 1+1 sprinkling (card, draft 0, 2 Dec 2026)
+# Q.2 — two-route interference of the chain propagator on a 1+1 sprinkling (card, draft 1, FROZEN 4 Dec 2026)
 
-**Status: draft 0, for the author's decisions. Not frozen; no code yet.**
+**Status: draft 1, FROZEN by the author 4 Dec 2026 (decision 62).** Decisions 1–5 taken as proposed. Two details
+of the criterion were fixed before the freeze, after a development run (section 6): the z thresholds are family-wise,
+and the sign rule is judged only where it has positions to judge. Test file phases/Q_quantum/Q_02_two_route_2d.py.
 
 Depends on Q.1 (PASSED, replicated: one sprinkled order carries Johnston's retarded propagator ½J₀(mτ) with the error
 falling as ρ^(−1/2)). It does **not** use Q.1c (FAILED at seed 0: the imaginary part of the Feynman propagator has a
@@ -53,8 +55,9 @@ the opening = the whole line, the sum of the classes must give ½J₀(mτ_xy).
 - 1+1, region the light-cone square of Q.1 scaled to hold a source x = (0, 0), the screen at t_s = 1, the detector line
   at t_d = 2; detectors y_j at x = −0.6 … 0.6 (25 positions).
 - Openings: separation s = 0.4, width w = 0.1; m ∈ {5, 10} (the fringe spacing in x is set by m and s).
-- Densities N_exp ∈ {2000, 8000, 32000} in the region (ρ scales; the region and m are fixed, as in Q.1).
-- R = 1000 realisations per (m, N_exp); seeds derive_seed(base, "Q.2", m, N_exp, r).
+- Densities ρ ∈ {2000, 8000, 32000} per unit t-x area (about 6 000, 24 000 and 97 000 elements in the sprinkled
+  region; the region and m are fixed, as in Q.1).
+- R = 1000 realisations per (m, ρ); seeds derive_seed(base, "Q.2", m, ρ, r).
 
 **The continuum pattern for this geometry** (t_s 1, t_d 2, openings centred at ∓0.2, width 0.1; development):
 
@@ -105,20 +108,26 @@ below P^cl. The null is computed on the same realisations.
 ## 5. Instruments (INSTRUMENT_FAILED if any fails)
 
 - **I1 Q.1 reproduced.** With the screen removed (all crossing points allowed), K(x, y) against ½J₀(mτ) on the
-  same realisations: the Q.1 band at the matching density.
+  same realisations: every |z| ≤ 3.99 (family-wise 1 % over 150 values).
 - **I2 completeness.** K_A + K_B + K_absorbed = K(x, y) to rounding on every realisation (the classes are disjoint and
   exhaustive).
 - **I3 exact mean.** The reference integral converged (nodes doubled: change ≤ 1e-6 of the largest |E K_A|).
 - **I4 symmetry.** Mirror x → −x of one realisation swaps K_A and K_B exactly.
 
-## 6. Criterion (proposal)
+## 6. Criterion (frozen)
 
-- **PASSED** (interference carried by one order): M1 within the band (every z ≤ t_crit over the 50 values, as Q.1),
-  M2 falls with ρ with exponent in [0.35, 0.65], and at the highest
-  density the sign pattern of one order's I_r(y) matches the continuum at ≥ 90 % of the positions where
-  |2 E K_A E K_B| exceeds 3 × the per-order sd;
-- **FAILED** if the mean deviates (some z > t_crit at p < 0.001) or M2 does not fall (exponent < 0.2);
+- **PASSED** (interference carried by one order): every z of M1 within z_M1 (the 300 values: 2 classes × 25 positions
+  × 2 masses × 3 densities), M2 falls with ρ with exponent in [0.35, 0.65] at both masses, and at the highest density
+  the sign of one order's I_r(y) matches the continuum at ≥ 90 % of the positions where |2 E K_A E K_B| exceeds
+  3 × the per-order sd (median over r). The sign rule is judged for a mass only if it has at least 3 such positions,
+  and at least one mass must be judged;
+- **FAILED** if some |z| of M1 > 5 or the M2 exponent < 0.2 at some mass;
 - **UNDECIDED** otherwise.
+
+**Thresholds (fixed 4 Dec, decision 62).** z_M1 and the I1 threshold are family-wise at p = 0.01 (two-sided,
+Bonferroni over the values of the family): z = Φ⁻¹(1 − 0.01/(2n)), so 4.15 for M1 (n = 300) and 3.99 for I1 (n = 150).
+A single bound 3.5 would trip on noise in about 13 % (M1) and 7 % (I1) of runs. The sign rule needs its minimum
+number of positions because at m = 10 a development run had 0–4 positions above 3 sd at ρ ≤ 8000.
 
 The bands are fixed before the run and not widened after.
 
@@ -130,7 +139,7 @@ The bands are fixed before the run and not widened after.
   would be a separate test.
 - It says nothing about measurement or records (Q.6, H4).
 
-## Decisions for the author
+## Decisions (taken as proposed 4 Dec, decision 62)
 
 1. Route A with the retarded propagator of Q.1 (proposal), instead of route C with the Feynman propagator of Q.1c
    (failed at seed 0, replication pending).

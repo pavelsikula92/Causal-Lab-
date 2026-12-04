@@ -1579,3 +1579,23 @@ lies within the bands and I1–I4 passed.
 - Reported with the result: R grows with t (rest +0.005 at t 0.5 to +0.041 at t 3). The verdict holds for the window
   T 3.3 of the card; a longer window was not run.
 - The order of the next tests stays as decided: F6.12, Q.2, Q.3, F8.1 + F8.7, F3.14a.
+
+## 62. Q.2 frozen; Q.3 criterion; F8.1b deferred (4 Dec, 07:12 and 07:3x)
+
+**What led here.** Claude asked about the open decisions of Q.2 (1–5), the Q.3 criterion of draft 1 and F8.1b.
+
+**The author:** "Q2 - dodej n co se ptáš / Q3 ano / F8.1b - o čem to mluvíš?". Then, by choice: Q.2 "Ano, vše dle
+návrhu"; F8.1b "Odložit, teď jen F8.7"; after a development run, Q.2 "Ano, opravit" and Q.3 "Ano, limita c0".
+- **Q.2:** decisions 1–5 as proposed (retarded propagator of Q.1, crossing classes, detectors across the shadow, the
+  grid of section 2, the criterion of section 6). Densities are ρ ∈ {2000, 8000, 32000} per unit area, as in the test
+  file (the card said N_exp; corrected). Fixed before the freeze:
+  - z thresholds family-wise at p = 0.01 (Bonferroni): 4.15 for M1 (300 values), 3.99 for I1 (150); FAILED stays > 5;
+  - the sign rule is judged for a mass only with ≥ 3 positions above 3 sd; at least one mass judged.
+  Card draft 1 FROZEN; test file phases/Q_quantum/Q_02_two_route_2d.py.
+- **Q.3:** card draft 2: the covariance part judged by its continuum limit c0 (fit c0 + c1/ρ; PASSED |c0| ≤ 3 SE and
+  SE ≤ 1 % |I₂|; FAILED |c0| > 5 SE and > 1 % |I₂|), instead of the exponent ≥ 0.7, which cannot be fitted where the
+  covariance part is within noise (h 0.8). Test file phases/Q_quantum/Q_03_sorkin_thick_screen_2d.py. Not frozen yet;
+  a run on the unchanged file becomes the verdict at the freeze.
+- **F8.1b** (the far field of a point mass, from the old-field response over all ε) is deferred: F6.8j covers only
+  π² < ε < 4π² and F6.8i stays deferred. **F8.7** is written after F6.12, for the young field (γ, β, η).
+

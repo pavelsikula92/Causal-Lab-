@@ -1,6 +1,7 @@
-# Q.3 — the quantum measure of a three-opening screen: I₂ and I₃ of the chain propagator (card, draft 1, 4 Dec 2026)
+# Q.3 — the quantum measure of a three-opening screen: I₂ and I₃ of the chain propagator (card, draft 2, 4 Dec 2026)
 
-**Status: draft 1, for the author's decisions. Not frozen; development code diag/q3_dev.py, no test file yet.** Depends on Q.2 (the screen construction and
+**Status: draft 2, accepted by the author 4 Dec (decision 62); not frozen yet.** Test file
+phases/Q_quantum/Q_03_sorkin_thick_screen_2d.py. A run on that file, unchanged, becomes the verdict at the freeze. Depends on Q.2 (the screen construction and
 its instruments). Sorkin's hierarchy: gr-qc/9401003.
 
 ## Question
@@ -55,10 +56,12 @@ in the number of slab elements (the slab is thin). E I₃ is not exact (products
 
 ## 5. Instruments (INSTRUMENT_FAILED if any fails)
 
-- **I1 the thin-screen identity.** With h = 0: |I₃| ≤ 1e-12 × max μ on every realisation.
-- **I2 Q.2 reproduced.** Two openings, h = 0: the Q.2 metrics at the matching density.
-- **I3 completeness.** For X = ABC the transmitted chains plus the absorbed ones give K(x, y) to rounding.
-- **I4 symmetry.** Mirror x → −x maps A ↔ C and leaves B: the seven K_X permute exactly.
+- **I1 the thin-screen identity.** With h = 0: |I₃| ≤ 1e-12 × max μ on every realisation (20 realisations at ρ 2000).
+- **I2 Q.2 reproduced.** h = 0: the classes A and B equal the crossing classes of Q.2 (openings A, B) on the same
+  sprinkling to 1e-12.
+- **I3 completeness.** One strip covering every x (h 0.8) gives the full K of Q.2 to 1e-12 (the slab masks remove
+  nothing when nothing is closed).
+- **I4 symmetry.** Mirror x → −x maps A ↔ C and leaves B: the seven K_X permute to 1e-12.
 - **I5 density independence of the mean.** I₃(E K) agrees across the densities within 3 SE (it must: E K_X does not
   depend on ρ). A failure means a bias in the estimator or the recursion.
 
@@ -75,13 +78,18 @@ since E[K_X²] = (E K_X)² + Var K_X.
 - **The covariance part Σ w_X Var(K_X)** is what the discreteness of the order adds to third-order interference. It is
   estimated without bias from the sample variances.
 
-**Criterion (proposal):** at the central detector, for each h above the strip gap:
-- **PASSED** if the covariance part, divided by |I₂| at the same density, falls with ρ with a fitted exponent ≥ 0.7 over
-  the densities of the test (1/ρ expected), and I₃(E K) agrees across densities within 3 SE (instrument I5 below);
-- **FAILED** if the covariance part is non-zero beyond 5 SE at the largest density and its exponent is < 0.35 (a
-  departure from the Born rule that does not go away with density);
+**Criterion (draft 2, decision 62):** at the central detector, for each h above the strip gap (0.5 and 0.8):
+- the covariance part is fitted by weighted least squares, cov(ρ) = c0 + c1/ρ, over the five densities. c0 is the
+  continuum limit of the third-order term the order adds;
+- **PASSED** if |c0| ≤ 3 SE(c0) and SE(c0) ≤ 0.01 |I₂| (the limit is zero to 1 % of the interference term);
+- **FAILED** if |c0| > 5 SE(c0) and |c0| > 0.01 |I₂|;
 - **UNDECIDED** otherwise.
-- **I₂** must be non-zero beyond 5 SE at the central detector at every density (otherwise FAILED: no interference).
+- The test is PASSED if both h pass, FAILED if either fails, UNDECIDED otherwise.
+- Draft 1 judged the exponent of the fall instead (≥ 0.7). At h 0.8 the covariance part is within noise of zero at every
+  density, so no exponent can be fitted there; the intercept answers the same question and is always defined. The
+  exponent of |cov| is reported where cov is resolved (> 3 SE).
+- **I₂** (E[I₂(A, B)] at the centre) must be non-zero beyond 5 SE at every density (otherwise FAILED: no
+  interference). Development: −4.7e-4 ± 6e-5 (h 0.5) and −1.6e-3 ± 8e-5 (h 0.8) at ρ 500 with 2000 realisations.
 - I₃(E K) and κ_geom = I₃(E K)/|I₂| are reported (the size of the non-classical-path term of this screen), not judged.
 
 ## 7. How μ(X) is computed
@@ -153,15 +161,11 @@ Reading (development):
   why probabilities are squares.
 - The screen uses the embedding (as Q.2).
 
-## Decisions for the author
+## Decisions (4 Dec, decision 62)
 
-1. The thick screen (proposal); the thin screen only as instrument I1, since there the test is empty.
-2. **Changed in draft 1:** the reading of section 6 splits E[I₃] into the continuum part I₃(E K) (reported) and the
-   covariance part (judged: must fall with ρ). Or a different split.
-3. The continuum estimate of κ (old decision 3) is no longer a prerequisite: I₃(E K) is measured directly and is
-   density-independent. An exact Mecke value of E K_X for the thick screen would be a further instrument, not a
-   prerequisite. Proposal: not required.
-4. Grid for the test (proposal): h ∈ {0.5, 0.8} (above the gap 0.22) and h = 0.2 (below it, I₃ ≡ 0, a control);
-   ρ ∈ {500, 1000, 2000, 4000, 8000}; R = 4000; m = 5; the central detector judged, 25 detectors reported.
-5. Whether the Sawant et al. scale (D3) must be read before the freeze. Proposal: yes, but only for the wording of the
-   reported κ_geom; it does not enter the criterion.
+1. The thick screen; the thin screen only as instrument I1.
+2. The split of E[I₃] (section 6): I₃(E K) reported, the covariance part judged by its continuum limit c0.
+3. No continuum estimate of κ is required before the freeze (I₃(E K) is measured and density-independent).
+4. Grid: h ∈ {0.2 (control below the gap), 0.5, 0.8}; ρ ∈ {500, 1000, 2000, 4000, 8000}; R = 4000; m = 5; the central
+   detector judged, 25 detectors reported.
+5. The Sawant et al. scale (D3) is read for the wording of the reported κ_geom only; it does not enter the criterion.
