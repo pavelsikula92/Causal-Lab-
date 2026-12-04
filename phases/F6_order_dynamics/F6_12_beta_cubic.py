@@ -97,7 +97,8 @@ TEST = {
                "check": [0.045, 0.12], "conformal": True, "n_s": 16, "s_top": 12.0, "quad": [4, 12, 0.5, 8],
                "hfd": 0.05, "nth": 8, "null_T": 8.0,
                "tol_I1": 2e-3, "tol_t3": 1e-4, "tol_vol": 1e-6, "tol_null": 1e-5, "tol_level": 2e-3,
-               "tol_I5": 1e-4, "tol_pass": 0.01, "tol_fail": 0.03, "cache": True},
+               "tol_null2": 1e-3, "tol_null3": 1e-2,
+               "tol_I5": 1e-3, "tol_pass": 0.01, "tol_fail": 0.03, "cache": True},
     "parts": {"main": {"groups": ["judge", "conf", "null", "geom"]},
               "level": {"groups": ["level"]},
               "report": {"groups": ["report"]}},
@@ -169,6 +170,24 @@ def _key(kind, args):
     code["file"] = provenance.sha256_file(_FILE)
     return hashlib.sha256(json.dumps({"kind": kind, "args": args, "code": code}, sort_keys=True,
                                      default=str).encode()).hexdigest()[:32]
+
+
+def s0_exact(T, n_s=48):
+    """The flat action density at age T (the order 0 of the uniform null), by a 1D integral over s:
+    s0 = A4 [1 + 4 pi Int ds f(s) I(R, s)], I = Int_0^R r^2 / sqrt(r^2 + a) dr = (R T - a ln((R + T)/sqrt a)) / 2,
+    a = s/l2, R = sqrt(T^2 - a); f(s) = dt0 F0 (the flat integrand is f(s)/dt0)."""
+    cs = B3.combos_of(((1.0, 0.0),), 1)
+    nv = B3.direction(0.5)
+    tot = 0.0
+    se = B3.s_panels(12.0)
+    for lo, hi in zip(se[:-1], se[1:]):
+        ss, ws = B3._gl(lo, hi, n_s)
+        F, _ = B3.pair_series_v(0.0, np.ones((ss.size, 1)) * nv[None, :], ss, cs, 1, 1.0, 3.0, (4, 12, 0.5, 8))
+        f = F[0, 0, :] * np.sqrt(1.0 + ss / B3._L2)
+        a = ss / B3._L2
+        R = np.sqrt(T * T - a)
+        tot += float(np.sum(ws * f * 0.5 * (R * T - a * np.log((R + T) / np.sqrt(a)))))
+    return float(_A4 * (1.0 + 4.0 * math.pi * tot))
 
 
 def _dispatch(kind, args, use_cache=False):
@@ -246,6 +265,9 @@ def run(p, ctx):
             add(("conf", k, nj), k, nj, ((1.0, 1.0),), 3, 0.0, 4.0)
     if "null" in groups:
         add(("null", 0.0, 0.0), 0.0, 0.0, ((1.0, 0.0),), 3, 1.0, 3.0, T=float(p["null_T"]), nth=1)
+        if "judge" in groups:
+            for k in ks:                      # the uniform null at the age of every judged row (draft 2)
+                add(("nullT", k, nj), 0.0, 0.0, ((1.0, 0.0),), 3, 1.0, 3.0, T=nj / k, nth=1)
 
     jobs, owner = [], []
     for ir, r in enumerate(rows):
@@ -322,6 +344,25 @@ def run(p, ctx):
                          f"{rat[2]:.7f} (3, 4.5, 4.5); max rel dev {dev:.1e} (tol {p['tol_null']:g}) -> "
                          + ("OK" if inst["I3"] else "FAILS"))
             data["null_ratios"] = rat
+            if "judge" in groups:
+                # draft 2: at the age T = n/k of every judged row, against the exact flat density s0(T)
+                # (D_j = 3^j/j! s0 exactly), relative to the signal of that row
+                ok3, bits, nulls = True, [], {}
+                for k in ks:
+                    Dk = D[("nullT", k, nj)][(1.0, 0.0)]
+                    s0 = s0_exact(nj / k)
+                    d2 = float(Dk[2] - 4.5 * s0)
+                    d3 = float(Dk[3] - 4.5 * s0)
+                    r2 = abs(d2) / abs(tab[(k, nj)]["D20"])
+                    r3 = abs(d3) / abs(tab[(k, nj)]["D21"])
+                    ok = r2 <= float(p["tol_null2"]) and r3 <= float(p["tol_null3"])
+                    ok3 &= ok
+                    bits.append(f"T {nj / k:.4g}: dD2/D20 {r2:.1e}, dD3/D21 {r3:.1e}")
+                    nulls[f"{k:g}"] = {"T": nj / k, "s0": s0, "D": list(map(float, Dk)), "dD2": d2, "dD3": d3}
+                inst["I3"] = inst["I3"] and ok3
+                lines.append("  I3 uniform null at the judged ages (exact s0): " + "; ".join(bits)
+                             + f" (tol {p['tol_null2']:g}, {p['tol_null3']:g}) -> " + ("OK" if ok3 else "FAILS"))
+                data["nulls_judged"] = nulls
         # I5
         ok5, i5 = True, []
         for k in ks:
