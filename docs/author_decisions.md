@@ -1564,3 +1564,18 @@ results/F5_gravity/F5.8/20261203T232935Z_all_seed0_045b40dd).
 - I1–I4 OK.
 - Status under the draft-1 criterion: PASSED. The verdict waits for the author's freeze.
 - Reported: R grows with t (rest: 0.5 % at t 0.5 to 4.1 % at t 3, 2.8 SE at t 3).
+
+## 61. C2 (F5.8) frozen; verdict PASSED (4 Dec, 07:06)
+
+**What led here.** F5.8 ran on the author's PC under card draft 1 (decision 59), 256 + 256 seeds, 31 958 s; record
+results/F5_gravity/F5.8/20261203T232935Z_all_seed0_045b40dd. The card (md5 735aeaa5) and the test file (sha256
+045b40dd, LF md5 de8a8ed1) were not changed after decision 59, so the criterion was fixed before the run. Every judged R
+lies within the bands and I1–I4 passed.
+
+**The author:** "ano zmraž to pokračujem v testech jak jsem přikazoval".
+- Card docs/C2_card_draft.md draft 1 frozen unchanged (status line only).
+- Verdict **PASSED**; recorded in docs/findings.md (Holds) and docs/planned_tests.csv.
+- The test file is not touched (its hash keys the record).
+- Reported with the result: R grows with t (rest +0.005 at t 0.5 to +0.041 at t 3). The verdict holds for the window
+  T 3.3 of the card; a longer window was not run.
+- The order of the next tests stays as decided: F6.12, Q.2, Q.3, F8.1 + F8.7, F3.14a.

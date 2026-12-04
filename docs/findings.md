@@ -38,6 +38,23 @@ The largest gap: no matter-like structure has yet arisen from the dynamics by it
     about ε ≥ 4π² or whether the static response of an old field converges (F6.8i, deferred).
   - **History:** the eps11 part under the first file (sha256 c766b222) also gave PASSED (R 0.99782, x 1.5694); it is
     development, because I1 was revised (decision 55).
+- **F5.8 (card C2): a wall of the C0 field falls on a curved 3+1 order as the C1 mean field predicts, to 2-4 % of
+  the fall over the window: R = +0.020 ± 0.014 / +0.029 ± 0.018 / +0.041 ± 0.015 at rest and +0.017 ± 0.009 /
+  +0.022 ± 0.011 / +0.031 ± 0.009 for the mean of the launched walls, at t = 1 / 2 / 3 (PASSED)**
+  (mechanism, 3+1, ρ 30, ℓ 24, L 7, T 3.3, 256 curved + 256 flat seeds; card docs/C2_card_draft.md draft 1, frozen 4 Dec
+  by decision 61; decision 59; test phases/F5_gravity/F5_08_wall_fall_3p1.py, sha256 045b40dd, LF md5 de8a8ed1; run by
+  the author 3 Dec, 31 958 s; results/F5_gravity/F5.8/20261203T232935Z_all_seed0_045b40dd.json).
+  - **Criterion:** R = [mean_c(x_c − x_mf) − mean_f(x_c − x_mf)]/D_mf; PASSED if |R| ≤ 0.05 at t 2 and 3 and
+    |R| − 2 SE ≤ 0.05 at t 1, for the rest arm and the launch mean; FAILED if |R| − 2 SE > 0.10 at any judged t.
+  - **Instrument (all OK):** I1 mirror 2.7e-15 (tol 1e-10); I2 flat control within 3 SE at every t; I3 mean field with
+    DX, DT halved, centre change 7.3e-6 (tol 1e-4), widths agree to 1.6e-4; I4 cut 1.4 against 1.15, 1.0e-5 (tol 1e-4).
+  - **Reported:** R grows with t (rest +0.005 at t 0.5 to +0.041 at t 3, 2.8 SE at t 3); the arm launched with
+    v = +0.3 follows the rest arm, the arm with v = −0.3 stays at 0.01-0.02 (0.023 at t 3). R against the local
+    continuum is 0.002-0.10 (the local field is not the reference, decision 59). The mean offsets from the mean field are
+    at most 0.0042 (curved) and 0.0016 (flat).
+  - **What it says:** with B2 (2+1) and C1 (the field follows the exact mean), walls of the field fall alike in a
+    prescribed curved 3+1 order within the window. It is passive: it says nothing about how the wall curves the order,
+    or about bodies of different composition. The growth of R with t is not explained; a longer window was not run.
 - **F6.8g: at the fixed age n = kT = 4 all three static stiffnesses of the expected BD action tend to their
   Einstein-Hilbert values at long wavelength: K0 = 0.99943 (optical), 0.99993 (conformal), 0.99995 (mixed); at
   k l_k = 0.06 / 0.12 they are 0.937 / 0.800 (optical), 0.952 / 0.849 (conformal), 0.952 / 0.849 (mixed) (PASSED)**

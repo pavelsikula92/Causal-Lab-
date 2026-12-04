@@ -1,6 +1,6 @@
-# Card C2 (draft 1, NOT frozen): does a wall of the C0 field fall on a curved 3+1 order as the continuum predicts?
+# Card C2 (draft 1, FROZEN 4 Dec 2026): does a wall of the C0 field fall on a curved 3+1 order as the continuum predicts?
 
-**Status: draft 1, 3 Dec 2026. Not frozen.** The author accepted decisions 1–3 on 3 Dec (decision 59):
+**Status: draft 1, FROZEN by the author 4 Dec 2026 (decision 61), unchanged; verdict of F5.8: PASSED.** The author accepted decisions 1–3 on 3 Dec (decision 59):
 - the reference is the C1 mean field (judged); the local continuum is reported;
 - the window is L 7, T 3.3, ρ 30, with 256 + 256 seeds;
 - the bands are |R| ≤ 0.05 (holds) and |R| − 2 SE > 0.10 (fails).
