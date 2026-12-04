@@ -1605,3 +1605,16 @@ návrhu"; F8.1b "Odložit, teď jen F8.7"; after a development run, Q.2 "Ano, op
 - Card docs/quantum/Q3_card_draft.md draft 2 frozen unchanged (status line only).
 - Test file phases/Q_quantum/Q_03_sorkin_thick_screen_2d.py (sha256 77b93997) not touched; its run is the verdict.
 
+## 64. One sequence towards complete gravity (4 Dec, 17:35)
+
+**What led here.** The author asked for a sequence that joins relativity, the classical theory and the quantum layer
+and gives complete gravity. Claude proposed four steps built on the planned tests (docs/roadmap.md, the new section).
+
+**The author:** "Ano řiďme se jí s ohledem na současně naplánované testy pokud jsou potřeba."
+- The sequence is in docs/roadmap.md: 1 classical gravity from the action (F6.12 → F8.7 → F6.8i → F8.1b); 2 active
+  mass (F3.14a → B4 → F5.4 → F5.5, F5.7); 3 the quantum layer (Q.1c seed 1, Q.2, Q.3 → Q.4 → Q.5 → Q.6); 4 the
+  particle and its gravity (new, to be designed: localised excitations of the Q.1c vacuum with a mass from the order,
+  and whether they curve the order).
+- The tests already planned stay where the sequence needs them. F6.8i returns to the plan after F3.14a (decision 52
+  deferred it); F8.1b follows it.
+
