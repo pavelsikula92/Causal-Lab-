@@ -4,8 +4,8 @@ The verdicts of the quantum tests (IDs Q.n) and their reading, kept apart from t
 (`docs/findings.md`). The notes and the rules of the section are in `docs/quantum/README.md`, the planned tests in
 `docs/quantum/planned_tests.csv`.
 
-State of 1 Dec 2026: the section is open (decision 49); two verdicts (Q.1 PASSED, Q.1c FAILED); Q.4 in the form R2
-closed without a verdict (decision 57).
+State of 4 Dec 2026: the section is open (decision 49); three verdicts (Q.1 PASSED, Q.1c FAILED, Q.3 PASSED); Q.4 in the
+form R2 closed without a verdict (decision 57).
 
 ## Holds
 
@@ -46,6 +46,38 @@ closed without a verdict (decision 57).
     - I1 8.9e-16, I2 max |z| 1.64, I3 −1.04 SE.
     - Relative error at N_exp 16000: 2.1 % / 6.4 % / 7.6 %.
     - The verdict is replicated.
+
+- **Q.3: on a thick three-strip screen the order adds no third-order interference beyond the path sum of the same
+  screen in the continuum limit; what it adds falls as 1/ρ (PASSED, mechanism)**
+  - **Setup:** card docs/quantum/Q3_card_draft.md draft 2, frozen (decisions 62, 63). 1+1, source (0, 0), slab
+    t ∈ [1, 1 + h], strips A, B, C of width 0.08 at x = −0.3, 0, 0.3 (gap 0.22), detectors t 2.2 (25, the centre
+    judged), retarded chain propagator of Q.1 (a = ½, b = −m²/ρ), m = 5, h = 0.2, 0.5, 0.8, ρ = 500 … 8000,
+    4000 realisations per point. Run by the author 4 Dec on the frozen file (sha256 77b93997), 13 836 s. Record
+    results/Q_quantum/Q.3/20261204T182508Z_all_seed0_77b93997.json.
+  - **Split:** E[I₃] = I₃(E K) + Σ_X w_X Var K_X. The first part is the path sum of the screen (E K_X does not depend
+    on ρ); the second is what the discreteness of the order adds.
+  - **Instruments (all OK):** I1 thin screen |I₃|/max μ 8.2e-15; I2 the classes equal those of Q.2, 0; I3 one covering
+    strip gives the full K, 0; I4 mirror, 0 (tol 1e-12); I5 I₃(E K) the same at every density, max 1.90 / 0.75 / 0.80 SE
+    (h 0.2 / 0.5 / 0.8; tol 3).
+  - **Criterion:** fit cov = c0 + c1/ρ at the centre; PASSED if |c0| ≤ 3 SE and SE ≤ 1 % |I₂|.
+
+    | h | c0 | SE/|I₂| | c1 | exponent of |cov| | I₃(E K) | κ_geom = I₃(E K)/|I₂| |
+    |---|---|---|---|---|---|---|
+    | 0.5 | +7.1e-8 ± 5.3e-8 (1.3 SE) | 1.2e-4 | +1.75e-3 | 1.01 (5 densities resolved) | −9.90e-6 | −0.022 |
+    | 0.8 | −2.1e-7 ± 3.1e-7 (0.7 SE) | 1.9e-4 | −5.3e-4 | not resolved | −9.47e-4 | −0.59 |
+
+  - **Reported:**
+    - The control below the gap (h 0.2): |I₃| ≤ 1.2e-15 on every realisation; a chain cannot visit two strips.
+    - E[I₂(A, B)] at the centre is non-zero beyond 5 SE at every density: −4.4e-4 (h 0.5), −1.6e-3 (h 0.8) at ρ 8000.
+    - At h 0.5 the covariance part falls exactly as 1/ρ (exponent 1.01): +5.3e-6 at ρ 500 to +3.0e-7 at ρ 8000.
+    - The non-negative null (b > 0, h 0.8, ρ 2000): E[I₃] = +470, I₃(E K) = +465; the classical weights are not additive
+      on a thick screen either.
+  - **What it says:** the sum over chains of one order obeys the Born-rule structure of its own continuum path sum: the
+    third-order interference it adds vanishes as the density grows, at the rate 1/ρ. The third-order term that remains
+    (κ_geom up to −0.59 at h 0.8) belongs to the screen geometry: chains that visit several strips, the analogue of the
+    non-classical paths of continuum quantum mechanics. Its size here is that of the retarded chain propagator with
+    a = ½, not of a physical screen; it was not compared with the literature (Sawant et al., D3 of the card).
+  - **What it does not say:** the measure μ = K² is assumed, not derived; the screen uses the embedding; one mass, 1+1.
 
 ## Does not hold
 
