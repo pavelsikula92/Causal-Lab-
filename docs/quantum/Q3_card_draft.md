@@ -82,6 +82,30 @@ This is a **measurement with a declared reading**, not a pass/fail of the Born r
   inclusion–exclusion (reported: the multi-strip fraction).
 - Cost per realisation: 7 recursions of the Q.2 type (Q.2 needs 2–3).
 
+## 8a. Development D1, first numbers (4 Dec, diag/q3_dev.py; not results)
+
+Setup:
+- three strips of width 0.08 at x = −0.3, 0, +0.3 (gap 0.22); slab from t_s = 1, thickness h;
+- detectors at t 2.2, central detector x = 0; m = 5; 60 realisations per row.
+
+| h | ρ | I₂ (centre) | I₃ (centre) | μ(ABC) | multi-strip amplitude |
+|---|---|---|---|---|---|
+| 0, 0.05, 0.2 | 500, 2000 | ~1e-3 ± 1e-3 | 0 to rounding (≤ 8e-16) | 0.07–0.09 | 0 |
+| 0.3 | 2000 | −7.7e-4 ± 2.2e-4 | −7.9e-7 ± 8.9e-7 | 0.080 | +3.8e-5 |
+| 0.5 | 2000 | −7.4e-4 ± 1.7e-4 | −6.4e-6 ± 3.1e-6 | 0.065 | −6.6e-3 |
+| 0.8 | 500 | −2.1e-3 ± 4.6e-4 | −9.8e-4 ± 1.1e-4 | 0.031 | −1.6e-2 |
+| 0.8 | 2000 | −1.7e-3 ± 2.3e-4 | −9.3e-4 ± 4.3e-5 | 0.032 | −1.3e-2 |
+
+Reading (development):
+- A chain can visit two strips only through a relation inside the slab, which needs Δt ≥ the gap. For h below the gap
+  (0.22) I₃ is zero by construction, like the thin screen.
+- Above it, I₃ is non-zero. It is the same at ρ 500 and 2000 (h 0.8), so it is a property of the screen geometry (the
+  analogue of the non-classical paths), not a finite-density effect.
+- So the test cannot ask whether I₃ = 0. It must ask whether the order adds third-order interference beyond the
+  continuum path sum of the same screen: E[I₃] against I₃ built from the exact mean amplitudes E K_X (Mecke, as Q.2).
+  The difference is the finite-ρ covariance part, which should fall with ρ. Proposed for draft 1; decision 2 of the
+  card changes accordingly.
+
 ## 8. Development needed before the freeze
 
 - **D1, the size of the effect.** At small N (N_exp ~ 2000–8000, ~100 realisations, h = 0.05 and 0.2): the
