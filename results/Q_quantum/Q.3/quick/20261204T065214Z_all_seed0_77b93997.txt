@@ -1,0 +1,20 @@
+1+1 thick screen t_s 1, strips [(-0.34, -0.26), (-0.04, 0.04), (0.26, 0.34)], detectors t 2.2, x -0.6 ... 0.6 (5); m 5; h [0.2, 0.5, 0.8]; rho [250.0, 500.0, 1000.0]; R 200
+  I1 thin screen max |I3|/max mu 3.1e-15; I2 classes vs q2_dev 0.0e+00; I3 covering strip vs full K 0.0e+00; I4 mirror 0.0e+00 (tol 1e-12) -> I1 OK, I2 OK, I3 OK, I4 OK
+  h     rho     N       E[I3]                 I3(E K)               cov                   E[I2](A,B)            multi amp
+  0.2   250     888     -2.776e-17 +- 8.6e-17  +8.327e-17 +- 1.4e-16  +8.674e-18 +- 5.0e-18  +2.385e-03 +- 1.1e-03  -1.58e-17
+  0.2   500     1781    -4.163e-17 +- 6.8e-17  +1.527e-16 +- 1.2e-16  +1.301e-18 +- 2.7e-18  -2.088e-04 +- 7.0e-04  +2.77e-18
+  0.2   1000    3557    -4.163e-17 +- 5.6e-17  -9.714e-17 +- 1.1e-16  +1.301e-18 +- 1.5e-18  +9.440e-04 +- 5.2e-04  +1.43e-17
+  0.5   250     888     -1.640e-06 +- 1.1e-05  -9.185e-06 +- 4.8e-06  +7.545e-06 +- 1.0e-05  -1.604e-04 +- 2.9e-04  -6.73e-03
+  0.5   500     1782    -9.266e-06 +- 5.0e-06  -1.567e-05 +- 3.1e-06  +6.406e-06 +- 3.6e-06  +1.196e-05 +- 2.2e-04  -5.72e-03
+  0.5   1000    3566    -8.354e-06 +- 2.4e-06  -9.166e-06 +- 2.1e-06  +8.114e-07 +- 1.5e-06  -5.089e-04 +- 1.3e-04  -6.52e-03
+  0.8   250     889     -1.007e-03 +- 1.0e-04  -1.031e-03 +- 9.2e-05  +2.394e-05 +- 3.5e-05  -9.202e-04 +- 4.1e-04  -1.03e-02
+  0.8   500     1777    -9.866e-04 +- 5.9e-05  -9.400e-04 +- 5.4e-05  -4.658e-05 +- 1.9e-05  -1.650e-03 +- 2.7e-04  -1.38e-02
+  0.8   1000    3564    -9.417e-04 +- 4.0e-05  -9.277e-04 +- 4.0e-05  -1.401e-05 +- 8.4e-06  -1.511e-03 +- 1.6e-04  -1.34e-02
+  I5 h 0.2: I3(E K) weighted mean +3.097e-17, max deviation 1.20 SE (tol 3)
+  I5 h 0.5: I3(E K) weighted mean -1.097e-05, max deviation 1.52 SE (tol 3)
+  I5 h 0.8: I3(E K) weighted mean -9.428e-04, max deviation 0.96 SE (tol 3)
+  h 0.5: cov = c0 + c1/rho: c0 -2.73e-06 +- 3.5e-06 (0.8 SE; SE/|I2| 6.9e-03, tol 0.01), c1 +3.74e-03; I2 beyond 5 SE at every rho: False; exponent of |cov| where resolved nan (0 densities); kappa_geom -0.018 -> FAILED
+  h 0.8: cov = c0 + c1/rho: c0 -2.06e-05 +- 1.6e-05 (1.3 SE; SE/|I2| 1.0e-02, tol 0.01), c1 +2.64e-03; I2 beyond 5 SE at every rho: False; exponent of |cov| where resolved nan (0 densities); kappa_geom -0.614 -> FAILED
+  control h 0.2 (below the gap): max |I3| per realisation 5.5e-16 (reported)
+  null (b > 0, h 0.8, rho 2000): E[I3] +4.567e+02 +- 2.4e+01, I3(E K) +4.521e+02, cov +4.542e+00 +- 2.4e+00, E[I2] +7.234e+02 (reported)
+cost: 22 s
