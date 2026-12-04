@@ -1618,3 +1618,18 @@ and gives complete gravity. Claude proposed four steps built on the planned test
 - The tests already planned stay where the sequence needs them. F6.8i returns to the plan after F3.14a (decision 52
   deferred it); F8.1b follows it.
 
+## 65. F6.12: the edge step scales with the ball radius; main and level again (5 Dec, ~00:00)
+
+**What led here.** The development run of F6.12 part main (4 Dec, record
+results/F6_order_dynamics/F6.12/20261204T193251Z_main_seed0_2e3a1b87) gave β₀ = 1.00006 but INSTRUMENT_FAILED: I3 at
+T 8 (D₃/D₀ − 4.5 = −3.2e-4, tol 4.5e-5) and I5 at k 0.045 (1.3e-3, tol 1e-3). Claude reproduced the I3 failure: the
+fixed edge step 0.5 of the 9-point stencils is too coarse for a ball of radius 8 (step 0.1: +2.3e-7; exact slack not
+the cause).
+
+**The author** (choice offered by Claude): "Opravit kód a přepočítat".
+- diag/ov3_beta3.py: the edge step is min(0.5, R/80) (EDGE_NREL = 80). Uniform null at T 8 with the new code:
+  D₃/D₀ − 4.5 = −7.1e-9, D₀ = s₀ to 3e-10.
+- Parts main and level run again with the new code; the record of 4 Dec stays as a development record.
+- I5: the tolerance is decided after part level from the demonstrated errors of F6.12 and F6.8g at T 89, not widened
+  beyond their sum (card draft 3).
+

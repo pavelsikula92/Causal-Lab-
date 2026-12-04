@@ -1,7 +1,23 @@
-# Card F6.12 (draft 2, NOT frozen): β of the order, the cubic static action along the exponential metric at n = kT = 4
+# Card F6.12 (draft 3, NOT frozen): β of the order, the cubic static action along the exponential metric at n = kT = 4
 
 **Status: draft 2, 4 Dec 2026** (draft 1: 2 Dec). The author chose option 1 on 3 Dec (decision 60): rewrite the
 volumes so that the row k = 0.045 is usable, then the development run.
+
+**Draft 2 → 3 (after the development run of part main on the author's PC, 4 Dec, record
+results/F6_order_dynamics/F6.12/20261204T193251Z_main_seed0_2e3a1b87, 48 116 s: INSTRUMENT_FAILED on I3 at T 8 and
+on I5 at k 0.045; not a verdict, the card is not frozen):**
+- **The reading of that run:** β₀ = 1.00006 (fit over the five k, max residual 1.8e-4); without the row k 0.045,
+  0.99993. I1 OK (intercept 0.99926), I2 OK, I3 at the judged ages OK (dD₂/D₂₀ ≤ 2.7e-4, dD₃/D₂₁ ≤ 3.4e-3).
+- **I3 at T 8 failed: D₃/D₀ − 4.5 = −3.2e-4 (tol 4.5e-5).** Cause found (5 Dec, reproduced in Claude's workspace):
+  the fixed edge step 0.5 of the 9-point stencils (draft 2) is too coarse for a ball of radius 8. The exact slack is
+  not the cause (the same error without it); the old 5-point stencil gives +3.5e-6, the step 0.1 gives +2.3e-7.
+  - **Fixed (author, 5 Dec, decision 65):** the step is min(0.5, R/80), R the ball radius at that s
+    (diag/ov3_beta3.py, EDGE_NREL). At the judged ages R ≥ 33, so the step is 0.42–0.5. Parts main and level are run
+    again with the new code (the cache keys change with the code).
+- **I5 at k 0.045 failed: 1.3e-3 (tol 1e-3);** 2.5e-4 at k 0.06 and ≤ 4e-5 above. The tolerance counted only the
+  error of the reference F6.8g at T 89 (~8e-4); the null of this run at T 89 adds 2.7e-4 in D₂₀ (so in K̂_dir). Part
+  level (mult 2 at k 0.045) shows on which side the difference lies. Proposal: the I5 tolerance is decided after
+  part level, from the two demonstrated errors, and is not widened beyond their sum.
 
 **Draft 1 → 2 (after the development run of part main on the author's PC, 3 Dec, record
 results/F6_order_dynamics/F6.12/20261203T045857Z_main_seed0_7d8ab22b: INSTRUMENT_FAILED on I5):**

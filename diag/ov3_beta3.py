@@ -695,6 +695,10 @@ ADV_FIX = None
 # r1^2 ~ R^2 and r1^3 ~ R^3 gave the uniform null at T 89 a third-order error of -4.9e-5 (D21 at k 0.045: 1.8e-5).
 EDGE_ANALYTIC = True
 EDGE_H = 0.5
+# EDGE_NREL (5 Dec): the step is min(EDGE_H, R / EDGE_NREL), R the ball radius at this s. With the fixed step 0.5 the
+# uniform null at T 8 had D3/D0 - 4.5 = -3.2e-4 (F6.12 I3 failed, development run of 4 Dec); with 0.1, +2.3e-7. At the
+# judged ages (R >= 33) the step is 0.42-0.5.
+EDGE_NREL = 80.0
 # SLACK_EXACT (3 Dec): the slack dl_j of the broken path y -> z -> x is computed by _slack, without subtracting O(L)
 # numbers (its first order carried ~1e-16/em1 ~ 1e-12 relative noise for long near-null pairs).
 SLACK_EXACT = True
@@ -891,7 +895,7 @@ def dir_contrib(args):
                 acc += (F * (wr[j0:j0 + chunk] * r * r)[None, None, :]).sum(-1)
             if oind != 0.0 and order >= 1:
                 if EDGE_ANALYTIC:
-                    he, ce = EDGE_H, 4
+                    he, ce = min(EDGE_H, R / EDGE_NREL), 4
                     rb = R + np.arange(-4.0, 5.0) * he
                     c1 = np.array([1 / 280, -4 / 105, 1 / 5, -4 / 5, 0.0, 4 / 5, -1 / 5, 4 / 105, -1 / 280]) / he
                     c2 = np.array([-1 / 560, 8 / 315, -1 / 5, 8 / 5, -205 / 72, 8 / 5, -1 / 5, 8 / 315, -1 / 560]) / he ** 2
