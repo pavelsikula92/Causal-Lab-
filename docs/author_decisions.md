@@ -1599,3 +1599,9 @@ návrhu"; F8.1b "Odložit, teď jen F8.7"; after a development run, Q.2 "Ano, op
 - **F8.1b** (the far field of a point mass, from the old-field response over all ε) is deferred: F6.8j covers only
   π² < ε < 4π² and F6.8i stays deferred. **F8.7** is written after F6.12, for the young field (γ, β, η).
 
+## 63. Q.3 frozen (4 Dec, 07:55)
+
+**The author:** "ano zmraž ji tak díky".
+- Card docs/quantum/Q3_card_draft.md draft 2 frozen unchanged (status line only).
+- Test file phases/Q_quantum/Q_03_sorkin_thick_screen_2d.py (sha256 77b93997) not touched; its run is the verdict.
+

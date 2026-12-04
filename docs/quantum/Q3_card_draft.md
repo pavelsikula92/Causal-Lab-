@@ -1,7 +1,7 @@
-# Q.3 — the quantum measure of a three-opening screen: I₂ and I₃ of the chain propagator (card, draft 2, 4 Dec 2026)
+# Q.3 — the quantum measure of a three-opening screen: I₂ and I₃ of the chain propagator (card, draft 2, FROZEN 4 Dec 2026)
 
-**Status: draft 2, accepted by the author 4 Dec (decision 62); not frozen yet.** Test file
-phases/Q_quantum/Q_03_sorkin_thick_screen_2d.py. A run on that file, unchanged, becomes the verdict at the freeze. Depends on Q.2 (the screen construction and
+**Status: draft 2, FROZEN by the author 4 Dec 2026 (decisions 62, 63), unchanged.** Test file
+phases/Q_quantum/Q_03_sorkin_thick_screen_2d.py. Depends on Q.2 (the screen construction and
 its instruments). Sorkin's hierarchy: gr-qc/9401003.
 
 ## Question
