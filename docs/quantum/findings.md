@@ -4,7 +4,7 @@ The verdicts of the quantum tests (IDs Q.n) and their reading, kept apart from t
 (`docs/findings.md`). The notes and the rules of the section are in `docs/quantum/README.md`, the planned tests in
 `docs/quantum/planned_tests.csv`.
 
-State of 4 Dec 2026: the section is open (decision 49); three verdicts (Q.1 PASSED, Q.1c FAILED, Q.3 PASSED); Q.4 in the
+State of 7 Dec 2026: the section is open (decision 49); four verdicts (Q.1, Q.2, Q.3 PASSED; Q.1c FAILED); Q.4 in the
 form R2 closed without a verdict (decision 57).
 
 ## Holds
@@ -46,6 +46,30 @@ form R2 closed without a verdict (decision 57).
     - I1 8.9e-16, I2 max |z| 1.64, I3 −1.04 SE.
     - Relative error at N_exp 16000: 2.1 % / 6.4 % / 7.6 %.
     - The verdict is replicated.
+
+- **Q.2: two-slit interference is carried by one sprinkled order: the class amplitudes have the exact continuum means,
+  the error of one order falls as ρ^(−1/2), and one order shows the sign of the continuum interference (PASSED,
+  mechanism)**
+  - **Setup:** card docs/quantum/Q2_card_draft.md draft 1, frozen (decision 62). 1+1, source (0, 0), screen line t 1
+    with openings [−0.25, −0.15] and [0.15, 0.25], detectors t 2 (25 positions, x −0.6 … 0.6); crossing classes (each
+    chain crosses the screen line once); retarded chain propagator of Q.1; m = 5, 10; ρ = 2000, 8000, 32000 (about
+    6 000, 24 000, 97 000 elements); R = 1000. Run by the author 6-7 Dec on the frozen file (sha256 7579d51d), 13 533 s.
+    Record results/Q_quantum/Q.2/20261206T234018Z_all_seed0_7579d51d.json.
+  - **Criterion:** PASSED if every |z| of M1 ≤ 4.15 (family-wise 1 % over 300), the M2 exponent in [0.35, 0.65] at
+    both masses, and the sign fraction ≥ 0.9 where ≥ 3 strong positions; FAILED if |z| > 5 or exponent < 0.2.
+  - **Measured:**
+    - M1 (class means against the exact Mecke means): max |z| 2.75 over all 300 values; χ²/n 0.45-1.89 per class.
+    - M2 (the error of one order): exponent 0.503 (m 5) and 0.527 (m 10).
+    - Sign of the interference at ρ 32000: 1.00 on 21 positions (m 5) and on 6 (m 10); at ρ 8000 1.00 on 5 (m 5).
+  - **Instruments (all OK):** I1 K_full against ½J₀(mτ), max |z| 2.11 (≤ 3.99); I2 completeness 2.1e-14; I3 exact means
+    with doubled nodes 8.5e-15; I4 mirror 0.
+  - **Reported:** the non-negative null (b > 0, m 5, ρ 2000): the mean cross term is positive at every detector
+    (min +6135), no negative cross terms: without the sign of b there is no destructive interference.
+  - **What it says:** the interference of two routes is not an ensemble effect: one order carries it, with the exact
+    continuum mean and an error that falls as ρ^(−1/2). With Q.3, the chain propagator on an order has the
+    interference structure of quantum mechanics at second order and adds none at third order in the continuum limit.
+  - **What it does not say:** the amplitudes are the retarded chain propagator with real a, b (Q.1), not a unitary
+    evolution; the measure μ = K² is assumed; the screen uses the embedding; 1+1.
 
 - **Q.3: on a thick three-strip screen the order adds no third-order interference beyond the path sum of the same
   screen in the continuum limit; what it adds falls as 1/ρ (PASSED, mechanism)**

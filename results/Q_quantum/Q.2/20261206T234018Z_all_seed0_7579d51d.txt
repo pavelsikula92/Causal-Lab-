@@ -1,0 +1,14 @@
+1+1 screen t_s 1, detectors t 2, x -0.6 ... 0.6 (25); openings [(-0.25, -0.15), (0.15, 0.25)]; m [5.0, 10.0]; rho [2000.0, 8000.0, 32000.0]; R 1000
+  I2 completeness max 2.1e-14 (tol 1e-10); I3 exact means, nodes doubled: max change 8.5e-15 of max 0.279; I4 mirror 0.0e+00 -> I2 OK, I3 OK, I4 OK
+  m 5 rho 2000 (N ~6040): M1 max |z| A/B 1.79/2.01 (chi2/n 0.53/1.07); I1 full max |z| 1.22; M2 0.771; sign fraction nan on 0 strong positions
+  m 5 rho 8000 (N ~24165): M1 max |z| A/B 2.75/1.58 (chi2/n 1.89/0.51); I1 full max |z| 1.75; M2 0.376; sign fraction 1.00 on 5 strong positions
+  m 5 rho 32000 (N ~96648): M1 max |z| A/B 1.99/2.27 (chi2/n 1.05/1.02); I1 full max |z| 2.11; M2 0.191; sign fraction 1.00 on 21 strong positions
+  m 10 rho 2000 (N ~6042): M1 max |z| A/B 2.01/1.79 (chi2/n 0.80/0.49); I1 full max |z| 2.01; M2 1.589; sign fraction nan on 0 strong positions
+  m 10 rho 8000 (N ~24155): M1 max |z| A/B 2.23/2.30 (chi2/n 1.25/1.17); I1 full max |z| 1.39; M2 0.749; sign fraction nan on 0 strong positions
+  m 10 rho 32000 (N ~96629): M1 max |z| A/B 2.54/1.73 (chi2/n 0.94/0.45); I1 full max |z| 1.61; M2 0.369; sign fraction 1.00 on 6 strong positions
+  I1 K_full against J0/2: OK (all |z| <= 3.99, family-wise 0.01 over 150)
+  M2 exponent at m 5: 0.503 (band [0.35, 0.65])
+  M2 exponent at m 10: 0.527 (band [0.35, 0.65])
+  null (b > 0, m 5, rho 2000): min over y of the mean cross term +6135.3590, fraction of negative cross terms 0.000 (reported)
+  M1 max |z| over all 2.75 (pass 4.15, family-wise 0.01 over 300; fail 5); sign fractions at the highest density ['1.00 on 21', '1.00 on 6'] (judged where >= 3 strong positions: 2 of 2 m)
+cost: 13533 s
