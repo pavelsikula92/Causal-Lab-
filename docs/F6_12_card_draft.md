@@ -1,6 +1,8 @@
-# Card F6.12 (draft 3, NOT frozen): β of the order, the cubic static action along the exponential metric at n = kT = 4
+# Card F6.12 (draft 3, FROZEN 6 Dec 2026): β of the order, the cubic static action along the exponential metric at n = kT = 4
 
-**Status: draft 2, 4 Dec 2026** (draft 1: 2 Dec). The author chose option 1 on 3 Dec (decision 60): rewrite the
+**Status: draft 3, FROZEN by the author 6 Dec 2026 (decision 67), unchanged since decisions 65 and 66; verdict
+PASSED (main 20261206T161005Z_main_seed0_2a0a1dd3, level 20261206T003832Z_level_seed0_2e3a1b87).** Draft 2: 4 Dec;
+draft 1: 2 Dec. The author chose option 1 on 3 Dec (decision 60): rewrite the
 volumes so that the row k = 0.045 is usable, then the development run.
 
 **Draft 2 → 3 (after the development run of part main on the author's PC, 4 Dec, record
@@ -127,7 +129,7 @@ results/F6_order_dynamics/F6.12/quick/20261202T065137Z_main_seed0_63d84704): mec
 first tolerance 1e-6 was below the reference's own error and is raised to 1e-4), volumes 1.9e-11; I3 5.5e-6 at n_s 4. The development run fixes whether they hold with margin; they are not
 widened after the frozen run.
 
-## Criterion (proposal)
+## Criterion (frozen)
 
 - **PASSED** if |β₀ − 1| ≤ 0.01 (|κ₃0| ≤ 0.08);
 - **FAILED** if |β₀ − 1| > 0.03;
@@ -144,8 +146,7 @@ widened after the frozen run.
 
 - **The young-field local limit is expected to give β = 1.** The BD continuum theorem plus covariance predict it. The
   test checks this at cubic order, as F6.8g did at quadratic order.
-- **It does not give the β of the Sun's field.** That field is old: ε = b(kT)² ≫ 1. F6.8j (PASSED in its runs, card
-  not yet frozen) gives the cusp form of the age term there; the β of an old field is a separate question.
+- **It does not give the β of the Sun's field.** That field is old: ε = b(kT)² ≫ 1. F6.8j (PASSED, frozen 2 Dec) gives the cusp form of the age term there; the β of an old field is a separate question.
 
 ## Development (1–2 Dec; not results)
 

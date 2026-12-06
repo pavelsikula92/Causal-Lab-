@@ -1646,3 +1646,16 @@ reference F6.8g at k 0.045 (T 89) therefore lies in the reference, made with n_s
   function must replace that constant.
 - Part main is run again with the new code (decision 65) for the verdict.
 
+## 67. F6.12 frozen; verdict PASSED (6 Dec, 20:5x)
+
+**What led here.** Part main with the new code (decisions 65, 66) PASSED: β₀ = 1.00006, I1–I5 OK (record
+results/F6_order_dynamics/F6.12/20261206T161005Z_main_seed0_2a0a1dd3, 28 760 s); part level PASSED I4 (record
+20261206T003832Z_level_seed0_2e3a1b87). The criteria did not change after decision 66.
+
+**The author:** "Ano, zmrazit a zapsat".
+- Card docs/F6_12_card_draft.md draft 3 frozen unchanged (status line, the heading of the criterion, and a stale note
+  on F6.8j's freeze).
+- Verdict **PASSED**; recorded in docs/findings.md (Holds) and docs/planned_tests.csv. Part report (n = 3, 6) is
+  reported only and may run later.
+- Next in the sequence (decision 64): F8.7 (γ, β, η of the young field).
+

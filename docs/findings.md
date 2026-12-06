@@ -38,6 +38,26 @@ The largest gap: no matter-like structure has yet arisen from the dynamics by it
     about ε ≥ 4π² or whether the static response of an old field converges (F6.8i, deferred).
   - **History:** the eps11 part under the first file (sha256 c766b222) also gave PASSED (R 0.99782, x 1.5694); it is
     development, because I1 was revised (decision 55).
+- **F6.12: at the fixed age n = kT = 4 the cubic static part of the expected BD action vanishes along the exponential
+  metric as kℓ_k → 0: β₀ = 1.00006, so the order gives β = 1 in the young-field local limit (PASSED)**
+  (chain, 3+1; card docs/F6_12_card_draft.md draft 3, frozen 6 Dec by decision 67; decisions 48, 60, 65, 66; test
+  phases/F6_order_dynamics/F6_12_beta_cubic.py, sha256 2a0a1dd3 (main) / 2e3a1b87 (level; the same computing code),
+  engine diag/ov3_beta3.py, LF md5 9a7175af; run by the author 5-6 Dec; results/F6_order_dynamics/F6.12/
+  20261206T161005Z_main_seed0_2a0a1dd3.json and 20261206T003832Z_level_seed0_2e3a1b87.json).
+  - **Measured:** κ₃(k) = 0.1222 / 0.2035 / 0.3363 / 0.4947 / 0.6762 at k = 0.045 / 0.06 / 0.08 / 0.10 / 0.12
+    (T = 88.9 … 33.3). Fit κ₃ = κ₃0 − k²(d₁ ln(1/k) + d₀): κ₃0 = −0.00048, max residual 1.8e-4; β₀ = 1 − κ₃0/8 =
+    1.00006 (0.99993 without the row k 0.045).
+  - **Criterion:** PASSED if |β₀ − 1| ≤ 0.01; FAILED if > 0.03.
+  - **Instrument (all OK):** I1 conformal cubic K3_c intercept 0.99926 (tol 2e-3); I2 T3 against the exact ray 3.8e-6,
+    the volumes against vol123 1.9e-11; I3 uniform null at T 8 1.1e-9 (tol 1e-5) and at the judged ages
+    dD₂/D₂₀ ≤ 2.7e-4, dD₃/D₂₁ ≤ 3.4e-3 (tol 1e-3, 1e-2); I4 level 2 against 1: κ₃ 1.1e-4 at k 0.045, 1.1e-6 at
+    k 0.12 (tol 2e-3); I5 K̂_dir against F6.8g ≤ 2.5e-4 at k ≥ 0.06 (tol 1e-3).
+  - **Reported:** at k 0.045 K̂_dir differs from F6.8g by 1.3e-3; part level moves this code by 2.1e-5 there, so the
+    difference lies in F6.8g (n_s 8; decision 66). β(k) at finite k falls from 0.985 (k 0.045) to 0.919 (k 0.12): the
+    collinear form factor of the cubic vertex, not the β of a point mass at that scale.
+  - **What it says:** with F6.8g (γ = 1), the order reproduces both post-Newtonian parameters of GR in the young-field
+    local limit. It says nothing about an old field (the Sun's, ε ≫ 1), where F6.8j found the non-analytic age term;
+    the β of an old field is open (F8.1b, deferred).
 - **F5.8 (card C2): a wall of the C0 field falls on a curved 3+1 order as the C1 mean field predicts, to 2-4 % of
   the fall over the window: R = +0.020 ± 0.014 / +0.029 ± 0.018 / +0.041 ± 0.015 at rest and +0.017 ± 0.009 /
   +0.022 ± 0.011 / +0.031 ± 0.009 for the mean of the launched walls, at t = 1 / 2 / 3 (PASSED)**

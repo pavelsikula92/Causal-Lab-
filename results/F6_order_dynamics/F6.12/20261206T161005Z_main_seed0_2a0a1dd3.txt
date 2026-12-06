@@ -1,0 +1,15 @@
+3+1, eps rho = 1 (l_k = 1); metric -e^{-2u}dt^2 + e^{2u}dx^2, u = (b/2) h, h = A cos kz + C cos 2kz (8 phases); age cut T = n/k, judged n = 4; n_s 16, quad [4, 12, 0.5, 8]; groups ['conf', 'geom', 'judge', 'null']
+  I1 conformal cubic K3_c at n = 4: 0.045: 1.010734, 0.06: 1.018887, 0.08: 1.033054, 0.1: 1.050728, 0.12: 1.071604; intercept 0.99926 (max res 5.5e-05; tol 0.002) -> OK
+  I2 T3 against the exact ray: max rel 3.8e-06 (tol 0.0001); vols_v against vol123: max rel 1.9e-11 (tol 1e-06) -> OK
+  I3 uniform null (k = 0, T 8): D1/D0 3.0000000, D2/D0 4.5000000, D3/D0 4.5000000 (3, 4.5, 4.5); max rel dev 1.1e-09 (tol 1e-05) -> OK
+  I3 uniform null at the judged ages (exact s0): T 88.89: dD2/D20 2.7e-04, dD3/D21 3.4e-03; T 66.67: dD2/D20 1.8e-04, dD3/D21 1.2e-03; T 50: dD2/D20 8.0e-05, dD3/D21 3.6e-04; T 40: dD2/D20 2.8e-05, dD3/D21 1.2e-04; T 33.33: dD2/D20 2.3e-05, dD3/D21 6.4e-05 (tol 0.001, 0.01) -> OK
+  I5 K_hat_dir against F6.8g: 0.045: 1.008241 vs 1.009525 (1.3e-03, reported); 0.06: 1.013827 vs 1.014082 (2.5e-04); 0.08: 1.022522 vs 1.022564 (4.2e-05); 0.1: 1.032625 vs 1.032636 (1.1e-05); 0.12: 1.043949 vs 1.043955 (6.4e-06) (tol 0.001, judged at k >= 0.06) -> OK
+  k       n   T        K_hat_dir   beta - 1     kappa3      D20             D21
+  0.045   4   88.89    1.008241    -0.015146    +0.122168   -2.552110e-04   +1.159644e-05
+  0.06    4   66.67    1.013827    -0.025097    +0.203548   -4.562224e-04   +3.434877e-05
+  0.08    4   50       1.022522    -0.041111    +0.336294   -8.180180e-04   +1.008881e-04
+  0.1     4   40       1.032625    -0.059880    +0.494672   -1.290782e-03   +2.318773e-04
+  0.12    4   33.33    1.043949    -0.080971    +0.676234   -1.879107e-03   +4.564577e-04
+  fit kappa3 at n = 4: kappa30 -0.00048, d1 -13.8962, d0 -17.5271, max res 1.8e-04; beta0 = 1.00006
+  beta0 at n = 4: 1.00006 (PASSED |beta0 - 1| <= 0.01, FAILED > 0.03); the verdict of the test also needs part level (I4)
+cost: 28760 s
