@@ -1659,3 +1659,15 @@ results/F6_order_dynamics/F6.12/20261206T161005Z_main_seed0_2a0a1dd3, 28 760 s);
   reported only and may run later.
 - Next in the sequence (decision 64): F8.7 (γ, β, η of the young field).
 
+## 68. F8.7 as a bookkeeping card, frozen; next tests by Claude's recommendations (7 Dec, 00:56)
+
+**What led here.** Q.2 PASSED; F8.7 draft 0 set out two forms: (a) a bookkeeping card now, (b) wait for F8.1b.
+
+**The author:** "Pokračuj nadále dle vlastních doporučení, vytvoř i zmraž kartu a budem pokračovat v testech. … Pokračuj
+a dodej mi pak další test. Nečekej na input ode mě."
+- F8.7 card docs/F8_7_card_draft.md draft 1 FROZEN in form (a): status RECORDED; γ = β = 1 in the young-field limit
+  (F6.8g, F6.12), η not computed, the solar-system comparison needs the old field (F8.7b after F6.8i and F8.1b). The
+  bounds were checked against the sources (Bertotti et al. 2003; Will 2014; Touboul et al. 2022).
+- Claude continues with the sequence of decision 64 on its own recommendations: next F3.14a (revision and replication),
+  then F6.8i and F8.1b.
+

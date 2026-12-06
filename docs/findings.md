@@ -2640,6 +2640,12 @@ The largest gap: no matter-like structure has yet arisen from the dynamics by it
   that the nonlocality is tied to the Ricci curvature in general is not shown. Not covered: second order, the bending
   of rays, the finite-ρ mean.
 
+- **F8.7 (RECORDED, bookkeeping): in the young-field local limit the order gives γ = 1 (F6.8g) and β = 1.00006
+  (F6.12), within the Cassini (γ − 1 = (2.1 ± 2.3)e-5) and Mercury (|β − 1| < 8e-5) bounds; this is not a test,
+  because the Sun's field is old (ε ≫ 1); η is not computed (the passive WEP tests B2, C1, C2 find no mechanism for a
+  violation; MICROSCOPE η = (−1.5 ± 2.3 ± 1.5)e-15)** (card docs/F8_7_card_draft.md draft 1, frozen 7 Dec by decision
+  68; no code). The solar-system comparison needs the old-field response: F8.7b after F6.8i and F8.1b.
+
 ## Undecided (descriptive)
 
 - **C0 development rows after decision 25 (3+1, counterterm kernels; 14 Nov 2026; decide nothing; card C0 NOT frozen):

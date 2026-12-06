@@ -1,14 +1,16 @@
-# Card F8.7 (draft 0, 7 Dec 2026, NOT frozen): γ, β and η of the order against the solar system
+# Card F8.7 (draft 1, FROZEN 7 Dec 2026): γ, β and η of the order against the solar system
 
-**Status: draft 0, for the author's decisions.** Step 1 of the sequence of decision 64. No code yet.
+**Status: draft 1, FROZEN by the author 7 Dec 2026 (decision 68): form (a), a bookkeeping card, status RECORDED.**
+Step 1 of the sequence of decision 64. No code: it reads frozen verdicts and sets out what the comparison needs.
 
 ## Question
 
 The solar-system bounds on general relativity:
-- γ from the Cassini time delay: |γ − 1| ≤ 2.3e-5 (Bertotti, Iess, Tortora 2003);
-- β from the perihelion of Mercury and lunar laser ranging: |β − 1| of order 1e-4 (to be taken from the current
-  literature before the freeze);
-- η from MICROSCOPE: |η| ≤ 1e-15 (Touboul et al. 2022, to be checked).
+- γ from the Cassini time delay: γ − 1 = (2.1 ± 2.3) × 10⁻⁵ (Bertotti, Iess, Tortora 2003);
+- β from the perihelion of Mercury: |β − 1| < 8 × 10⁻⁵ (with MESSENGER data; Will, Living Rev. Relativ. 17, 4 (2014),
+  table 4);
+- η from MICROSCOPE: η(Ti, Pt) = [−1.5 ± 2.3 (stat) ± 1.5 (syst)] × 10⁻¹⁵ (Touboul et al., PRL 129, 121102 (2022)).
+  Checked 7 Dec against these sources.
 
 > What values of γ, β and η does the order give, and where can they be set against these bounds?
 
@@ -36,22 +38,29 @@ So F8.7 has two possible forms:
 - **(b) Wait for F8.1b.** After F6.8i (ε ≥ 4π²) and F8.1b, compute γ and β of an old field and set them against the
   bounds as a bound on ℓ_k, as F8.1 does for torsion balances.
 
-**Proposal:** (a) now, short, so step 1 of the sequence is closed for the young field; (b) becomes F8.7b after F8.1b.
+**Decided (decision 68):** (a) now, so step 1 of the sequence is closed for the young field; (b) becomes F8.7b after
+F8.1b.
 
 ## 3. η
 
 MICROSCOPE bounds the composition dependence of free fall. The lab's WEP tests are passive: field defects in a
 prescribed order, without composition. They show no dependence at 2–4 % of the fall (C2) and give no mechanism for a
 violation. A number for η needs bodies of different composition, which needs the particle (step 4 of the sequence).
-Proposal: F8.7 records "no mechanism for a violation found; η not computed".
+Decided: F8.7 records "no mechanism for a violation found; η not computed".
 
 ## 4. What this card cannot say
 
 - Nothing about the Sun's field (old) until F8.1b.
 - Nothing about η of bodies of different composition until step 4.
-- The bounds quoted in the question are to be verified against the literature before the freeze.
 
-## Decisions for the author
+## Record (RECORDED, 7 Dec)
 
-1. Form (a) now (bookkeeping, RECORDED) and F8.7b after F8.1b; or wait (b).
-2. η recorded as "not computed" until step 4.
+- γ = 1 and β = 1 in the young-field local limit: F6.8g (K0 → 1) and F6.12 (β₀ = 1.00006); both are within the
+  Cassini and Mercury bounds there, which is not a test (section 2).
+- η: not computed; the passive WEP tests (B2, C1, C2) find no mechanism for a violation.
+- The solar-system values (old field): open; F8.7b after F6.8i and F8.1b.
+
+## Decisions (7 Dec, decision 68)
+
+1. Form (a) now (bookkeeping, RECORDED); F8.7b after F8.1b.
+2. η recorded as "not computed" until step 4 of the sequence.
