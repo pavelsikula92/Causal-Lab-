@@ -18,6 +18,14 @@ on I5 at k 0.045; not a verdict, the card is not frozen):**
   error of the reference F6.8g at T 89 (~8e-4); the null of this run at T 89 adds 2.7e-4 in D₂₀ (so in K̂_dir). Part
   level (mult 2 at k 0.045) shows on which side the difference lies. Proposal: the I5 tolerance is decided after
   part level, from the two demonstrated errors, and is not widened beyond their sum.
+- **Part level (6 Dec, record results/F6_order_dynamics/F6.12/20261206T003832Z_level_seed0_2e3a1b87, new code,
+  21 497 s after a restart): I4 PASSED.** κ₃ level 1 / 2: +0.122168 / +0.122273 (1.1e-4) at k 0.045, +0.676234 /
+  +0.676235 at k 0.12 (tol 2e-3). K̂_dir at k 0.045: 1.008241 / 1.008262 (2.1e-5). So this code is converged at k 0.045
+  to 2e-5, and the difference 1.3e-3 to F6.8g lies in the reference (F6.8g used n_s 8, found under-resolved in the
+  development of this card).
+  - **Decided (author, 6 Dec, decision 66):** I5 is judged at k ≥ 0.06 (agreement ≤ 2.5e-4 there, tol 1e-3) and
+    reported at k 0.045 with this reason. The test file evaluates it so (param i5_kmin); the cache key is pinned to the
+    computing version of the file, so the rows of part level are reused by part main.
 
 **Draft 1 → 2 (after the development run of part main on the author's PC, 3 Dec, record
 results/F6_order_dynamics/F6.12/20261203T045857Z_main_seed0_7d8ab22b: INSTRUMENT_FAILED on I5):**

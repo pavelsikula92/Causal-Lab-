@@ -1633,3 +1633,16 @@ the cause).
 - I5: the tolerance is decided after part level from the demonstrated errors of F6.12 and F6.8g at T 89, not widened
   beyond their sum (card draft 3).
 
+## 66. F6.12: I5 judged at k ≥ 0.06 (6 Dec, 08:3x)
+
+**What led here.** Part level with the new code (record results/F6_order_dynamics/F6.12/20261206T003832Z_level_seed0_
+2e3a1b87) PASSED I4 and moved K̂_dir at k 0.045 by only 2.1e-5 (1.008241 → 1.008262). The difference 1.3e-3 to the
+reference F6.8g at k 0.045 (T 89) therefore lies in the reference, made with n_s 8.
+
+**The author** (choice offered by Claude): "I5 posuzovat u k ≥ 0,06".
+- I5 is judged at k ≥ 0.06, tol 1e-3 unchanged; at k 0.045 it is reported with the reason.
+- The test file evaluates it so (param i5_kmin = 0.06). Its cache key now carries a fixed hash of the computing
+  version of the file (2e3a1b87), so the cached rows of part level are reused; any later change to a computing
+  function must replace that constant.
+- Part main is run again with the new code (decision 65) for the verdict.
+
