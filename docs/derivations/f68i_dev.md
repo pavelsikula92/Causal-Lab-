@@ -855,3 +855,46 @@ container, 291 s).** The upturn of N′(q) at small q (§7.3) is the offset of p
   - the patch, centred on the old p_c (a shift of 1e-6 moved Q/nf by 4e-5 at ε 12, §7.3).
 - For the card: the cusp constants are taken at p_c* with N′ in the limit q → 0 (this section). The tolerance of the
   coefficient must cover the 0.05 % and the γ-convergence at the smallest γ used.
+
+## 8. Beyond 4π²: which cusps lie on the first arrival (7 Dec 2026; Claude's workspace; development, decides nothing)
+
+The sequence of decision 64 puts F6.8i after F8.7 (decision 68). F6.8j fixed the cusp term on π² < ε < 4π². The
+question for an old field is what happens beyond 4π², where new caustics are born at p = 0.
+
+**Ray counts on the symmetric line θ = −p/2** (diag/f68i_d2a.nrays, p = 0 … 10 in steps of 0.25):
+- ε 11: 3 rays up to p ≈ 1.9, then 1;
+- ε 30: 3 rays up to p ≈ 5.1, then 1;
+- ε 45 (> 4π²): **5 rays at p = 0**, 3 from p = 0.25 to ≈ 5.6, then 1.
+
+So a second symmetric cusp (5 → 3) is born at p = 0 at ε = 4π², as the first (3 → 1) was born at π².
+
+**Which rays meet at each cusp** (f68f_1b_cut.rays at θ = −p/2; rays sorted by the action S, the first arrival is the
+lowest S):
+
+| ε, p | rays | S (sorted) |
+|---|---|---|
+| 45, 0 | 5 | 8.400, 8.400, 44.301, 44.301, 45.000 |
+| 45, 0.1 | 5 | 8.395, 8.395, 43.617, 44.904, 45.075 |
+| 45, 0.2 | 3 | 8.380, 8.380, 42.874 |
+| 45, 5.4 | 3 | −6.180, −6.180, −6.020 |
+| 60, 0.5 | 5 | 1.735, 1.735, 46.055, 57.822, 60.431 |
+| 90, 0 | 7 | −14.128, −14.128, 56.157, 56.157, 89.985, 89.985, 90.000 |
+| 90, 3 | 3 | −18.628, −18.628, 3.221 |
+| 90, 6 | 3 | −32.128, −32.128, −32.080 |
+| 90, 7 | 1 | −36.895 |
+
+- **The new cusps (5 → 3, 7 → 5) join rays of high action.** The first arrival there is the outer mirror pair, 36 to
+  70 units of S below them. The needle (first arrival) does not see these cusps, so they add no cusp term to the age
+  term.
+- **The first cusp (3 → 1 at p_c1) stays on the first arrival** at ε 45 and 90: just below p_c1 the mirror pair and
+  the middle ray are within 0.05–0.16 of S of each other and merge.
+- **Reading (development):** beyond 4π² the leading small-γ part of the optical age term is still one cusp pair per
+  ε, at p_c1(ε) on the symmetric line, with the cusp law of F6.8j. Then the cusp part of the static response of an
+  old field converges if and only if ∫^∞ ε^{−1/2} Ψ(ε) dε converges, i.e. if Ψ falls faster than ε^{−1/2}.
+  F6.8j gave Ψ = 0.1614, 0.0775, 0.0521 at ε 11, 16, 30.
+- **Limits:** only the symmetric line was searched. A cusp of the first arrival off the symmetric line, or on the line
+  −p/2 + π, would add a term; D2c scans both symmetric lines, and the off-line phases need the cut-locus count
+  (f68f_1b_cut over 128 phases). The cusp law beyond 4π² is not yet checked by the exact needle.
+
+**Next (D5).** Ψ(ε) of the first cusp from π² to large ε (D2c and D2d_pc), its tail exponent, and the exact-needle
+check of the cusp law at two ε beyond 4π². This is the core of a card F6.8i.
