@@ -4,7 +4,7 @@ The verdicts of the quantum tests (IDs Q.n) and their reading, kept apart from t
 (`docs/findings.md`). The notes and the rules of the section are in `docs/quantum/README.md`, the planned tests in
 `docs/quantum/planned_tests.csv`.
 
-State of 7 Dec 2026: the section is open (decision 49); four verdicts (Q.1, Q.2, Q.3 PASSED; Q.1c FAILED); Q.4 in the
+State of 7 Dec 2026: the section is open (decision 49); four tests judged (Q.1, Q.2, Q.3 PASSED; Q.1c FAILED with seed 0 and PASSED with seed 1, not replicated); Q.4 in the
 form R2 closed without a verdict (decision 57).
 
 ## Holds
@@ -106,7 +106,7 @@ form R2 closed without a verdict (decision 57).
 ## Does not hold
 
 - **Q.1c: one sprinkled 1+1 order carries the continuum SJ vacuum within the statistics at m = 5 and 20, but not at
-  m = 10 (FAILED, calibration, seed 0, not yet replicated)**
+  m = 10 (FAILED, calibration, seed 0); the replication with seed 1 PASSED: not replicated**
   - **Setup:** card docs/quantum/Q1c_card_draft.md draft 1, frozen (decision 51). Light-cone square, m = 5, 10, 20,
     N_exp = 1000, 2000, 4000, 8000, 12 probe pairs in 8 groups, R = 48 per (m, N_exp, group). Run by the author on 8
     workers, 28-30 Nov, on the frozen file (sha256 2defb344, core 6eac15c4), 125 926 s. Record
@@ -145,6 +145,23 @@ form R2 closed without a verdict (decision 57).
     known to depart from the continuum at small eigenvalues: Sorkin and Yazdi, arXiv:1611.10281; Afshordi et al.,
     arXiv:1207.7101), or a fluctuation near the threshold (p 0.00085 against 0.001). The replication (seed 1,
     decision 52) is the next step; none of this changes the verdict of seed 0.
+  - **Replication, seed 1 (7 Dec 2026): PASSED. The two verdicts disagree: Q.1c is not replicated.**
+    - Revision 2 of the test file (sha256 d4db20cc, core 6eac15c4; decision 53), run by the author, 43 789 s, no file
+      changed during the run. Record results/Q_quantum/Q.1c/20261207T120505Z_main_seed1_d4db20cc.json.
+    - Instruments all OK: I1 1.7e-12; I2 max |z| 2.59 (tol 4.0); I3 OK; I4 rms bias 1.444, p 0.
+
+      | m | χ²/12 at 8000 | p | bias | fluctuation slope [95 %] | fluctuation |
+      |---|---|---|---|---|---|
+      | 5 | 1.18 | 0.288 | consistent | −0.495 [−0.548, −0.425] | falls |
+      | 10 | 0.62 | 0.829 | consistent | −0.458 [−0.553, −0.383] | falls |
+      | 20 | 2.11 | 0.0136 | consistent | −0.470 [−0.516, −0.393] | falls |
+
+    - Reported: χ²/12 over the 12 cells, m = 5: 1.21 / 2.63 / 0.86 / 1.18; m = 10: 3.98 / 1.27 / 2.13 / 0.62;
+      m = 20: 4.91 / 4.22 / 3.15 / 2.11 (N_exp 1000 … 8000); Σχ²/144 = 2.36. As with seed 0, an excess over the
+      statistics is present at lower density and falls with N_exp. rms-bias slopes −0.47, −0.81, −0.73.
+    - The runs are not pooled (R132). Seed 0 deviant at m = 10 (p 0.00085, just under 0.001); seed 1 consistent at
+      every m, with m = 20 near the lower band (p 0.0136 against 0.01). Neither verdict is confirmed. How Q.1c is
+      closed (a rule fixed before any further run, or a revision with a new ID) is the author's decision.
 
 ## Closed without a verdict
 
