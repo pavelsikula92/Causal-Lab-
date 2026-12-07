@@ -1,0 +1,30 @@
+F6.8i-dev D2c: the cusp constants along eps (development, decides nothing; docs/derivations/f68i_dev.md section 6.4)
+
+revision 2: ray counts with B.N_V = 6400; p scan: [0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0]; normal form at p_c - Delta, Delta in (4D, 2D, D, D/2), D = min(0.05, p_c/20); N' at q = [0.0625, 0.044, 0.031]
+
+eps 50 (1765 s): ray counts on theta = -p/2: [5, 5, 5, 5, 5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1, 1]; on -p/2 + pi: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  change on line 0: 5 -> 3 at p = 0.405887
+  change on line 0: 3 -> 1 at p = 5.811681
+  cusp p_c 5.8116810
+    fit on the 4 Delta: sig' 2.62198  shift of p_c -7.82e-07  b -0.0231  residual 4.9e-06
+    Delta 0.2000: sig -0.52347 (sig/Delta -2.6174)  alpha 6.7143 (linear 6.7140)  tau' 4.6401  w 3.1516e-02 pred 3.1417e-02 (ratio 1.00314)
+    Delta 0.1000: sig -0.26197 (sig/Delta -2.6197)  alpha 4.5412 (linear 4.5410)  tau' 4.4363  w 1.1644e-02 pred 1.1633e-02 (ratio 1.00095)
+    Delta 0.0500: sig -0.13104 (sig/Delta -2.6208)  alpha 3.1350 (linear 3.1349)  tau' 4.3302  w 4.2175e-03 pred 4.2164e-03 (ratio 1.00026)
+    Delta 0.0250: sig -0.06553 (sig/Delta -2.6213)  alpha 2.1893 (linear 2.1892)  tau' 4.2760  w 1.5102e-03 pred 1.5101e-03 (ratio 1.00007)
+    (plain window refused; needle with guide rays +- 3 W)
+    sig' 2.6219  tau' 4.2219  N' at q [0.0625, 0.044, 0.031]: 1.7578, 1.7593, 1.7603  slopes -0.502, -0.502  => Psi 0.04374
+eps 100 (2183 s): ray counts on theta = -p/2: [7, 7, 7, 7, 7, 7, 7, 7, 7, 5, 5, 3, 3, 3, 3, 1, 1, 1]; on -p/2 + pi: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  change on line 0: 7 -> 5 at p = 1.922895
+  change on line 0: 5 -> 3 at p = 2.858149
+  change on line 0: 3 -> 1 at p = 6.175251
+  cusp p_c 6.1752512
+    fit on the 4 Delta: sig' 3.15929  shift of p_c +3.44e-05  b -0.0078  residual 4.5e-06
+    Delta 0.2000: sig -0.63165 (sig/Delta -3.1583)  alpha 5.7618 (linear 5.7617)  tau' 3.6249  w 5.4809e-02 pred 5.3306e-02 (ratio 1.02821)
+    Delta 0.1000: sig -0.31596 (sig/Delta -3.1596)  alpha 3.5529 (linear 3.5528)  tau' 3.1604  w 2.1880e-02 pred 2.1630e-02 (ratio 1.01155)
+    Delta 0.0500: sig -0.15805 (sig/Delta -3.1611)  alpha 2.3057 (linear 2.3056)  tau' 2.8999  w 8.3733e-03 pred 8.3402e-03 (ratio 1.00397)
+    Delta 0.0250: sig -0.07909 (sig/Delta -3.1634)  alpha 1.5525 (linear 1.5524)  tau' 2.7603  w 3.1051e-03 pred 3.1013e-03 (ratio 1.00120)
+    sig' 3.1658  tau' 2.6207  needle refused: window: Phi <= q^2/2 at the edge after widening twice
+
+Psi(eps), cusps with a 3 -> 1 change on theta = -p/2 (sig' two-point; fit in brackets):
+  eps  50.00  p_c 5.811681  sig' 2.6219 [2.6220, shift -7.8e-07]  tau' 4.2219  N' 1.7578  Psi 0.04374
+total 2183 s
