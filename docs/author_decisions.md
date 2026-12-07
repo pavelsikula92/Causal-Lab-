@@ -1671,3 +1671,20 @@ a dodej mi pak další test. Nečekej na input ode mě."
 - Claude continues with the sequence of decision 64 on its own recommendations: next F3.14a (revision and replication),
   then F6.8i and F8.1b.
 
+## 69. Q.1c left not replicated; reopened when needed (7 Dec, 15:26)
+
+**What led here.** Q.1c seed 1 (revision 2) PASSED on 7 Dec; seed 0 (revision 1) was FAILED (m = 10, p 0.00085 against
+the band 0.001). The two verdicts disagree. Claude set out three ways: leave it, a seed 2 under a 2-of-3 rule fixed in
+advance, or a revision Q.1d at higher density; it recommended leaving it now and returning at the particle step.
+
+**The author:** "Pokračujeme na další testy tohle otevřeme znovu až bude potřeba. Zatím zachovat data a nechat
+nereplikované není nyní podstatné."
+- Q.1c stays **not replicated**; both records are kept (seed 0 20261130T042743Z, seed 1 20261207T120505Z) and are not
+  pooled. No seed 2 now.
+- Both runs agree that the fluctuation of one order falls as ρ^(−1/2) and that the bias falls with the density; the
+  open point is only whether a small rest remains at the highest density at m = 10.
+- Reopened when a later test needs the vacuum with known precision (expected at step 4, the particle).
+- The main line continues: F6.8i (development run diag/f68i_d5.py on the author's PC) → F8.1b.
+
+Note (Claude): the step-2 item "F3.14a (revision and replication)" of decision 64 was already done as F3.14b,
+REPLICATED 10 Nov (H5 card); step 2 therefore starts with B4.
