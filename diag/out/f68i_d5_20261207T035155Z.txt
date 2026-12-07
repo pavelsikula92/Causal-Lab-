@@ -1,0 +1,19 @@
+F6.8i-dev D5: Psi(eps) of the first-arrival cusp beyond 4 pi^2 (development, decides nothing; docs/derivations/f68i_dev.md section 8)
+code md5 {'diag/f68i_d5.py': '514db058e959817c9e708c00d33d7eea', 'diag/f68i_d2c.py': 'da09fcb1a8f3f0a0421c84c4bfaf2e46', 'diag/f68i_d2d.py': '32ccc4d4dd77e27c1bfcbd310b330c23', 'diag/f68f_1b_cut.py': 'f810eadd8f55f5302b31bbb08b1dc215', 'diag/f68f_1b.py': '516c661d1ec0d67093fbca16b9b9d8d7'}
+p scan [4.0, 5.0, 6.0, 7.0]
+
+eps 30 (1873 s): counts on -p/2 [3, 3, 1, 1]; on -p/2 + pi [1, 1, 1, 1]
+  change 0: 3 -> 1 at p 5.2023443; actions below (sorted, first 5): [-0.3697, -0.3697, -0.3692]
+  first-arrival cusp p_c 5.2023443: cut loci at p_c/2 1 (0 off the symmetric line)
+    Delta 0.2000: sig/Delta -2.19217  tau' 5.51925  w/pred 1.00053  third gap 4.806e-02
+    Delta 0.1000: sig/Delta -2.19710  tau' 5.40924  w/pred 1.00015  third gap 1.207e-02
+    Delta 0.0500: sig/Delta -2.19953  tau' 5.35278  w/pred 1.00005  third gap 3.024e-03
+    Delta 0.0250: sig/Delta -2.20080  tau' 5.32418  w/pred 1.00001  third gap 7.568e-04
+    Delta 0.0125: sig/Delta -2.20155  tau' 5.30978  w/pred 1.00002  third gap 1.893e-04
+    Delta 0.0063: sig/Delta -2.20217  tau' 5.30256  w/pred 1.00003  third gap 4.736e-05
+    sig' 2.20198 (shift +4.1e-07)  tau' 5.29532 (linear 5.29534)  p_c* 5.202346197  N'_0 1.472557 (+- 8.4e-08, b 0.969, guides [0.0, 0.0, 0.0, 0.0, 0.0])  => Psi 0.052144 (tau' linear: 0.052143)
+
+Psi(eps) of the first-arrival cusp:
+  eps     30  Psi 0.052144  (linear tau' 0.052143)
+  control eps 30 against F6.8j: p_c* -6.5e-10, sig' -3.5e-05, tau' -4.8e-05, N'_0 +3.6e-07, Psi +8.8e-05
+total 1873 s

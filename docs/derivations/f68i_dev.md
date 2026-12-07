@@ -898,3 +898,46 @@ lowest S):
 
 **Next (D5).** Ψ(ε) of the first cusp from π² to large ε (D2c and D2d_pc), its tail exponent, and the exact-needle
 check of the cusp law at two ε beyond 4π². This is the core of a card F6.8i.
+
+## 9. D5: Ψ(ε) of the first-arrival cusp, smoke (7 Dec 2026; diag/f68i_d5.py; Claude's workspace; development, decides nothing)
+
+diag/f68i_d5.py does, per ε: the census on both symmetric lines (with the sorted actions below each change); for the
+3 → 1 cusp the D2c geometry at Δ = 4D … D/8 (D = min(0.05, p_c/20)); σ′ by the two-point fit; τ′ extrapolated from
+D/2, D/4, D/8 (Aitken with a fitted rate, the quadratic estimate reported); the exact needle N′(q) on 14 q down to
+6.9e-4 at five p around p_c, p_c* and N′₀ by the fit N′₀ + a q^b; Ψ = 1/(σ′ τ′ N′₀^{9/7}); the cut loci at p_c/2 last.
+
+**Control ε = 30** (record diag/out/f68i_d5_20261207T035155Z, smoke grid p 4 … 7, before the Aitken revision): against
+F6.8j p_c* −6.5e-10, σ′ −3.5e-5, τ′ −4.8e-5, N′₀ +3.6e-7, Ψ +8.8e-5 (relative). τ′(Δ) converges linearly (rate 0.995);
+the Aitken estimate 5.29529 (−5.4e-5 against F6.8j). Four guides (0, 3, 8, 12) agree on N′(q) within 7e-8 at every q.
+
+**ε = 140: the census p_c is off the cusp by 1.6e-4, and the first smoke put the needle on the wrong side.**
+- σ/Δ drifts at small Δ (−3.441 at Δ 0.2 to −3.528 at Δ 0.00625): σ = σ′(Δ + d) with d = +1.6e-4 (sig_fit). The
+  bisection of the ray count (B.N_V = 6400) stops 1.6e-4 below the cusp at ε 140 (2e-5 at ε 70, 3e-5 at ε 100,
+  4e-7 at ε 30). The cusp lies at p_c + d.
+- The first revision of d5 centred the needle at p_c − d (sign error), 3.2e-4 from the cusp. There, and at the
+  census p_c, N′(q) rises without a plateau and depends on the guide rays below q ≈ 0.01 (scratch runs). These
+  tables are off the cusp and are withdrawn.
+- **At p_c + d = 6.2400453** (scratch run, guides 0, 3, 8, 12):
+
+  | q | 0.0625 | 0.0221 | 0.0078 | 0.0055 | 0.0039 | 0.00276 | 0.00138 | 0.00069 |
+  |---|---|---|---|---|---|---|---|---|
+  | guide 0 | 3.2596 | 3.3266 | 3.3524 | 3.3565 | 3.3589 | 3.3595 | 3.3504 | 3.2998 |
+  | guide 12 | 3.2590 | 3.3262 | 3.3521 | 3.3560 | 3.3575 | 3.3558 | 3.3395 | 3.3156 |
+  | spread (0, 3, 8, 12) | 2e-4 | 1e-4 | 6e-4 | 1.0e-3 | 2.0e-3 | 4.2e-3 | 1.7e-2 | 6.1e-2 |
+
+  N′ approaches a plateau near 3.36 by q ≈ 0.004. Below q ≈ 0.003 the needle depends on the guide rays (a quadrature
+  limit at large ε, not seen at ε 30, where the guides agree within 7e-8).
+- τ′ extrapolated in the true distance x = Δ + d with τ′(x) = τ′ + c x^α through the three smallest Δ: τ′ = 1.8697,
+  α = 0.93 (nominal Δ: 1.8715). The earlier "unconverged τ′" at ε 140 was in part the offset d.
+- Final smoke of the revised script (census and geometry live, needle with the corrected centre; scratch): p_c* =
+  6.240043070, σ′ 3.43935, τ′ 1.86967 (quadratic 1.87429), N′₀ 3.37291 ± 1.1e-4 (7 trusted q, down to 0.0078;
+  b 0.874), **Ψ(140) = 0.03258**. Local exponent from Ψ(100) ≈ 0.0364 (d2c level): ≈ 0.33. Not a result; the PC
+  run recomputes every ε with the same code.
+- The control ε 30 with the final code: p_c* −3.3e-9, σ′ −3.5e-5, τ′ −5.4e-5, N′₀ +2.0e-6, Ψ +9.2e-5 against F6.8j.
+
+**Revision of diag/f68i_d5.py after the smoke:**
+- the needle is centred at p_c + d (sign corrected);
+- τ′ is extrapolated in x = Δ + d by the power fit (linear and quadratic in x reported);
+- N′(q) at the centre with guides 0, 3, 8, 12; only the q where they agree within 1e-3 (from the largest q down)
+  enter the fit; with fewer than 6 such q no Ψ is given; the tail slope d ln N′/d ln q on the trusted q is reported;
+- the cut-locus count is done last (> 80 min at ε 140 without finishing) and can be skipped (--no-loci).
