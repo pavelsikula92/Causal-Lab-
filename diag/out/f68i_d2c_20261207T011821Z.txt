@@ -1,0 +1,17 @@
+F6.8i-dev D2c: the cusp constants along eps (development, decides nothing; docs/derivations/f68i_dev.md section 6.4)
+
+revision 2: ray counts with B.N_V = 6400; p scan: [0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0]; normal form at p_c - Delta, Delta in (4D, 2D, D, D/2), D = min(0.05, p_c/20); N' at q = [0.0625, 0.044, 0.031]
+
+eps 70 (1810 s): ray counts on theta = -p/2: [5, 5, 5, 5, 5, 5, 5, 5, 5, 3, 3, 3, 3, 3, 3, 1, 1, 1]; on -p/2 + pi: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  change on line 0: 5 -> 3 at p = 1.519398
+  change on line 0: 3 -> 1 at p = 6.038312
+  cusp p_c 6.0383121
+    fit on the 4 Delta: sig' 2.87998  shift of p_c +2.12e-05  b -0.0136  residual 4.6e-06
+    Delta 0.2000: sig -0.57551 (sig/Delta -2.8776)  alpha 6.1985 (linear 6.1983)  tau' 4.0854  w 4.1519e-02 pred 4.1134e-02 (ratio 1.00938)
+    Delta 0.1000: sig -0.28792 (sig/Delta -2.8792)  alpha 4.0564 (linear 4.0562)  tau' 3.7798  w 1.5782e-02 pred 1.5732e-02 (ratio 1.00316)
+    Delta 0.0500: sig -0.14403 (sig/Delta -2.8805)  alpha 2.7452 (linear 2.7451)  tau' 3.6169  w 5.8221e-03 pred 5.8167e-03 (ratio 1.00094)
+    Delta 0.0250: sig -0.07205 (sig/Delta -2.8821)  alpha 1.8964 (linear 1.8963)  tau' 3.5324  w 2.1079e-03 pred 2.1074e-03 (ratio 1.00025)
+    sig' 2.8837  tau' 3.4480  needle refused: window: Phi <= q^2/2 at the edge after widening twice
+
+Psi(eps), cusps with a 3 -> 1 change on theta = -p/2 (sig' two-point; fit in brackets):
+total 1810 s
