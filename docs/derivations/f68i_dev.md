@@ -1117,3 +1117,8 @@ with d the distance from the kink to that end. With x = s₀ − ½ and θ = −
   the transverse modes Gaussian) for any ε, and checked against the exact needle where both work (D7, ε 100 … 200).
   That is the "separately verified method" that decision 70 (point 4) asks for before anything is said beyond ε 200.
   Next step D8.
+
+**D7 control (8 Dec, Claude's workspace, 6454 s, record diag/out/f68i_d7_20261208T124804Z):** ε 30, γ 0.001 with the
+frozen F6.8j constants: Q = −1.406012e-9 against −1.4060198e-9 of the F6.8j record (−5.6e-6 relative), Q/Q_nf 1.000110
+against 1.000115, Q_nf identical. The small difference comes from the needle window: F6.8j builds one needle for its
+four γ (c_max = 0.004 × 16), D7 one per γ. The D7 machinery reproduces F6.8j.
