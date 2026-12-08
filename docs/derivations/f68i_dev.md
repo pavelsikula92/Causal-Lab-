@@ -983,3 +983,40 @@ loci at ε 50 alone took about 11 h; ε 30: 1 locus at p_c/2, on the symmetric l
 - The reachable range is set by an instrument check per (γ, ε), not assumed. On the present tools it ends below
   ε 200.
 - The Ψ tail above (ε ≤ 140) is reported beside it as the other order of limits.
+
+## 11. D6: why the needle failed at ε ≥ 200, and the repair (8 Dec 2026; diag/f68i_d6.py; Claude's workspace; development, decides nothing)
+
+**Cause 1: too few rays per family.** At ε 200 (census p_c 6.2695942, θ = −p/2) the lower envelope of the action from
+families of NV_FAM = 8001 rays has errors of 2.5e-5 (guide 0) and 1.8e-3 (guide 8): min Φ < 0, comparable with
+c = q²/2. That is why the guides disagreed at every q. With 32001 rays the error is ~1e-9; with 64001 and 128001 it is
+0 and N′ converges (q 0.00098: 10.3406, 10.3415, 10.3424 for 64001 guide 0 / 64001 guide 8 / 128001; raw units, see
+below). f68f_1b_exact.family keeps the whole RK trajectory ((N_RK + 1) × 7 × N_V; 3.6 GB at 32001), so
+diag/f68i_d6.family keeps only the RK steps used by the interpolation at the 24 nodes; it is bitwise identical to
+f68f_1b_exact.family (checked at ε 50, forward and backward). f68f_1b_exact and f68i_d2d are not changed.
+
+**Cause 2 (ε 400): no coverage near the ray.** The backward family is exponentially sensitive at large ε
+(dψ/dv ≈ −2e3 at mid nodes at ε 400). On a uniform grid of slopes the branch through the ray is cut into pieces shorter
+than two rays, and the envelope has a hole at the ray itself ("window outside the families" at 32001, 64001 and 128001
+rays). d6 adds around the slope of each stationary ray (ψ′(0) forward, ψ′(1) backward) a cluster of 2 × 4000 slopes at
+offsets 1e-12 … 1 (dense=True). With it, Φ ≥ 0 within ±4W of the ray at every node at ε 400. The far window still has
+envelope errors (min Φ −4.8e-5), and the census p_c at ε 280 and 400 is off (§10). ε ≥ 280 is not usable yet.
+
+**Units.** d6.nprime returns A c^{1/4}; D5 and F6.8j divide it by 4^{1/4} B_Q = 2.1190. In the units of D5:
+
+| ε | p | q 0.0625 | 0.0099 | 0.0016 | 0.001 | nv 64001 against D5 (nv 8001) |
+|---|---|---|---|---|---|---|
+| 50 | 5.811681318 | 1.75778 | 1.76198 | 1.76259 | 1.76271 | equal to 1e-5 at q ≥ 1e-3 |
+| 100 | 6.175286540 | 2.53614 | 2.56719 | 2.57255 | 2.57299 | equal to 1e-5 at q ≥ 1e-3 |
+| 140 | 6.240043070 | 3.25975 | 3.35057 | 3.37962 | 3.39007 | equal where D5 trusted q (≥ 0.0078) |
+| 200 | 6.2695959 | 4.48313 | 4.79432 | 4.85487 | 4.85849 | D5: no q trusted |
+
+- **D5 stands on ε ≤ 140.** Its families were fine there; the guide check was a valid instrument on that range.
+- At ε 200, the guides 0 and 8 agree to 1e-4 at q ≥ 1e-3. N′ reaches about 4.86 near q 6e-4 and then drifts (p offset
+  or accuracy; the guides part below q 1e-3).
+- **Rough Ψ(200)** (not a result): σ′ 3.7606 (σ/Δ flat, d ≈ +1.7e-6), τ′ ≈ 1.18 (three-point power fit of the D5 rows,
+  rate ≈ 0.8, not converged), N′₀ ≈ 4.86: Ψ ≈ 0.030, local exponent 140 → 200 ≈ 0.28. The trend of §10 continues.
+- The approach of N′(q) to its plateau slows with ε: the variation over q 0.0625 → 0.001 is 0.3 % at ε 50, 1.5 % at
+  100, 4 % at 140, 8 % at 200. The q below which the cusp normal form holds shrinks with ε, but gradually.
+
+**Next.** A revision of D5 with d6 needles (nv by ε, dense clusters), the census at higher resolution and p_c refined
+from the σ fit, to reach ε 280 and 400; and the fixed-γ patch integral Q(γ, ε) (decision 70) with the d6 needle.
