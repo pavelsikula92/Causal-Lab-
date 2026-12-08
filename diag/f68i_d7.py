@@ -60,9 +60,15 @@ def nv_for(eps):
     return 8001 if eps <= 100 else (32001 if eps <= 140 else 64001)
 
 
+def repaired(eps):
+    """From eps 200 the needle needs dense slope clusters and one psi window per ray (f68i_dev section 15)."""
+    return eps >= 200
+
+
 def J_phase(eps, p, th, gam, guide=0.0, pre=None, nv=8001):
     """As f68i_d2d.J_phase for one gamma, with the d6 needle."""
-    N = D6.Needle(eps, p, th, gam * D2D.S_CAP, guide, pre=pre, nv=nv)
+    rep = repaired(eps)
+    N = D6.Needle(eps, p, th, gam * D2D.S_CAP, guide, pre=pre, nv=nv, dense=rep, split=rep)
     se = 6.0
     for _ in range(2):
         a = N.A([gam * se])[0]

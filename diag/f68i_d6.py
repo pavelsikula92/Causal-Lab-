@@ -126,7 +126,7 @@ class Needle(D2D.Needle):
     """f68i_d2d.Needle with the memory-light families and nv rays per family; dense=True adds a geometric cluster of
     slopes around each stationary ray (forward: psi'(0), backward: psi'(1))."""
 
-    def __init__(self, eps, p, th, cmax, guide=0.0, pre=None, nv=32001, dense=False):
+    def __init__(self, eps, p, th, cmax, guide=0.0, pre=None, nv=32001, dense=False, split=False):
         self.eps, self.p, self.th, self.cmax, self.guide = eps, p, th, cmax, guide
         self.Smin, self.rays, self.nray, self.gaps = pre if pre is not None else D2D.rays_row(eps, p, [th], cmax)[0]
         xs, wsg = np.polynomial.legendre.leggauss(EX.N_S)
@@ -148,6 +148,93 @@ class Needle(D2D.Needle):
         self.worst = 0.0
         self.widen = 0
         self.shift = 0.0
+        self.split = split
+
+    def A(self, cs, npsi=None):
+        """A(c) as f68i_d2d.Needle.A (decades, renorm, no floor), but with split=True one psi window per ray (merged
+        where they overlap) instead of one window spanning all rays. With rays far apart (several W), one spanning
+        window leaves too few points across each needle at small c: at eps 200, p_c - 0.043, A(c) then differs
+        between guides by 1e-4 ... 1e-3 at c < 1e-6 and J by 6 % (f68i_dev section 15)."""
+        if not self.split:
+            return super().A(cs, npsi=npsi)
+        npsi = npsi or D2D.NPSI
+        cs = np.asarray(cs, float)
+        cref = self.cmax
+        k = np.floor(np.log10(cref / cs) + 1e-12).astype(int)
+        sn, ws, fx, fy = self.sn, self.ws, self.fx, self.fy
+        A = np.empty(cs.size)
+        for kk in np.unique(k):
+            idx = np.nonzero(k == kk)[0]
+            cg = cref * 10.0 ** (-kk)
+            Wg = 3.0 * math.sqrt(2 * cg) * np.sqrt(sn * (1 - sn))
+            tot = np.zeros(idx.size)
+            cc = cs[idx]
+            for m in range(EX.N_S):
+                s = sn[m]
+                W = Wg[m]
+                centres = sorted(r[m] for r in self.rays)
+                if self.guide > 0:
+                    centres = sorted(centres + [c + d * self.guide * W for c in centres for d in (-1.0, 1.0)])
+                ivs = [[c - W, c + W] for c in centres]
+                ext = [[W, W] for _ in ivs]
+                for t in range(D2D.MAX_WIDEN + 1):
+                    # merge overlapping windows
+                    order = np.argsort([iv[0] for iv in ivs])
+                    ivs = [ivs[i] for i in order]
+                    ext = [ext[i] for i in order]
+                    mi, me = [ivs[0][:]], [ext[0][:]]
+                    for iv, e in zip(ivs[1:], ext[1:]):
+                        if iv[0] <= mi[-1][1]:
+                            if iv[1] > mi[-1][1]:
+                                mi[-1][1], me[-1][1] = iv[1], e[1]
+                        else:
+                            mi.append(iv[:])
+                            me.append(e[:])
+                    ivs, ext = mi, me
+                    grids, phis, again = [], [], False
+                    for j, iv in enumerate(ivs):
+                        x = np.linspace(iv[0], iv[1], npsi)
+                        G1 = EX.envelope(fx["psi"][m], fx["S"][m], fx["P"][m], fx["E"][m], fx["dP"][m], x)
+                        G2 = EX.envelope(fy["psi"][m], fy["S"][m], fy["P"][m], fy["E"][m], fy["dP"][m], x)
+                        Phi = G1 + G2 - self.Smin
+                        if not (np.isfinite(Phi[0]) and np.isfinite(Phi[-1])):
+                            raise RuntimeError("window outside the families (coverage)")
+                        if Phi[0] <= cg:
+                            ext[j][0] *= 2.0
+                            iv[0] -= ext[j][0]
+                            again = True
+                        if Phi[-1] <= cg:
+                            ext[j][1] *= 2.0
+                            iv[1] += ext[j][1]
+                            again = True
+                        grids.append(x)
+                        phis.append(Phi)
+                    if not again:
+                        break
+                    self.widen += 1
+                else:
+                    raise RuntimeError(f"window: Phi <= c at the edge after widening {D2D.MAX_WIDEN} times")
+                allmin = min(float(np.nanmin(P)) for P in phis)
+                self.worst = min(self.worst, allmin)
+                # per-node zero (as f68i_d2d): the parabola through the grid minimum of the window holding it
+                jm = int(np.argmin([np.nanmin(P) for P in phis]))
+                P = phis[jm]
+                i = int(np.nanargmin(P))
+                if 0 < i < P.size - 1:
+                    y0, y1, y2 = P[i - 1], P[i], P[i + 1]
+                    den = y0 - 2 * y1 + y2
+                    pmin = y1 - 0.125 * (y2 - y0) ** 2 / den if den > 0 else y1
+                else:
+                    pmin = P[i]
+                self.shift = max(self.shift, abs(float(pmin)))
+                for x, P in zip(grids, phis):
+                    P = P - pmin
+                    dx = x[1] - x[0]
+                    g = np.maximum(cc[:, None] - P[None, :], 0.0) ** 1.5
+                    g[~np.isfinite(g)] = 0.0
+                    tot += ws[m] * math.sqrt(s * (1 - s)) * dx * (g.sum(1) - 0.5 * (g[:, 0] + g[:, -1]))
+            A[idx] = 32 * math.sqrt(2) / (math.pi * 4.0 * cc ** 2) * tot
+        return A
 
 
 def nprime(eps, p, th, qs, guide=0.0, nv=32001, pre=None, dense=False):

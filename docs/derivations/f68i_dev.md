@@ -1168,3 +1168,30 @@ the range of D5.
 If the fixed-γ response also converges, the static response of an old field exists, but its weight comes from ages
 where the cusp is a kink, i.e. from ε ≫ the range of the exact tools. The model is then the instrument, and the card
 must check it against the exact needle on ε 100 … 200 before using it.
+
+## 15. D7 at ε 200: why every guide refused, and the repair (8 Dec 2026; development, decides nothing)
+
+**The PC run** (`--eps 50,70,100,140,200`, started 8 Dec 12:26) refused the first eight rows at ε 200, γ 1e-3
+("every guide refused", rows 0 … 7, p 6.2195 … 6.2573, about one hour each). It was stopped at 17:00 and restarted
+with `--eps 50,70,100,140`.
+
+**Diagnosis** (ε 200, p 6.2271126, θ 3.1712805, γ 1e-3; Δ = p_c − p = 0.043, three rays with gaps 0.0025 and 0.0077):
+- uniform families (64001 rays): the envelope error min Φ is −3e-5 … −7e-5, and the window cannot close
+  ("Φ ≤ c at the edge after widening 12 times");
+- with the dense slope clusters (§11) min Φ = 0 and A(c) agrees between the guides to 1e-6 down to c ~ 1e-5, but
+  J still differs by 6 % between guides 0, 3 and 8 (−1.856e-7, −1.975e-7, −1.880e-7): below c ~ 1e-6, A differs by
+  1e-4 … 1e-3. One ψ window spans all three rays, which lie several W apart. At small c that leaves too few of the
+  16001 points across each needle.
+- **Repair:** f68i_d6.Needle(split=True) uses one ψ window per ray (and per guide ray), merged where they overlap,
+  each widened on its own. With dense + split, A(c) agrees between the three guides to 2e-7 at every c from 0.016
+  down to 1.6e-7. f68i_d7 uses dense + split from ε 200 on (f68i_d7.repaired).
+
+**ε 140 with the old needle (the running PC run).** Row 0 at γ 1e-3 (Δ 0.061, three rays): J −9.53995e-3 (guide 0)
+and −9.53863e-3 (guide 3) against −9.54038e-3 with dense + split (both guides within 4e-8 of each other). The old
+needle errs by 5e-5 relative at guide 0. That is small against the 1e-3 the development map needs, but it is a
+systematic error: ε 140 of the PC run is accepted with this caveat.
+
+**Check of the repaired D7 at ε 200** (row 0, γ 1e-3, p 6.2195185, Δ 0.050, three τ nodes of 60, nv 64001):
+J −9.92403751e-3 / −9.92403765e-3 (guide 0 / 3; three rays), −5.16585e-9 / −5.16909e-9 (one ray; difference 3e-12,
+below the floor of J), −1.996748e-9 / −1.996842e-9 (one ray). No refusal. 55 … 110 s per phase, about 1.3 h per row:
+ε 200 at three γ is about 15 h on 8 workers.
