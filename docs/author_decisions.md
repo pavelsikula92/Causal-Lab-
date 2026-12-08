@@ -1688,3 +1688,32 @@ nereplikované není nyní podstatné."
 
 Note (Claude): the step-2 item "F3.14a (revision and replication)" of decision 64 was already done as F3.14b,
 REPLICATED 10 Nov (H5 card); step 2 therefore starts with B4.
+
+## 70. F6.8i: the fixed-γ form and its five conditions; the order after it (8 Dec, 09:26)
+
+**What led here.** The development of F6.8i (f68i_dev §8–§9; the PC run of diag/f68i_d5.py, 7–8 Dec) gave local
+exponents of Ψ(ε) of 0.25–0.34 up to ε 140, below the 1/2 that the convergence of ∫ ε^{−1/2} Ψ dε needs, and the tool
+failed at ε 400 (census p_c off by 2e-3, no q on which the guides agree). Card draft 0 left open the choice between
+(i) the γ → 0 tail of Ψ and (ii) the age term at fixed γ integrated over ε.
+
+**The author (8 Dec, 09:26).** F6.8j confirms the cusp law on π² < ε < 4π²; F6.8i asks another question: whether the
+contribution of an old field can be integrated over its whole age to a finite static response. If the trend holds, the
+problem is not the exponent 11/7 but the long age: the cusp term can be locally right while its integrated static
+response does not exist. The fixed-γ form (ii) is accepted, under five conditions:
+1. the fixed values of γ are chosen and frozen before the judged run;
+2. the card defines whether the whole contribution or only the cusp part is integrated;
+3. the finite range of integration is kept apart from any claim about the integral to infinity;
+4. the result at ε = 400, where the present tool fails, is not replaced by an extrapolation without a separately
+   verified method;
+5. the order of limits is checked: lim_{γ→0} ∫ dε against ∫ dε lim_{γ→0}; the two need not agree, and this is where
+   it is decided whether an old field has a static limit and a unique far potential.
+
+**The order after it (the author).**
+1. Finish F6.8i: whether the age integral at fixed γ is finite in the reachable range, the numerically verified finite
+   region kept apart from the unknown behaviour beyond the tool.
+2. Then F8.1b: the far field of a point mass from the old-field response; from it the solar response and the
+   comparison with Cassini, Mercury and MICROSCOPE.
+3. Q.2 and Q.3 as the base of the next quantum construction; no return to R2 as a local repair of the cusp. A new
+   hypothesis must keep the classical structural relations and pass the checks the quantum section has set up.
+4. H1–H5 stay in the register of hypotheses. L_* near the proton radius is a numerical coincidence within a factor 2;
+   it must not become an input of F8.1b nor a reason for a later change of F6.8i.

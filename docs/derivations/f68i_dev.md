@@ -941,3 +941,45 @@ the Aitken estimate 5.29529 (−5.4e-5 against F6.8j). Four guides (0, 3, 8, 12)
 - N′(q) at the centre with guides 0, 3, 8, 12; only the q where they agree within 1e-3 (from the largest q down)
   enter the fit; with fewer than 6 such q no Ψ is given; the tail slope d ln N′/d ln q on the trusted q is reported;
 - the cut-locus count is done last (> 80 min at ε 140 without finishing) and can be skipped (--no-loci).
+
+## 10. D5 on the author's PC: Ψ(ε) on 30 … 140, and where the tool stops (8 Dec 2026; development, decides nothing)
+
+Run: `python -m diag.f68i_d5 --eps 30,50,70,100,140,200,280,400 --no-loci --workers 8`, code md5 fc66b4e5, 11 546 s;
+record diag/out/f68i_d5_20261208T093536Z.txt (.json). An earlier run with the cut loci was stopped after 15 h (the
+loci at ε 50 alone took about 11 h; ε 30: 1 locus at p_c/2, on the symmetric line).
+
+**Ψ of the first-arrival cusp, where the instruments of the script hold:**
+
+| ε | p_c* | σ′ | τ′ (rate) | N′₀ (trusted q) | Ψ | a from the previous ε |
+|---|---|---|---|---|---|---|
+| 30 | 5.202346195 | 2.20198 | 5.29529 (0.995) | 1.472559 (14/14) | 0.052144 | — |
+| 50 | 5.811681318 | 2.62198 | 4.22102 (0.992) | 1.762848 (14/14) | 0.043590 | 0.351 |
+| 70 | 6.038334303 | 2.87998 | 3.44553 (0.986) | 2.067275 (14/14) | 0.039613 | 0.284 |
+| 100 | 6.175286540 | 3.15929 | 2.61194 (0.970) | 2.573616 (14/14) | 0.035942 | 0.273 |
+| 140 | 6.240043070 | 3.43935 | 1.86967 (0.932) | 3.372912 (7/14) | 0.032576 | 0.292 |
+
+- Control ε 30 against F6.8j: p_c* −3.3e-9, σ′ −3.5e-5, τ′ −5.4e-5, N′₀ +1.9e-6, Ψ +9.2e-5.
+- The quadratic τ′ changes Ψ by at most 2.5e-3 (ε 140).
+- The local exponent settles near 0.28–0.29 from ε 50 to 140, with no sign of a rise towards 1/2. Within this range
+  Ψ ∝ ε^(−0.29) and ∫^E ε^(−1/2) Ψ dε grows like E^(0.21). This is the order ∫ dε lim_{γ→0} (decision 70, point 5)
+  and holds only on ε ≤ 140.
+
+**Where the tool stops (decision 70, point 4: nothing beyond is extrapolated).**
+- ε 200: the census p_c is good (σ/Δ flat at −3.760), but τ′(Δ) is still falling fast at Δ 0.006 (3.47 → 1.33 over
+  Δ 0.2 … 0.006) and the third gap meets the normal form only at the smallest Δ (w/pred 1.14 → 1.004). The guides
+  disagree by 40–80 % at every q, from q = 0.0625 down. No Ψ.
+- ε 280: σ/Δ runs from −4.19 to −7.28: the census p_c is off by about 5e-3. The guides disagree by 120–230 %. No Ψ.
+- ε 400: the ray counts on the symmetric line jump between 9, 11 and 13 at p < 3.3 (the census itself is not
+  resolved there); σ/Δ −4.52 → −5.89; guides 30–160 %. No Ψ.
+- **Reading:** the normal-form window of the cusp shrinks with ε: at ε 30 τ′(Δ) is linear from Δ 0.2; at ε 200 the
+  third gap reaches its normal-form value only at Δ ≈ 0.006. With σ ~ γ^{4/7}, a fixed γ stays inside the window only
+  up to some ε_max(γ). This is the mechanism by which the two orders of limits can differ.
+- **The needle at ε ≥ 200 fails at every q**, not only at small q. The cause is not identified (candidates: the rays
+  of the 7 → 3 and 9 → 7 cusps, the guide brackets, the window c). Any use of ε ≥ 200 needs a separately verified
+  method.
+
+**Consequence for card F6.8i (decision 70).**
+- The judged quantity is lim_{γ→0} ∫ dε at fixed γ, of the whole contribution (the needle integrated over the plane).
+- The reachable range is set by an instrument check per (γ, ε), not assumed. On the present tools it ends below
+  ε 200.
+- The Ψ tail above (ε ≤ 140) is reported beside it as the other order of limits.

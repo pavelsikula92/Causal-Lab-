@@ -1,0 +1,132 @@
+F6.8i-dev D5: Psi(eps) of the first-arrival cusp beyond 4 pi^2 (development, decides nothing; docs/derivations/f68i_dev.md section 8)
+code md5 {'diag/f68i_d5.py': 'fc66b4e5af07f504ab97be70937127f9', 'diag/f68i_d2c.py': 'da09fcb1a8f3f0a0421c84c4bfaf2e46', 'diag/f68i_d2d.py': '32ccc4d4dd77e27c1bfcbd310b330c23', 'diag/f68f_1b_cut.py': 'f810eadd8f55f5302b31bbb08b1dc215', 'diag/f68f_1b.py': '516c661d1ec0d67093fbca16b9b9d8d7'}
+p scan [0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 10.0, 12.0, 14.0]
+
+eps 30 (4589 s): counts on -p/2 [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1]; on -p/2 + pi [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  change 0: 3 -> 1 at p 5.2023443; actions below (sorted, first 5): [-0.3697, -0.3697, -0.3692]
+  first-arrival cusp p_c 5.2023443: cut loci at p_c/2 not counted (- off the symmetric line)
+    Delta 0.2000: sig/Delta -2.19217  tau' 5.51925  w/pred 1.00053  third gap 4.806e-02
+    Delta 0.1000: sig/Delta -2.19710  tau' 5.40924  w/pred 1.00015  third gap 1.207e-02
+    Delta 0.0500: sig/Delta -2.19953  tau' 5.35278  w/pred 1.00005  third gap 3.024e-03
+    Delta 0.0250: sig/Delta -2.20080  tau' 5.32418  w/pred 1.00001  third gap 7.568e-04
+    Delta 0.0125: sig/Delta -2.20155  tau' 5.30978  w/pred 1.00002  third gap 1.893e-04
+    Delta 0.0063: sig/Delta -2.20217  tau' 5.30256  w/pred 1.00003  third gap 4.736e-05
+    sig' 2.20198 (shift +4.1e-07)  tau' 5.29529 (power fit, rate 0.995; quadratic 5.29532)  p_c* 5.202346195  N'_0 1.472559 (+- 2.8e-07, b 0.977, guides [0.0, 0.0, 0.0, 0.0, 0.0])  => Psi 0.052144 (tau' quadratic: 0.052143)
+    guides ['0.0', '3.0', '8.0', '12.0']: trusted q down to 0.00069 (14 of 14); spread by q [1.4e-10, 1.5e-10, 3.8e-10, 6.5e-10, 2.3e-10, 6.1e-10, 1.1e-09, 2.6e-09, 5.2e-09, 1.1e-08, 2.2e-08, 4.3e-08, 8.5e-08, 1.6e-07]
+    N'(q) on trusted q: [1.47303, 1.47289, 1.4728, 1.47273, 1.47268, 1.47265, 1.47262, 1.4726, 1.47259, 1.47258, 1.47258, 1.47257, 1.47257, 1.47256]; tail slope d ln N'/d ln q +0.0000
+eps 70 (5445 s): counts on -p/2 [5, 5, 5, 5, 5, 5, 5, 5, 5, 3, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1]; on -p/2 + pi [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  change 0: 5 -> 3 at p 1.5193984; actions below (sorted, first 5): [-4.2537, -4.2537, 32.3836, 72.3488, 72.3736]
+  change 0: 3 -> 1 at p 6.0383121; actions below (sorted, first 5): [-21.2397, -21.2397, -21.2389]
+  first-arrival cusp p_c 6.0383121: cut loci at p_c/2 not counted (- off the symmetric line)
+    Delta 0.2000: sig/Delta -2.87755  tau' 4.08537  w/pred 1.00938  third gap 8.280e-02
+    Delta 0.1000: sig/Delta -2.87924  tau' 3.77984  w/pred 1.00316  third gap 2.073e-02
+    Delta 0.0500: sig/Delta -2.88050  tau' 3.61687  w/pred 1.00094  third gap 5.186e-03
+    Delta 0.0250: sig/Delta -2.88208  tau' 3.53244  w/pred 1.00025  third gap 1.298e-03
+    Delta 0.0125: sig/Delta -2.88479  tau' 3.48944  w/pred 1.00007  third gap 3.251e-04
+    Delta 0.0063: sig/Delta -2.88998  tau' 3.46773  w/pred 1.00005  third gap 8.156e-05
+    sig' 2.87998 (shift +2.1e-05)  tau' 3.44553 (power fit, rate 0.986; quadratic 3.44581)  p_c* 6.038334303  N'_0 2.067275 (+- 3.4e-06, b 0.978, guides [0.0, 0.0, 0.0, 0.0, 0.0])  => Psi 0.039613 (tau' quadratic: 0.039610)
+    guides ['0.0', '3.0', '8.0', '12.0']: trusted q down to 0.00069 (14 of 14); spread by q [2.9e-09, 5.6e-09, 1.2e-08, 2.5e-08, 4.8e-08, 9.4e-08, 1.9e-07, 3.7e-07, 7.7e-07, 1.4e-06, 3.1e-06, 6.2e-06, 1.1e-05, 2.2e-05]
+    N'(q) on trusted q: [2.0537, 2.05763, 2.06043, 2.06236, 2.06379, 2.0648, 2.06551, 2.06602, 2.06637, 2.06663, 2.06681, 2.06695, 2.06704, 2.06711]; tail slope d ln N'/d ln q -0.0001
+eps 50 (5457 s): counts on -p/2 [5, 5, 5, 5, 5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1]; on -p/2 + pi [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  change 0: 5 -> 3 at p 0.4058870; actions below (sorted, first 5): [6.3001, 6.3001, 43.9943, 50.6001, 50.6254]
+  change 0: 3 -> 1 at p 5.8116810; actions below (sorted, first 5): [-10.3973, -10.3973, -10.3966]
+  first-arrival cusp p_c 5.8116810: cut loci at p_c/2 not counted (- off the symmetric line)
+    Delta 0.2000: sig/Delta -2.61736  tau' 4.64007  w/pred 1.00314  third gap 6.851e-02
+    Delta 0.1000: sig/Delta -2.61967  tau' 4.43627  w/pred 1.00095  third gap 1.716e-02
+    Delta 0.0500: sig/Delta -2.62077  tau' 4.33019  w/pred 1.00026  third gap 4.293e-03
+    Delta 0.0250: sig/Delta -2.62133  tau' 4.27604  w/pred 1.00007  third gap 1.074e-03
+    Delta 0.0125: sig/Delta -2.62163  tau' 4.24867  w/pred 1.00001  third gap 2.685e-04
+    Delta 0.0063: sig/Delta -2.62182  tau' 4.23492  w/pred 0.99993  third gap 6.713e-05
+    sig' 2.62198 (shift -7.8e-07)  tau' 4.22102 (power fit, rate 0.992; quadratic 4.22111)  p_c* 5.811681318  N'_0 1.762848 (+- 8.4e-07, b 0.984, guides [0.0, 0.0, 0.0, 0.0, 0.0])  => Psi 0.043590 (tau' quadratic: 0.043589)
+    guides ['0.0', '3.0', '8.0', '12.0']: trusted q down to 0.00069 (14 of 14); spread by q [3.3e-10, 4.2e-10, 2e-09, 3e-09, 3.3e-09, 6.6e-09, 1.4e-08, 2.8e-08, 5.5e-08, 1.1e-07, 2.2e-07, 4.2e-07, 9.2e-07, 1.7e-06]
+    N'(q) on trusted q: [1.7578, 1.75927, 1.76031, 1.76103, 1.76156, 1.76194, 1.7622, 1.76239, 1.76252, 1.76261, 1.76268, 1.76273, 1.76276, 1.76279]; tail slope d ln N'/d ln q -0.0000
+eps 140 (5862 s): counts on -p/2 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 3, 3, 3, 1, 1, 1, 1, 1]; on -p/2 + pi [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  change 0: 7 -> 3 at p 3.6272022; actions below (sorted, first 5): [-51.8514, -51.8514, -32.1575, 110.3737, 112.7296]
+  change 0: 3 -> 1 at p 6.2398848; actions below (sorted, first 5): [-64.689, -64.689, -64.6878]
+  first-arrival cusp p_c 6.2398848: cut loci at p_c/2 not counted (- off the symmetric line)
+    Delta 0.2000: sig/Delta -3.44110  tau' 3.41296  w/pred 1.06917  third gap 1.184e-01
+    Delta 0.1000: sig/Delta -3.44438  tau' 2.75440  w/pred 1.03652  third gap 2.966e-02
+    Delta 0.0500: sig/Delta -3.45012  tau' 2.35651  w/pred 1.01589  third gap 7.440e-03
+    Delta 0.0250: sig/Delta -3.46131  tau' 2.12977  w/pred 1.00578  third gap 1.872e-03
+    Delta 0.0125: sig/Delta -3.48356  tau' 2.00679  w/pred 1.00184  third gap 4.740e-04
+    Delta 0.0063: sig/Delta -3.52802  tau' 1.94238  w/pred 1.00055  third gap 1.216e-04
+    sig' 3.43935 (shift +1.6e-04)  tau' 1.86967 (power fit, rate 0.932; quadratic 1.87429)  p_c* 6.240043070  N'_0 3.372912 (+- 1.1e-04, b 0.874, guides [0.0, 0.0, 0.0, 0.0, 0.0])  => Psi 0.032576 (tau' quadratic: 0.032496)
+    guides ['0.0', '3.0', '8.0', '12.0']: trusted q down to 0.0078 (7 of 14); spread by q [0.00016, 6.3e-05, 5e-05, 0.00012, 0.0002, 0.00033, 0.00057, 0.001, 0.002, 0.0042, 0.0087, 0.017, 0.032, 0.061]
+    N'(q) on trusted q: [3.25982, 3.28966, 3.31166, 3.32738, 3.33931, 3.34811, 3.3546]; tail slope d ln N'/d ln q -0.0056
+eps 100 (6246 s): counts on -p/2 [7, 7, 7, 7, 7, 7, 7, 7, 7, 5, 5, 3, 3, 3, 3, 1, 1, 1, 1, 1]; on -p/2 + pi [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  change 0: 7 -> 5 at p 1.9228952; actions below (sorted, first 5): [-21.825, -21.825, 18.8552, 86.9286, 96.9043]
+  change 0: 5 -> 3 at p 2.8581487; actions below (sorted, first 5): [-24.0421, -24.0421, 1.8431, 96.4959, 96.5271]
+  change 0: 3 -> 1 at p 6.1752512; actions below (sorted, first 5): [-38.9581, -38.9581, -38.9571]
+  first-arrival cusp p_c 6.1752512: cut loci at p_c/2 not counted (- off the symmetric line)
+    Delta 0.2000: sig/Delta -3.15827  tau' 3.62486  w/pred 1.02821  third gap 9.975e-02
+    Delta 0.1000: sig/Delta -3.15961  tau' 3.16039  w/pred 1.01155  third gap 2.496e-02
+    Delta 0.0500: sig/Delta -3.16106  tau' 2.89985  w/pred 1.00397  third gap 6.245e-03
+    Delta 0.0250: sig/Delta -3.16345  tau' 2.76028  w/pred 1.00120  third gap 1.564e-03
+    Delta 0.0125: sig/Delta -3.16800  tau' 2.68774  w/pred 1.00033  third gap 3.920e-04
+    Delta 0.0063: sig/Delta -3.17698  tau' 2.65073  w/pred 1.00010  third gap 9.857e-05
+    sig' 3.15929 (shift +3.4e-05)  tau' 2.61194 (power fit, rate 0.970; quadratic 2.61301)  p_c* 6.175286540  N'_0 2.573616 (+- 1.3e-05, b 0.960, guides [0.0, 0.0, 0.0, 0.0, 0.0])  => Psi 0.035942 (tau' quadratic: 0.035928)
+    guides ['0.0', '3.0', '8.0', '12.0']: trusted q down to 0.00069 (14 of 14); spread by q [7.4e-08, 1.4e-07, 2.8e-07, 5.7e-07, 1.1e-06, 2.3e-06, 4.5e-06, 9.2e-06, 1.9e-05, 3.7e-05, 6.9e-05, 0.00014, 0.00031, 0.00069]
+    N'(q) on trusted q: [2.53624, 2.54687, 2.55451, 2.55983, 2.56377, 2.56658, 2.56855, 2.56998, 2.57099, 2.57172, 2.57226, 2.57265, 2.57294, 2.57312]; tail slope d ln N'/d ln q -0.0002
+eps 200 (6469 s): counts on -p/2 [9, 9, 9, 9, 9, 9, 9, 7, 7, 7, 7, 7, 7, 3, 3, 1, 1, 1, 1, 1]; on -p/2 + pi [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  change 0: 9 -> 7 at p 0.7836502; actions below (sorted, first 5): [-87.1548, -87.1548, 3.875, 46.508, 126.132]
+  change 0: 7 -> 3 at p 4.6328586; actions below (sorted, first 5): [-97.5025, -97.5025, -87.9434, 114.9736, 115.7844]
+  change 0: 3 -> 1 at p 6.2695942; actions below (sorted, first 5): [-106.392, -106.392, -106.3905]
+  first-arrival cusp p_c 6.2695942: cut loci at p_c/2 not counted (- off the symmetric line)
+    Delta 0.2000: sig/Delta -3.76000  tau' 3.47457  w/pred 1.13930  third gap 1.414e-01
+    Delta 0.1000: sig/Delta -3.76041  tau' 2.60047  w/pred 1.09637  third gap 3.535e-02
+    Delta 0.0500: sig/Delta -3.76058  tau' 2.02596  w/pred 1.05720  third gap 8.839e-03
+    Delta 0.0250: sig/Delta -3.76075  tau' 1.66587  w/pred 1.02825  third gap 2.210e-03
+    Delta 0.0125: sig/Delta -3.76101  tau' 1.45270  w/pred 1.01150  third gap 5.525e-04
+    Delta 0.0063: sig/Delta -3.76152  tau' 1.33340  w/pred 1.00393  third gap 1.382e-04
+    guides ['0.0', '3.0', '8.0', '12.0']: trusted q down to None (0 of 14); spread by q [0.41, 0.6, 0.7, 0.74, 0.83, 0.82, 0.76, 0.8, 0.82, 0.82, 0.7, 0.56, 0.46, 0.41]
+    no Psi: only 0 q trusted (guide spread > 0.001)
+eps 280 (6934 s): counts on -p/2 [11, 11, 11, 11, 11, 11, 11, 11, 11, 9, 7, 7, 7, 7, 3, 1, 1, 1, 1, 1]; on -p/2 + pi [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  change 0: 11 -> 9 at p 1.9847889; actions below (sorted, first 5): [-148.0647, -148.0646, -77.4904, 48.525, 113.3914]
+  change 0: 9 -> 7 at p 2.4773836; actions below (sorted, first 5): [-149.1538, -149.1537, -92.5808, 61.3915, 112.3023]
+  change 0: 7 -> 3 at p 5.2590503; actions below (sorted, first 5): [-159.8582, -159.8582, -155.356, 101.2439, 101.5978]
+  change 0: 3 -> 1 at p 6.2745858; actions below (sorted, first 5): [-165.6943, -165.6943, -165.6918]
+  first-arrival cusp p_c 6.2745858: cut loci at p_c/2 not counted (- off the symmetric line)
+    Delta 0.2000: sig/Delta -4.18991  tau' 3.81073  w/pred 1.21065  third gap 1.756e-01
+    Delta 0.1000: sig/Delta -4.29007  tau' 2.77249  w/pred 1.17762  third gap 4.601e-02
+    Delta 0.0500: sig/Delta -4.48976  tau' 2.06530  w/pred 1.13971  third gap 1.260e-02
+    Delta 0.0250: sig/Delta -4.88899  tau' 1.59826  w/pred 1.10181  third gap 3.735e-03
+    Delta 0.0125: sig/Delta -5.68740  tau' 1.30341  w/pred 1.06984  third gap 1.264e-03
+    Delta 0.0063: sig/Delta -7.28419  tau' 1.12741  w/pred 1.04729  third gap 5.182e-04
+    guides ['0.0', '3.0', '8.0', '12.0']: trusted q down to None (0 of 14); spread by q [2.3, 2.2, 2.1, 2.0, 1.3, 1.3, 1.2, 1.2, 1.3, 1.3, 1.8, 1.8, 1.7, 1.6]
+    no Psi: only 0 q trusted (guide spread > 0.001)
+eps 400 (11545 s): counts on -p/2 [11, 13, 11, 9, 13, 9, 11, 9, 11, 9, 9, 11, 7, 7, 3, 1, 1, 1, 1, 1]; on -p/2 + pi [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  change 0: 11 -> 13 at p 0.0431115; actions below (sorted, first 5): [-240.0016, -79.1343, 77.5232, 77.5232, 220.9696]
+  change 0: 13 -> 11 at p 0.0874802; actions below (sorted, first 5): [-240.0019, -239.9964, -82.7585, -77.3623, 77.5212]
+  change 0: 11 -> 9 at p 0.1168244; actions below (sorted, first 5): [-240.0049, -83.9341, 77.5188, 77.5188, 218.195]
+  change 0: 9 -> 13 at p 0.2136032; actions below (sorted, first 5): [77.5047, 77.5047, 214.5435, 229.0817, 334.4104]
+  change 0: 13 -> 9 at p 0.4174108; actions below (sorted, first 5): [-240.083, -240.0777, -96.0019, -64.2729, 77.4445]
+  change 0: 9 -> 11 at p 0.6288127; actions below (sorted, first 5): [77.3381, 77.3381, 198.8191, 244.3522, 334.2438]
+  change 0: 11 -> 9 at p 0.8908270; actions below (sorted, first 5): [-240.3844, -240.3777, -114.9844, -45.893, 77.1443]
+  change 0: 9 -> 11 at p 1.3770163; actions below (sorted, first 5): [-240.9256, -240.9249, -134.2073, -27.7576, 76.6027]
+  change 0: 11 -> 9 at p 1.9886373; actions below (sorted, first 5): [-241.9414, -241.9387, -157.5774, -6.4302, 75.5857]
+  change 0: 9 -> 11 at p 2.8768395; actions below (sorted, first 5): [-244.0823, -244.08, -188.9106, 20.595, 73.4427]
+  change 0: 11 -> 7 at p 3.3078513; actions below (sorted, first 5): [-245.4049, 31.6441, 72.1185, 72.1185, 106.327]
+  change 0: 7 -> 3 at p 5.7033348; actions below (sorted, first 5): [-256.1502, -256.1501, -254.3588, 61.2137, 61.3733]
+  change 0: 3 -> 1 at p 6.2804727; actions below (sorted, first 5): [-259.5968, -259.5968, -259.5943]
+  first-arrival cusp p_c 6.2804727: cut loci at p_c/2 not counted (- off the symmetric line)
+    Delta 0.2000: sig/Delta -4.51607  tau' 4.26413  w/pred 1.26243  third gap 2.039e-01
+    Delta 0.1000: sig/Delta -4.56086  tau' 3.04185  w/pred 1.24554  third gap 5.200e-02
+    Delta 0.0500: sig/Delta -4.64978  tau' 2.18593  w/pred 1.22181  third gap 1.351e-02
+    Delta 0.0250: sig/Delta -4.82745  tau' 1.59501  w/pred 1.19232  third gap 3.641e-03
+    Delta 0.0125: sig/Delta -5.18274  tau' 1.19407  w/pred 1.15801  third gap 1.049e-03
+    Delta 0.0063: sig/Delta -5.89342  tau' 0.93093  w/pred 1.12330  third gap 3.392e-04
+    guides ['0.0', '3.0', '8.0', '12.0']: trusted q down to None (0 of 14); spread by q [0.31, 0.34, 0.36, 0.36, 0.5, 0.5, 0.49, 1.6, 1.6, 1.6, 1.3, 1.4, 1.4, 1.4]
+    no Psi: only 0 q trusted (guide spread > 0.001)
+
+Psi(eps) of the first-arrival cusp:
+  eps     30  Psi 0.052144  (quadratic tau' 0.052143; tau' rate 0.995)
+  eps     50  Psi 0.043590  (quadratic tau' 0.043589; tau' rate 0.992)
+  eps     70  Psi 0.039613  (quadratic tau' 0.039610; tau' rate 0.986)
+  eps    100  Psi 0.035942  (quadratic tau' 0.035928; tau' rate 0.970)
+  eps    140  Psi 0.032576  (quadratic tau' 0.032496; tau' rate 0.932)
+  local exponent a (Psi ~ eps^-a) 30 -> 50: 0.3507
+  local exponent a (Psi ~ eps^-a) 50 -> 70: 0.2843
+  local exponent a (Psi ~ eps^-a) 70 -> 100: 0.2727
+  local exponent a (Psi ~ eps^-a) 100 -> 140: 0.2923
+  control eps 30 against F6.8j: p_c* -3.3e-09, sig' -3.5e-05, tau' -5.4e-05, N'_0 +1.9e-06, Psi +9.2e-05
+total 11546 s
