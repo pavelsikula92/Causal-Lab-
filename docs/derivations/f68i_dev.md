@@ -1005,10 +1005,10 @@ envelope errors (min Φ −4.8e-5), and the census p_c at ε 280 and 400 is off 
 
 | ε | p | q 0.0625 | 0.0099 | 0.0016 | 0.001 | nv 64001 against D5 (nv 8001) |
 |---|---|---|---|---|---|---|
-| 50 | 5.811681318 | 1.75778 | 1.76198 | 1.76259 | 1.76271 | equal to 1e-5 at q ≥ 1e-3 |
-| 100 | 6.175286540 | 2.53614 | 2.56719 | 2.57255 | 2.57299 | equal to 1e-5 at q ≥ 1e-3 |
-| 140 | 6.240043070 | 3.25975 | 3.35057 | 3.37962 | 3.39007 | equal where D5 trusted q (≥ 0.0078) |
-| 200 | 6.2695959 | 4.48313 | 4.79432 | 4.85487 | 4.85849 | D5: no q trusted |
+| 50 | 5.811681318 | 1.75780 | 1.76203 | 1.76271 | 1.76277 | equal to 1e-5 at q ≥ 1e-3 |
+| 100 | 6.175286540 | 2.53624 | 2.56724 | 2.57256 | 2.57304 | equal to 1e-5 at q ≥ 1e-3 |
+| 140 | 6.240043070 | 3.25984 | 3.35064 | 3.37968 | 3.39016 | equal where D5 trusted q (≥ 0.0078) |
+| 200 | 6.2695959 | 4.48325 | 4.79442 | 4.85505 | 4.85867 | D5: no q trusted |
 
 - **D5 stands on ε ≤ 140.** Its families were fine there; the guide check was a valid instrument on that range.
 - At ε 200, the guides 0 and 8 agree to 1e-4 at q ≥ 1e-3. N′ reaches about 4.86 near q 6e-4 and then drifts (p offset
