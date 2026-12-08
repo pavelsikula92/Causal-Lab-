@@ -1122,3 +1122,49 @@ with d the distance from the kink to that end. With x = s₀ − ½ and θ = −
 frozen F6.8j constants: Q = −1.406012e-9 against −1.4060198e-9 of the F6.8j record (−5.6e-6 relative), Q/Q_nf 1.000110
 against 1.000115, Q_nf identical. The small difference comes from the needle window: F6.8j builds one needle for its
 four γ (c_max = 0.004 × 16), D7 one per γ. The D7 machinery reproduces F6.8j.
+
+## 14. N′₀ from the kink, and the γ → 0 tail of Ψ (8 Dec 2026; development, decides nothing)
+
+**N′₀.** At the cusp (a₂ = a₁ = 0) the soft direction of the needle is the kink position x, with V(x) ≈ a₄x⁴; the
+transverse modes are stiff (rate √ε), so for c → 0 the needle is the quartic valley carried along the path family:
+Φ(s, ψ) ≈ a₄ [(ψ − ψ₀(s))/κ(s)]⁴ with κ = ∂ψ/∂x = φ_k′(s). With A(c) = 32√2/(4πc²) ∫ds √(s(1−s)) ∫dψ (c − Φ)^{3/2}
+(f68i_d2d.Needle.A):
+
+    A = 8√2 B_Q c^{−1/4} a₄^{−1/4} ∫ds √(s(1−s)) |φ_k′|/π,   ∫ |φ_k′| ds = 2π at s ≈ ½,
+
+so in the units of D5 (A c^{1/4}/(4^{1/4} B_Q)) **N′₀ = 8 a₄^{−1/4} = 4 ε^{−5/8} e^{√ε/4}**.
+
+| ε | N′₀ (exact) | model | model/exact − 1 | × ε |
+|---|---|---|---|---|
+| 30 | 1.472559 | 1.8773 | 0.275 | 8.2 |
+| 50 | 1.762848 | 2.0321 | 0.153 | 7.6 |
+| 70 | 2.067275 | 2.2765 | 0.101 | 7.1 |
+| 100 | 2.573616 | 2.7403 | 0.065 | 6.5 |
+| 140 | 3.372912 | 3.5107 | 0.041 | 5.7 |
+| 200 | ≈ 4.86 | 5.0047 | 0.030 | 6.0 |
+
+The leading form holds with a correction of about 6/ε (not derived). The empirical τ′N′₀^{5/4} ≈ 8.55 of §12 is a
+coincidence: in the model τ′N′₀^{5/4} = 32 ε^{−13/32} e^{√ε/16}, which has its minimum at √ε = 13 (ε ≈ 170), flat over
+the range of D5.
+
+**Ψ at large ε.** With σ′ = ε^{1/4}, τ′ = 4√2 ε^{3/8} e^{−√ε/4} and N′₀ = 4 ε^{−5/8} e^{√ε/4}:
+
+    Ψ = 1/(σ′ τ′ N′₀^{9/7}) → 0.0297 ε^{5/28} e^{−√ε/14}   (leading order; −8 %, −5 %, −5 % at ε 100, 140, 200).
+
+- The local exponent of this form is 0.21 (100 → 140), 0.28 (140 → 200), 0.37 (200 → 280), 0.48 (280 → 400) and
+  0.73 (400 → 1000). Measured: 0.27 and ≈ 0.28. **The exponent rises**: the plateau near 0.28 seen in D5 is a
+  stretch of a curve that goes through 1/2 near ε ≈ 450.
+- Then ∫ ε^{−1/2} Ψ dε **converges** in the order γ → 0 first: the factor e^{−√ε/14} wins. In the leading form 57 % of
+  the integral lies above ε 200, 20 % above 1000, 0.2 % above 10⁴.
+- **This reverses the development reading of §10–§12** ("no static limit in this order"). It rests on the kink model,
+  checked against the exact rays to 1e-4 (p_c, σ′, τ′, third gap) and against the exact needle to 6/ε (N′₀), on
+  ε ≤ 200. Above 200 it is the model's prediction, not a measurement; decision 70 (point 4) requires the model's own
+  check before it is used there. Not a result.
+
+**For card F6.8i.** The two orders of limits (decision 70, point 5) now have concrete forms:
+- γ → 0 first: ∫ ε^{−1/2} Ψ dε, Ψ from the kink model above ε ~ 200 — converges, most weight on 100 … 1000;
+- fixed γ: the cusp law holds up to ε_max(γ) ~ 125 … 200 for γ 1e-3 … 6.25e-5 (§13 estimate; D7 on the PC measures
+  it), and beyond it the age term is the kink model at finite γ (D8).
+If the fixed-γ response also converges, the static response of an old field exists, but its weight comes from ages
+where the cusp is a kink, i.e. from ε ≫ the range of the exact tools. The model is then the instrument, and the card
+must check it against the exact needle on ε 100 … 200 before using it.
