@@ -1047,7 +1047,8 @@ From the D5 record (diag/out/f68i_d5_20261208T093536Z, ε 30 … 140) and the ro
 3. **Hence Ψ = 1/(σ′τ′N′₀^{9/7}) ≈ 1/(8.55 σ′ N′₀^{1/28})**: the ε-dependence of Ψ is carried by σ′, with a weak
    factor N′₀^{−1/28}. Asymptotically Ψ ≈ 0.117 ε^{−1/4} N′₀^{−1/28}, and the local exponent is
    1/4 + (1/28) d ln N′₀/d ln ε (≈ 0.25 + 0.03 at ε 140, as measured: 0.29).
-4. **τ′ falls by about 2.2 per e-fold of ε** (dτ′/d ln ε = −2.1, −2.3, −2.3, −2.2, −1.9). The normal-form window of
+4. **[Withdrawn in §13: τ′ = 4√2 ε^{3/8} e^{−√ε/4} > 0 for all ε; there is no degeneration near ε 300.]**
+   **τ′ falls by about 2.2 per e-fold of ε** (dτ′/d ln ε = −2.1, −2.3, −2.3, −2.2, −1.9). The normal-form window of
    τ′ (the Δ where τ′(Δ) is within 1 % of τ′) shrinks fast: 0.046, 0.019, 0.0095, 0.0038, 0.0012, 0.00017 on
    30 … 200, roughly ∝ τ′^{3.7}. **If τ′ kept this trend it would vanish near ε ≈ 300**: a degeneration of the cusp
    (the linear unfolding term along θ vanishing). This is a trend, not a result (decision 70, point 4): the census
@@ -1061,3 +1062,58 @@ From the D5 record (diag/out/f68i_d5_20261208T093536Z, ε 30 … 140) and the ro
   describes the physical response is what D7 (fixed γ, running on the author's PC from 8 Dec 12:26) measures.
 - Two analytic targets follow: σ′ = ε^{1/4} (the deep-well limit) and the relation τ′N′^{5/4} = const. If both are
   derived, Ψ(ε) is known analytically for all ε below the degeneration, and the γ → 0 tail needs no extrapolation.
+
+## 13. The cusp at large ε is a kink: an analytic model, checked against the exact rays (8 Dec 2026; development, decides nothing)
+
+**Setting.** With φ = ps + θ + ψ the ray equation is the pendulum φ″ = −ε sin φ, φ(0) = θ, φ(1) = p + θ, and the
+action of the families is S = ∫ (½ψ′² + ε cos φ) ds. (½ψ′² = ½φ′² − pφ′ + p²/2; the middle term integrates to a
+constant at fixed ends.) cos φ is lowest at φ = ±π, the unstable points of the pendulum. Near p = 2π on the symmetric
+line θ = −p/2 the ends sit at φ(0) = −π + δ, φ(1) = π − δ with δ = π − p/2 small, and the first-arrival ray stays near
+−π, crosses once, and stays near +π: a sine-Gordon kink φ_k = −π + 4 arctan e^{√ε(s − s₀)}, rate √ε.
+
+**Collective coordinate.** Near each end the ray is linear, u″ = εu (u = φ ± π), with u = δ at the end and the kink
+tail 4e^{−√ε|s − s₀|} inside. Matching to first order (the boundary term ½uu′ at the end, plus the first variation of
+the kink action under the decaying mode, −u′δu at the matching point) gives per end −8√ε δ e^{−√ε d} + 16√ε e^{−2√ε d},
+with d the distance from the kink to that end. With x = s₀ − ½ and θ = −p/2 + t (ends δ ± t):
+
+    S(x) = S₀ − 16√ε e^{−√ε/2} [δ cosh(√ε x) − t sinh(√ε x)] + 32√ε e^{−√ε} cosh(2√ε x).
+
+**Consequences** (expansion in x; normal form a⁴/4 + σa²/2 + τa):
+- the symmetric ray loses stability at δ_c = 8 e^{−√ε/2}: **p_c = 2π − 16 e^{−√ε/2}**;
+- a₄ = 16 ε^{5/2} e^{−√ε}, a₂ = −2 ε^{3/2} e^{−√ε/2} Δ (Δ = p_c − p), a₁ = 16 ε e^{−√ε/2} t;
+- **σ′ = ε^{1/4}** and **τ′ = 4√2 ε^{3/8} e^{−√ε/4}** (σ from gap = σ²/4, τ = a₁(4a₄)^{−1/4}, as D2c defines them).
+
+**Check against the exact rays** (D5 record; p_c* = census p_c + d):
+
+| ε | p_c* | model p_c | σ′ | model ε^{1/4} | τ′ (D5) | model τ′ | third gap, model/exact over Δ 0.2 … 0.006 |
+|---|---|---|---|---|---|---|---|
+| 30 | 5.2023447 | 5.2486256 | 2.20198 | 2.34035 | 5.2953 | 5.1501 | 1.140 … 1.130 |
+| 50 | 5.8116802 | 5.8168942 | 2.62198 | 2.65915 | 4.2210 | 4.1875 | 1.032 … 1.028 |
+| 70 | 6.0383333 | 6.0392156 | 2.87998 | 2.89251 | 3.4455 | 3.4363 | 1.011 … 1.009 |
+| 100 | 6.1752856 | 6.1753782 | 3.15929 | 3.16228 | 2.6119 | 2.6112 | 1.0029 … 1.0017 |
+| 140 | 6.2400453 | 6.2400533 | 3.43935 | 3.43979 | 1.8697 | 1.8738 | 1.0008 … 1.0001 |
+| 200 | 6.2695948 | 6.2695961 | 3.76074 | 3.76060 | 1.1817* | 1.2023 | 1.0001 … 0.9997 (Δ ≤ 0.1) |
+| 280 | 6.2794639 | 6.2794652 | 4.09088 | 4.09062 | 0.60* | 0.7136 | 0.9999 … 0.9998 (Δ ≤ 0.025) |
+| 400 | 6.2824575 | 6.2824589 | 4.47246 | 4.47214 | 0.20* | 0.3605 | 0.96 at Δ 0.006 |
+
+(* τ′ from the power fit of D5 rows that are not converged; the model is the better value there.)
+- The corrections fall from 13 % at ε 30 to 1e-4 at ε 140 and 200. p_c is right to 1.4e-6 even at ε 280 and 400,
+  where the census was unusable: there the census p_c was wrong, not the cusp.
+- The model is not limited to the normal form: the full cosh form gives the third gap over Δ 0.006 … 0.2 to 1e-4 at
+  ε 140 and 200, where the normal form is off by up to 14 %. At ε 280 and 400 the larger Δ meet other rays (the
+  7 → 3 and 9 → 7 cusps), outside the one-kink model.
+
+**What follows.**
+- **The window.** The normal form needs εx² ≪ 1 at the minima, i.e. **Δ ≪ 2π − p_c = 16 e^{−√ε/2}**. The window of
+  the cusp law shrinks exponentially in √ε. At fixed γ the patch scale is σ ~ γ^{4/7}, Δ ~ γ^{4/7} ε^{−1/4}; the cusp
+  law at fixed γ then ends near √ε_max ≈ 2 ln 16 + (8/7) ln(1/γ) − ½ ln ε, i.e. ε_max ≈ 125 at γ 1e-3 and ≈ 200 at
+  6.25e-5 (order of magnitude: "≪" read as equality). D7 on the PC measures this directly.
+- **§12 point 4 is withdrawn:** τ′ decays as e^{−√ε/4} and never vanishes.
+- **Ψ in the γ → 0 order.** σ′ = ε^{1/4} is now derived. With the empirical τ′N′₀^{5/4} ≈ 8.55 (not derived),
+  Ψ ≈ τ′^{1/35}/(9.09 σ′) ∝ ε^{−1/4 + 3/280} e^{−√ε/140}. That integral would converge, but only over ε ~ 10⁴ … 10⁵,
+  and it rests on a relation that is not derived. Not a result.
+- **A route beyond the tools.** For ε ≳ 100 the cusp region is one kink with an exponentially weak interaction with
+  the ends. The age term at fixed γ can be computed in this model (the kink coordinate with the full cosh form, and
+  the transverse modes Gaussian) for any ε, and checked against the exact needle where both work (D7, ε 100 … 200).
+  That is the "separately verified method" that decision 70 (point 4) asks for before anything is said beyond ε 200.
+  Next step D8.
