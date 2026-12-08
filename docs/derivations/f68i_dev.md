@@ -1020,3 +1020,44 @@ envelope errors (min Φ −4.8e-5), and the census p_c at ε 280 and 400 is off 
 
 **Next.** A revision of D5 with d6 needles (nv by ε, dense clusters), the census at higher resolution and p_c refined
 from the σ fit, to reach ε 280 and 400; and the fixed-γ patch integral Q(γ, ε) (decision 70) with the d6 needle.
+
+## 12. The cusp constants along ε: two scaling relations (8 Dec 2026; from the D5 record and §11; development, decides nothing)
+
+From the D5 record (diag/out/f68i_d5_20261208T093536Z, ε 30 … 140) and the rough ε 200 values of §11 (σ′ 3.7606,
+τ′ 1.1817 from the three-point power fit, N′₀ ≈ 4.86):
+
+| ε | σ′ | σ′/ε^{1/4} − 1 | τ′ | N′₀ | τ′N′₀^{5/4} | Ψ | Ψσ′ |
+|---|---|---|---|---|---|---|---|
+| 30 | 2.20198 | −5.9e-2 | 5.29529 | 1.472559 | 8.590 | 0.052144 | 0.1148 |
+| 50 | 2.62198 | −1.4e-2 | 4.22102 | 1.762848 | 8.574 | 0.043590 | 0.1143 |
+| 70 | 2.87998 | −4.3e-3 | 3.44553 | 2.067275 | 8.541 | 0.039613 | 0.1141 |
+| 100 | 3.15929 | −9.4e-4 | 2.61194 | 2.573616 | 8.514 | 0.035942 | 0.1136 |
+| 140 | 3.43935 | −1.3e-4 | 1.86967 | 3.372912 | 8.546 | 0.032576 | 0.1120 |
+| 200 | 3.7606 | −8e-7 | 1.1817 | ≈ 4.86 | ≈ 8.53 | ≈ 0.0295 | ≈ 0.111 |
+
+1. **σ′ → ε^{1/4}, with coefficient 1.** The deviation falls roughly as e^{−0.9√ε} (local slope of ln|σ′/ε^{1/4} − 1|
+   against √ε: −0.90, −0.90, −0.93, −1.09). The local exponent d ln σ′/d ln ε is 0.342, 0.279, 0.260, 0.252, 0.250 on
+   30 … 200, and 0.250, 0.250 on 200 → 280 → 400 (σ′ is read from the σ fit, which stays usable there). An exact
+   coefficient 1 and exponentially small corrections suggest an analytic origin in the deep-well limit of the
+   pendulum (frequency √ε). Not derived.
+2. **τ′ N′₀^{5/4} ≈ 8.55, constant within ±0.5 %** while τ′ falls by a factor 4.5 and N′₀ grows by 3.3 (local
+   d ln N′/d ln τ′: −0.794, −0.785, −0.791, −0.809, −0.796). τ′ and N′₀ are then not independent constants of the
+   cusp; the needle compensates the fall of τ′. Probably an identity of the normal-form parametrisation (how D2c
+   defines τ′ and how the needle measures the quartic coefficient), not checked.
+3. **Hence Ψ = 1/(σ′τ′N′₀^{9/7}) ≈ 1/(8.55 σ′ N′₀^{1/28})**: the ε-dependence of Ψ is carried by σ′, with a weak
+   factor N′₀^{−1/28}. Asymptotically Ψ ≈ 0.117 ε^{−1/4} N′₀^{−1/28}, and the local exponent is
+   1/4 + (1/28) d ln N′₀/d ln ε (≈ 0.25 + 0.03 at ε 140, as measured: 0.29).
+4. **τ′ falls by about 2.2 per e-fold of ε** (dτ′/d ln ε = −2.1, −2.3, −2.3, −2.2, −1.9). The normal-form window of
+   τ′ (the Δ where τ′(Δ) is within 1 % of τ′) shrinks fast: 0.046, 0.019, 0.0095, 0.0038, 0.0012, 0.00017 on
+   30 … 200, roughly ∝ τ′^{3.7}. **If τ′ kept this trend it would vanish near ε ≈ 300**: a degeneration of the cusp
+   (the linear unfolding term along θ vanishing). This is a trend, not a result (decision 70, point 4): the census
+   and the needle are not usable at ε ≥ 280 yet, and the D5 rows there (τ′ 0.60, 0.20) are not trusted.
+
+**What it means for F6.8i (development reading).**
+- With γ → 0 first, the tail is Ψ ∝ ε^{−1/4} up to the weak N′ factor, so ∫ ε^{−1/2}Ψ dε grows like ε^{1/4}: no
+  static limit in this order, **as long as the cusp keeps its form**.
+- The cusp may not keep its form: the window shrinks like τ′^{3.7}, and τ′ may vanish at a finite ε*. At fixed γ
+  the cusp law then stops at ε_max(γ) < ε*, and near ε* a higher singularity takes over. Which order of limits
+  describes the physical response is what D7 (fixed γ, running on the author's PC from 8 Dec 12:26) measures.
+- Two analytic targets follow: σ′ = ε^{1/4} (the deep-well limit) and the relation τ′N′^{5/4} = const. If both are
+  derived, Ψ(ε) is known analytically for all ε below the degeneration, and the γ → 0 tail needs no extrapolation.
