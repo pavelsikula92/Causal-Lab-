@@ -1195,3 +1195,34 @@ systematic error: ε 140 of the PC run is accepted with this caveat.
 J −9.92403751e-3 / −9.92403765e-3 (guide 0 / 3; three rays), −5.16585e-9 / −5.16909e-9 (one ray; difference 3e-12,
 below the floor of J), −1.996748e-9 / −1.996842e-9 (one ray). No refusal. 55 … 110 s per phase, about 1.3 h per row:
 ε 200 at three γ is about 15 h on 8 workers.
+
+## 16. The first PC run of D7 is contaminated; D7 v2 (9 Dec 2026; development, decides nothing)
+
+**What was seen.** The PC run of 8 Dec (ε 50, 70, 100, 140; started 17:00, restarted with 10 workers) had 122 rows
+cached on 9 Dec 15:15 (ε 140 complete, ε 100 at γ 1e-3 complete). Summed on the cache: Q/Q_nf = −25085, 41.1 and 1.172
+at ε 140 for γ 1e-3, 2.5e-4, 6.25e-5, and 39.3 at ε 100, γ 1e-3, while R_nf = 0.9935 throughout. The large values come
+from the rows at the edges of the patch (Δ = ±0.04 … 0.06) at phases far from the symmetric line (τ ≈ 0.5 … 0.9 in
+normal-form units, one ray), where J_nf ~ 1e-13 but the exact J was 1e-3 … 0.14, and min Φ reached −3e-3.
+
+**Diagnosis.** ε 140, row 1 (p 6.1884819, θ 3.5804573, γ 1e-3, one ray): J = +7.88e-2 (guide 0) and −3.87e-10
+(guide 3) with the uniform families of 32001 rays, against −1.913e-10 for both guides with the dense clusters (and
+the same with 64001). The uniform families miss the branch through the ray at these phases, and guide 0 can give a
+needle that is wrong even where min Φ = 0. §15 had checked only the phase on the symmetric line (row 0, τ[0]).
+
+**D7 v2.** Dense clusters and one window per ray at every ε (f68i_d7.repaired); 8001 rays to ε 70, 32001 to 140,
+64001 at 200; per row, the phase with the largest |J| is computed again with a second guide and the relative
+difference is reported ("guide check"). Checks at the patch edge (row 1, first and last τ, γ 1e-3):
+ε 50: −1.0721099e-2 for 8001 and 32001 rays, both guides; +7.856e-11 … +7.861e-11 at the far phase.
+ε 100: −9.3412781e-3 for 32001 and 128001, both guides; +4.066e-11 … +4.076e-11 at the far phase (spread 1e-14,
+the floor of J).
+
+**Consequence.** The cached rows of the first run are discarded (their code key differs from v2, so they are not
+reused). The ε 30 control of §14 was made with the old needle; whether v2 reproduces it is checked on two rows.
+
+**v2 against the ε 30 control** (rows 15 and 0 of the F6.8j layout, γ 1e-3): row sums −2.25950324e-2 / −1.81287962e-2
+against −2.25950325e-2 / −1.81287944e-2 of the old needle (largest |ΔJ| 6e-11 and 7e-10); guide checks 2.4e-10 and
+1.2e-9. v2 reproduces the control.
+
+**Layout.** f68i_d7 takes --ns and --nt (Gauss points per σ and τ segment; F6.8j: 3 and 6, 1470 phases at
+ε 140). For the development map ns 2, nt 3 (489 phases): Q and Q_nf are summed on the same nodes, so their ratio
+is much less sensitive to the layout than Q itself. Smoke ε 50, row 0: 30 phases, 834 s on one core.

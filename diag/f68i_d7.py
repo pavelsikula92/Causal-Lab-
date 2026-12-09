@@ -56,13 +56,14 @@ ROUGH = {200.0}
 
 
 def nv_for(eps):
-    """Rays per family (f68i_dev section 11): 8001 suffices to eps 100 (checked against 64001 at 50 and 100)."""
-    return 8001 if eps <= 100 else (32001 if eps <= 140 else 64001)
+    """Rays per family (f68i_dev sections 11, 16): with the dense clusters 8001 to eps 70, 32001 to eps 140."""
+    return 8001 if eps <= 70 else (32001 if eps <= 140 else 64001)
 
 
 def repaired(eps):
-    """From eps 200 the needle needs dense slope clusters and one psi window per ray (f68i_dev section 15)."""
-    return eps >= 200
+    """Dense slope clusters and one psi window per ray at every eps (f68i_dev sections 15, 16): without them the
+    needle at phases far from the symmetric line gives spurious J (eps 140: +0.079 instead of -1.9e-10)."""
+    return True
 
 
 def J_phase(eps, p, th, gam, guide=0.0, pre=None, nv=8001):
@@ -84,10 +85,10 @@ def _with_const(eps):
     D2D.CUSPS[eps] = CONST[eps]
 
 
-def row_job(eps, gam, i):
+def row_job(eps, gam, i, ns=D2D.NS, nt=D2D.NT):
     _with_const(eps)
     pc, sp, tp, Np, _ = CONST[eps]
-    row = D2D.patch_nodes(eps, gam)[i]
+    row = D2D.patch_nodes(eps, gam, ns, nt)[i]
     p = row["p"]
     ths = [(-p / 2 + t / tp) % (2 * math.pi) for t in row["tau"]]
     t0 = time.time()
@@ -108,9 +109,17 @@ def row_job(eps, gam, i):
         Jx.append(r["J"])
         nray.append(r["nray"])
         minphi.append(r["minPhi"])
+    # instrument check: the phase with the largest |J| again with another guide
+    k = int(np.argmax(np.abs(Jx)))
+    g2 = D2D.GUIDE if guides[k] != D2D.GUIDE else 8.0
+    try:
+        J2 = J_phase(eps, p, ths[k], gam, guide=g2, pre=pre[k], nv=nv)["J"]
+        check = {"phase": k, "guide": g2, "J": J2, "rel": abs(J2 - Jx[k]) / max(abs(Jx[k]), 1e-300)}
+    except RuntimeError as err:
+        check = {"phase": k, "guide": g2, "error": str(err)}
     gn = gam / math.sqrt(Np)
     Jn = [Np ** -0.5 * NF.J(row["sig"], t, gn) for t in row["tau"]]
-    return {"J": Jx, "J_nf": Jn, "guide": guides, "nray": nray, "minPhi": minphi, "nv": nv,
+    return {"J": Jx, "J_nf": Jn, "guide": guides, "nray": nray, "minPhi": minphi, "nv": nv, "check": check,
             "seconds": time.time() - t0}
 
 
@@ -118,16 +127,16 @@ CODE = Cm.code_md5([os.path.abspath(__file__), D6.__file__, D2D.__file__, EX.__f
 
 
 def job(arg):
-    eps, gam, i = arg
+    eps, gam, i, ns, nt = arg
     try:
-        return arg, Cm.cached(NAME, CODE, row_job, (eps, gam, i))
+        return arg, Cm.cached(NAME, CODE, row_job, (eps, gam, i, ns, nt))
     except RuntimeError as err:
         return arg, {"error": str(err)}
 
 
-def summarise(eps, gam, vals):
+def summarise(eps, gam, vals, ns=D2D.NS, nt=D2D.NT):
     _with_const(eps)
-    rows = D2D.patch_nodes(eps, gam)
+    rows = D2D.patch_nodes(eps, gam, ns, nt)
     bad = [i for i, v in enumerate(vals) if "error" in v]
     if bad:
         return {"eps": eps, "gamma": gam, "error": f"rows {bad} failed: {vals[bad[0]]['error']}"}
@@ -141,6 +150,7 @@ def summarise(eps, gam, vals):
             "tails": ex["tails"],
             "guides": sorted(set(g for v in vals for g in v["guide"])), "max_nray": max(max(v["nray"]) for v in vals),
             "min_minPhi": min(min(v["minPhi"]) for v in vals), "nv": vals[0]["nv"],
+            "max_check": max(v["check"].get("rel", float("inf")) for v in vals),
             "row_seconds": sum(v.get("seconds", 0.0) for v in vals)}
 
 
@@ -150,6 +160,8 @@ def main():
     ap.add_argument("--gammas", default="1e-3,2.5e-4,6.25e-5")
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     ap.add_argument("--rows", default="", help="smoke only: a subset of row indices (the summary is then partial)")
+    ap.add_argument("--ns", type=int, default=D2D.NS, help="Gauss points per sigma segment (F6.8j: 3)")
+    ap.add_argument("--nt", type=int, default=D2D.NT, help="Gauss points per tau segment (F6.8j: 6)")
     a = ap.parse_args()
     epss = [float(x) for x in a.eps.split(",")]
     gams = [float(x) for x in a.gammas.split(",")]
@@ -157,9 +169,9 @@ def main():
         if e not in CONST:
             raise SystemExit(f"no cusp constants for eps {e}")
     _with_const(epss[0])
-    nrow = len(D2D.patch_nodes(epss[0], gams[0]))
+    nrow = len(D2D.patch_nodes(epss[0], gams[0], a.ns, a.nt))
     idx = [int(x) for x in a.rows.split(",")] if a.rows else list(range(nrow))
-    jobs = [(e, g, i) for e in epss for g in gams for i in idx]
+    jobs = [(e, g, i, a.ns, a.nt) for e in epss for g in gams for i in idx]
     # the expensive eps first, so that the pool ends together
     jobs.sort(key=lambda j: -j[0])
     t0 = time.time()
@@ -171,16 +183,16 @@ def main():
                   + (f" ERROR {v['error']}" if "error" in v else f" ({v['seconds']:.0f} s)"),
                   file=sys.stderr, flush=True)
     L = ["F6.8i-dev D7: the cusp patch at fixed gamma with the exact needle (development, decides nothing; "
-         "f68i_dev section 12)", f"code md5 {CODE}", ""]
+         "f68i_dev section 12)", f"code md5 {CODE}", f"layout ns {a.ns}, nt {a.nt}", ""]
     out = []
     for e in epss:
         for g in gams:
-            vals = [res[(e, g, i)] for i in idx]
+            vals = [res[(e, g, i, a.ns, a.nt)] for i in idx]
             if a.rows:
                 out.append({"eps": e, "gamma": g, "rows": idx, "values": vals})
                 L.append(f"eps {e:g} gamma {g:g}: smoke rows {idx}: J {[v.get('J') for v in vals]}")
                 continue
-            s = summarise(e, g, vals)
+            s = summarise(e, g, vals, a.ns, a.nt)
             out.append(s)
             if "error" in s:
                 L.append(f"eps {e:g} gamma {g:g}: {s['error']}")
@@ -188,7 +200,7 @@ def main():
                 L.append(f"eps {e:g}{' (rough constants)' if e in ROUGH else ''} gamma {g:g}: Q {s['Q']:.6e}  "
                          f"pred {s['pred']:.6e}  Q/Q_nf {s['R_q']:.6f}  R {s['R']:.5f}  R_nf {s['R_nf']:.5f}  core {s['Q_core']:.4e}  "
                          f"tails p {s['tails'][-1]['p']:.2f} / {s['tails'][1]['p']:.2f}  guides {s['guides']}  "
-                         f"max rays {s['max_nray']}  min Phi {s['min_minPhi']:.1e}  nv {s['nv']}")
+                         f"max rays {s['max_nray']}  min Phi {s['min_minPhi']:.1e}  nv {s['nv']}  guide check {s['max_check']:.1e}")
     L.append(f"total {time.time() - t0:.0f} s")
     stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
     base = os.path.join(Cm.OUT, f"{NAME}_{stamp}")
