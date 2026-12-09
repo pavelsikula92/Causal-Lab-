@@ -1,0 +1,122 @@
+% =============================================================================
+%  Part: the quantum layer
+% =============================================================================
+
+The parts above are classical: an order, the expected value of its action, and matter that responds to it. This part
+reports the first tests of a quantum layer on the same substrate. They were opened as a section of the laboratory of
+their own, with their own register of tests, so that a quantum test is never used to repair a classical one. All of
+them are in 1+1 dimensions, on a single sprinkled order, and all were pre-registered with their criteria.
+
+% =============================================================================
+\section{Amplitudes as sums over chains}\label{sec:chains}
+% =============================================================================
+
+On a causal set a particle can propagate as a sum over chains~\cite{Johnston2008,Johnston2009}: between two related
+elements $x\prec y$ the amplitude is
+\begin{equation}\label{eq:chains}
+  K(x,y)=\sum_{\text{chains }x\prec z_1\prec\dots\prec z_n\prec y} a^{\,n+1}\,b^{\,n},
+\end{equation}
+with a weight $a$ per link of the chain and $b$ per intermediate element. In 1+1 with $a=\tfrac12$ and
+$b=-m^2/\rho$ the mean of $K$ over sprinklings of density $\rho$ is the retarded propagator of a free field of mass
+$m$, $\tfrac12J_0(m\tau)$. The mass enters as a resistance per element: without it a signal passes the elements
+unchanged, with it each step of the order turns the amplitude. The sign of $b$ is what allows contributions to cancel;
+with $b=+m^2/\rho$ the same sum is a non-negative flow, and every test below has this flow as its null.
+The measure of an outcome is taken as $\mu=|K|^2$; it is assumed, not derived.
+
+% =============================================================================
+\section{The propagator on one order}\label{sec:q1}
+% =============================================================================
+
+The sum over chains is known to give the propagator on average. The first question is whether a single realised order
+carries it.
+\begin{itemize}
+\item On a light-cone square of proper time $\tau=1$, for $m=2$, $5$ and $10$ and $N=1000$ to $16000$ elements, the
+  spread of $K$ at a fixed pair and the error of one order over its own elements both fall as $\rho^{-1/2}$: all six
+  slopes lie between $-0.51$ and $-0.49$ (Q.1, \verdict{passed}, replicated). The tails narrow at the same rate as
+  the bulk.
+\item The precision is set by $m^2/\rho$: at $N=16000$ the relative error of one order is $2$, $6$ and $7\,\%$ at
+  $m=2$, $5$, $10$. A heavier field is carried less precisely by an order of given density.
+\item The non-negative null has mean $\tfrac12I_0(5)$ to $0.07$ standard errors, without the zeros of $J_0$.
+\end{itemize}
+The propagator is therefore not only an ensemble property: one order carries it, with Poisson self-averaging.
+
+% =============================================================================
+\section{The vacuum}\label{sec:q1c}
+% =============================================================================
+
+The Sorkin--Johnston construction defines a vacuum state of a free field on a causal set from the spectrum of the
+causal propagator~\cite{Afshordi2012diamond}. Q.1c asked whether one sprinkled order carries the continuum SJ state,
+for $m=5$, $10$, $20$ and $N=1000$ to $8000$, judged at the highest density. Two independent runs disagree. With the
+first seed the bias at $m=10$ is deviant ($p=0.00085$ against the threshold $10^{-3}$) and the verdict is
+\verdict{failed}; with the second seed every mass is consistent ($p=0.29$, $0.83$, $0.014$) and the verdict is
+\verdict{passed}. The test is recorded as not replicated, and the runs are not pooled. Both agree that the fluctuation
+of one order falls as $\rho^{-1/2}$ (slopes $-0.43$ to $-0.50$) and that the bias falls with the density; the open
+point is whether a small remainder stays at the highest density. The question is deferred to the construction of a
+particle, which will need the vacuum with a known precision.
+
+% =============================================================================
+\section{Interference on one order}\label{sec:q2}
+% =============================================================================
+
+A source at the origin, a screen line at $t=1$ with two openings, and detectors at $t=2$; the amplitude through each
+opening is the sum over the chains that cross the screen line once, in that opening (crossing classes).
+\begin{itemize}
+\item The class amplitudes of one order have the exact continuum means: over all $300$ values the largest deviation is
+  $2.75$ standard errors against a family-wise threshold of $4.15$.
+\item The error of one order falls with exponent $0.50$ ($m=5$) and $0.53$ ($m=10$).
+\item At the highest density ($97\,000$ elements) one order shows the sign of the continuum interference on every
+  position where it is resolved ($21$ of $21$ at $m=5$, $6$ of $6$ at $m=10$).
+\end{itemize}
+(Q.2, \verdict{passed}.) The non-negative null has a positive cross term at every detector: without the sign of $b$
+there is no destructive interference. Interference of two routes is therefore not an ensemble effect; one order
+carries it.
+
+% =============================================================================
+\section{No third-order interference}\label{sec:q3}
+% =============================================================================
+
+Quantum mechanics has interference between pairs of routes but none beyond: for three routes $A$, $B$, $C$ the Sorkin
+term
+\begin{equation}
+  I_3=\mu_{ABC}-\mu_{AB}-\mu_{BC}-\mu_{CA}+\mu_A+\mu_B+\mu_C
+\end{equation}
+vanishes~\cite{Sorkin1994}; experiments bound it at the level of $10^{-2}$ of the two-route term~\cite{Sinha2010}. On
+a thick screen, a slab $t\in[1,1+h]$ with three strips, a chain can visit several strips, and even in the continuum
+$I_3$ of the path sum need not vanish (the non-classical paths of~\cite{Sawant2014}). The test separates
+\begin{equation}
+  \Ex[I_3]=I_3(\Ex K)+\sum_Xw_X\,\mathrm{Var}\,K_X ,
+\end{equation}
+the path sum of the screen, which does not depend on $\rho$, from the covariance part that the discreteness of the
+order adds. At $h=0.5$ and $0.8$ the covariance part extrapolates to zero, $c_0=(0.7\pm0.5)\times10^{-7}$ and
+$(-2.1\pm3.1)\times10^{-7}$ ($1.3$ and $0.7$ standard errors, at $10^{-4}$ of the two-route term), and at $h=0.5$ it
+falls exactly as $1/\rho$ (exponent $1.01$) (Q.3, \verdict{passed}). Below the gap between the strips ($h=0.2$) a
+chain cannot visit two strips and $I_3$ vanishes to $10^{-15}$. The third-order term that remains belongs to the
+geometry of the screen, up to $0.59$ of the two-route term at $h=0.8$; its size is that of the chain propagator with
+$a=\tfrac12$, not of a physical screen, and it was not compared with experiment.
+
+With Q.2, the sum over chains on one order has the interference structure of quantum mechanics at second order and
+adds none at third order in the continuum limit.
+
+% =============================================================================
+\section{A lesson: the quantum layer is not a local repair}\label{sec:q4}
+% =============================================================================
+
+The cusp term of the classical age integral (Sec.~\ref{sec:optical}) carries a non-integer power, and one may ask
+whether a quantisation of the soft mode of the cusp regulates it. Q.4 quantised that mode alone, in the normal form of
+the cusp, and compared it with a classical blur of the same width. Both change the age term over the whole plane, not
+only near the cusp: away from it they do not fall with the distance, while the classical term falls as its fifth
+inverse power. The cusp term cannot be isolated in this form, and the test was closed without a verdict. The
+principle drawn from it is that a quantum layer must keep the structural relations of the classical theory and pass
+the checks above; it cannot be added as a local correction where the classical theory is hard.
+
+% =============================================================================
+\section{What this part shows and does not show}\label{sec:q-limits}
+% =============================================================================
+
+On a single sprinkled 1+1 order, the sum over chains carries the propagator, the interference of two routes with its
+sign, and the Born-rule structure of its continuum limit, with errors that fall as $\rho^{-1/2}$ and, for the
+third-order term, as $1/\rho$. It does not show: a unitary evolution (the amplitudes are those of the retarded chain
+propagator with real weights); the measure $\mu=|K|^2$, which is assumed; screens defined without the embedding;
+3+1; Bell correlations; or that one order carries the continuum vacuum (Q.1c, not replicated). The next steps are a
+construction that keeps the classical relations, built on Q.2 and Q.3, and a particle as a localised excitation of the
+vacuum of the order.

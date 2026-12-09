@@ -29,13 +29,22 @@ Starting from events and their order, Causal Physics reaches the following, each
   tend to one (2D; both static sectors of 3+1), and the flat order has no volume term (2D). Together the two
   expected actions give the linear field equation of the order: Einstein's, with a non-local spin-0 form factor
   counted from intervals, for young static fields. At finite $k\ell_k$ the field of dust is weaker and $\gamma>1$,
-  and a static domain wall repels.
+  and a static domain wall repels. At the next order the cubic static action vanishes along the exponential
+  metric: $\beta=1$ in the young-field local limit, so both post-Newtonian parameters of general relativity follow
+  from the order.
+\item Beyond the first conjugate point the optical age term of an old field is, around each cusp of the first
+  arrival, the term $\propto k^{15/7}$ with a coefficient derived from the normal form of the cusp, confirmed on
+  $\pi^2<\varepsilon<4\pi^2$.
 \item A history continued as a longest chain of the order falls with the Newtonian acceleration in 2+1,
   without a bending rule (replicated); in 3+1 the same rule does not fall.
 \item A self-bound bundle held by its own field was not obtained. In the tested rerouting, reducing the
   capacity of events redistributes the flow more than removing the corresponding paths. In a model extended by two assumptions (a carried orientation and its
   alignment), a topological defect placed by hand is locked and keeps a cost. The defect of a field (item 2)
-  behaves as a particle in 1+1 and 2+1, but its potential is chosen.
+  behaves as a particle in 1+1 and 2+1, and as a wall it falls on a prescribed curved 3+1 order as its mean field
+  predicts; its potential is chosen.
+\item On one sprinkled 1+1 order the sum over chains carries the propagator of a massive field, the interference
+  of two routes with its continuum sign, and the Born-rule structure of its continuum path sum: the third-order
+  interference that the order adds falls as $1/\rho$ (Part~\ref{part:quantum}).
 \end{enumerate}
 
 \section{Limitations}\label{sec:limitations}
@@ -49,13 +58,15 @@ Starting from events and their order, Causal Physics reaches the following, each
   action and entropy decides, and whether the entropic part changes the stiffness already at quadratic order is
   not measured.
 \item \textbf{The field equation beyond first order.} The linear field equation is computed for young static
-  fields ($kT=4$) and the bare ensemble action. Its second order, which fixes $\beta$, is not computed; its
-  time-dependent and tensor sectors are not measured; the spin-2 form factor is read only from the optical sector
+  fields ($kT=4$) and the bare ensemble action. Its second order is computed only as the cubic static part along
+  one metric, which fixes $\beta$ in the young-field local limit; its time-dependent and tensor sectors are not measured; the spin-2 form factor is read only from the optical sector
   and is not robust. The value of $G$ is not derived.
 \item \textbf{Old fields.} The age term of the optical sector grows as $(kT)^5$ at second order in the field and
   faster still at finite amplitude; at $\varepsilon=b\,(kT)^2=\pi^2$ the field focuses light within the causal
-  intervals and the second-order form ends. Every long-lived field lies beyond this point, so the static
-  response of old fields, and whether they have one, is not known. Beyond the leading order the sectors are not
+  intervals and the second-order form ends. Beyond it the leading term at fixed age is the cusp term (F6.8j), but
+  whether its integral over the age converges, and so whether an old field has a static response, is not known.
+  Development points to convergence through the kink structure of the cusp at large $\varepsilon$, with most of the
+  weight at ages beyond the reach of the exact numerical tools (Sec.~\ref{sec:optical}); it is not a verdict. Beyond the leading order the sectors are not
   in covariant proportion; whether this comes from the age cut or from the action is open.
 \item \textbf{The substrate rule as an input in the tests.} The tests of the coupling (F7.1c, F7.4a) build
   the order according to the rule. They show what the rule implies, not that nature uses it; the
@@ -67,11 +78,14 @@ Starting from events and their order, Causal Physics reaches the following, each
   and 2+1 only, its active side was tested in the scalar branch, and its mass is not related to $\ell_k$. Its
   energy is conserved as a Noether charge in the mean (2D, development); whether this charge is a flow on the
   links of the order is open.
-\item \textbf{The motion of matter in 3+1.} The longest-chain rule that falls in 2+1 does not fall in 3+1, and a
-  field defect has no 3+1 dynamics yet: the coupling of moving matter to the gravity of the order is solved only
-  in 1+1 and 2+1.
-\item \textbf{The quantum.} The theory is classical. Superposition and measurement have an
-  interpretation, not a dynamics.
+\item \textbf{The motion of matter in 3+1.} The longest-chain rule that falls in 2+1 does not fall in 3+1. A field
+  wall falls on a prescribed curved 3+1 order (passive), but no bound object, its inertia or its own field has been
+  tested in 3+1.
+\item \textbf{The quantum.} The quantum layer is a sum over chains with real weights on one order, in 1+1. The
+  measure $\mu=K^2$ is assumed, not derived; the amplitudes are not a unitary evolution; whether one order carries
+  the continuum vacuum is not settled (Q.1c: two runs disagree); and a quantisation of the soft mode of the cusp
+  alone changes the age term over the whole plane (Q.4), so the quantum layer cannot be added as a local repair of
+  the classical theory.
 \item \textbf{The age term.} Its coefficient is established at second order (linear in the conformal and
   mixed sectors, $(kT)^5$ in the optical one); its physical reading, what $T$ is, is not, and it may depend on how
   the past is cut. The reading, together with the optical term of old fields, decides whether short-range
@@ -82,14 +96,40 @@ Starting from events and their order, Causal Physics reaches the following, each
   sprinklings, with the limits stated in each test.
 \end{itemize}
 
+\section{Hypotheses}\label{sec:hypotheses}
+
+The laboratory keeps a register of ideas that are not tests (\texttt{docs/hypotheses.md}). An entry claims nothing:
+it states the idea, what is known about it, and what would test it; it becomes a test only through a pre-registered
+card. Five entries bear on the questions above.
+\begin{itemize}
+\item \textbf{H1, the age length as the scale of matter.} The conformal age term becomes of order one at
+  $L_*=(c_T\ell_k^2T)^{1/3}$; for $\ell_k$ at the Planck length and $T$ the age of the universe,
+  $L_*\approx1.5\times10^{-15}$\,m, within a factor two of the proton charge radius. \stat{hypothesis}\quad A
+  coincidence for one reading of $T$, using the conformal term only; it is not an input of any test.
+\item \textbf{H2, scale-dependent geometry.} The age term joins scale and time: old fields are softer and their
+  causal geometry is folded (caustics, several rays, cut loci). \stat{hypothesis}
+\item \textbf{H3, a scaler the classical theory cannot close.} At a cusp the age term carries a non-integer power;
+  if it did not vanish in the continuum limit, something beyond the classical expected action would have to regulate
+  it, and the scale of that regulation would be a candidate scale of matter. \stat{hypothesis}
+\item \textbf{H4, records in the relations.} The record of the past is held by the relations among many elements
+  of the order, with a capacity that grows faster than their number; a measurement copies a relation into such a
+  structure. \stat{hypothesis}
+\item \textbf{H5, the substrate as the vacuum.} The substrate is the vacuum, and its resistance to the passage of
+  a signal is mass: in the sum over chains each element of the order turns the amplitude by $-m^2/\rho$.
+  \stat{hypothesis}
+\end{itemize}
+
 \section{Outlook}\label{sec:outlook}
 
-The road from here to predictions is concrete: the static response of old fields in the optical sector,
-beyond the first conjugate point $\varepsilon=\pi^2$, then the static field of a point mass from the three coefficients, compared with short-range gravity data,
-and the physical meaning of the age $T$. The field equation of the order needs its second order ($\beta$) and the
-entropic correction to its stiffness; with them the completion by general relativity, now adopted, could be derived
-from the balance of action and entropy of the order, or along the thermodynamic route. In the matter sector the
-next steps are a field defect in 3+1 with a fall rule that works there, the conservation of its energy as a frozen
+The road from here to predictions is concrete: the static response of old fields in the optical sector, beyond the
+first conjugate point $\varepsilon=\pi^2$ (F6.8i), then the far field of a point mass and the $\gamma$ and $\beta$ of
+the Sun's field, compared with the solar-system bounds (F8.1b, F8.7b), the static field of a point mass at short
+range, and the physical meaning of the age $T$. The field equation of the order needs the $\beta$ of old fields and
+the entropic correction to its stiffness; with them the completion by general relativity, now adopted, could be derived
+from the balance of action and entropy of the order, or along the thermodynamic route. In the quantum layer the
+next steps are a construction on the basis of Q.2 and Q.3 that keeps the classical structural relations, and a
+particle as a localised excitation of the vacuum of the order. In the matter sector the
+next steps are a field defect in 3+1 with its own inertia and field, the conservation of its energy as a frozen
 test and as a flow on links, the annihilation of a defect with its anti-defect, and a potential that is not chosen.
 
 \section{Conclusion}\label{sec:conclusion}

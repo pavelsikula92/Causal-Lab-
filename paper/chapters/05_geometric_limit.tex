@@ -570,8 +570,56 @@ in a generic field is open).
 \paragraph{Old fields.} $\varepsilon=\pi^2$ is reached at the age $T\simeq\pi/(k\sqrt b)$. For a static field
 $\nu\simeq-2\Phi$, so $b\sim2|\Phi|/c^2$; for the field of the Earth at the scale of its radius this is about
 thirty light-minutes. Every long-lived field lies far beyond. Whether an old field has a finite static response,
-a property of the age term as $\varepsilon\to\infty$, is therefore open; it requires the volumes of intervals with
-several rays (Part~\ref{part:predictions}).
+a property of the age term as $\varepsilon\to\infty$, is therefore the central open question of the gravity sector.
+
+\paragraph{The cusp term.} Beyond $\varepsilon=\pi^2$ the expected action is no longer analytic in the amplitude,
+and the age term changes its form. Where three rays of the first arrival merge, at a cusp $p=p_c(\varepsilon)$ of
+the symmetric line $\theta=-p/2$, the age integral at fixed $\varepsilon$ acquires, besides the smooth part of order
+$\varpi^3$, with $\varpi\propto k^2$ the scaled wavenumber of the age integral, the term
+\begin{equation}\label{eq:cuspterm}
+  C\,\Psi(\varepsilon)\,(2\pi)^{-1}\varpi^{11/7},\qquad C=-8.8324\times10^{-3},\qquad
+  \Psi=\bigl[\sigma'\tau'N_0'^{\,9/7}\bigr]^{-1},
+\end{equation}
+where $\sigma'$ and $\tau'$ are the rates at which the cusp opens along $p$ and $\theta$, $N_0'$ is the width of the
+bundle of nearly stationary rays at the cusp, and $C$ follows from the normal form of the cusp, not from a fit. On
+$\pi^2<\varepsilon<4\pi^2$, at $\varepsilon=11$, $16$ and $30$, the exact age integral around the cusp agrees with
+Eq.~\eqref{eq:cuspterm} to $0.22$, $0.005$ and $0.06\,\%$ at the smallest $\varpi$, with local exponents $1.5694$,
+$1.5713$ and $1.5712$ against $11/7$ (F6.8j, \verdict{passed}). At fixed age the leading optical age term of an old
+field therefore scales as $k^{15/7}$, not as $k^5$.
+
+\paragraph{The age integral (development).} The static response of an old field is the integral of the age term over
+the age, $\int\dd\varepsilon\,\varepsilon^{-1/2}[\dots]$ at fixed $k$, so the question is how $\Psi$ behaves as
+$\varepsilon\to\infty$ and whether the order of the limits $\varpi\to0$ and $\varepsilon\to\infty$ matters. Two
+development results bear on it; neither is a verdict (F6.8i, card in preparation).
+\begin{itemize}
+\item \emph{$\Psi$ up to $\varepsilon=200$.} Measured on the first-arrival cusp: $\Psi=0.0521$, $0.0436$, $0.0396$,
+  $0.0359$, $0.0326$ at $\varepsilon=30$, $50$, $70$, $100$, $140$ (and about $0.030$ at $200$), with a local
+  exponent $-\dd\ln\Psi/\dd\ln\varepsilon$ of $0.27$ to $0.35$, below the $1/2$ that convergence of the age integral
+  in the order $\varpi\to0$ first would need.
+\item \emph{The cusp is a kink.} For $\varepsilon\gtrsim100$ the ray equation, the pendulum
+  $\varphi''=-\varepsilon\sin\varphi$ with $\varphi=ps+\theta+\psi$, has its first arrival near $p=2\pi$: the ray
+  stays near the unstable point $\varphi=-\pi$, crosses once as a sine-Gordon kink and stays near $+\pi$. Matching the
+  kink to the ends gives the action as a function of the kink position $x$,
+  \begin{equation}\label{eq:kink}
+    S(x)=S_0-16\sqrt\varepsilon\,e^{-\sqrt\varepsilon/2}\bigl[\delta\cosh(\sqrt\varepsilon x)-t\sinh(\sqrt\varepsilon
+    x)\bigr]+32\sqrt\varepsilon\,e^{-\sqrt\varepsilon}\cosh(2\sqrt\varepsilon x),
+  \end{equation}
+  with $\delta=\pi-p/2$ and $t$ the offset of $\theta$ from the symmetric line. It gives
+  $p_c=2\pi-16e^{-\sqrt\varepsilon/2}$, $\sigma'=\varepsilon^{1/4}$, $\tau'=4\sqrt2\,\varepsilon^{3/8}e^{-\sqrt\varepsilon/4}$
+  and $N_0'=4\varepsilon^{-5/8}e^{\sqrt\varepsilon/4}$, in agreement with the exact rays to $10^{-4}$ at
+  $\varepsilon=140$ and $200$ ($p_c$, $\sigma'$, $\tau'$ and the gap to the third ray) and with the exact bundle to
+  about $6/\varepsilon$. Then $\Psi\to0.030\,\varepsilon^{5/28}e^{-\sqrt\varepsilon/14}$: the local exponent rises
+  through $1/2$ near $\varepsilon\approx450$, and in the order $\varpi\to0$ first the age integral converges, with
+  about half of its weight above $\varepsilon=200$.
+\item \emph{The window.} The normal form of the cusp holds for $p_c-p\ll2\pi-p_c=16e^{-\sqrt\varepsilon/2}$; at fixed
+  $\varpi$ the cusp law therefore ends at an age $\varepsilon_{\max}(\varpi)$ of order $100$ to $200$ for
+  $\varpi=10^{-3}$ to $6\times10^{-5}$, and beyond it the response at fixed $\varpi$ is that of the kink,
+  Eq.~\eqref{eq:kink}, not of its normal form. Which order of limits describes the physical static response is what
+  F6.8i decides.
+\end{itemize}
+If the age integral converges at fixed $\varpi$ as well, an old field has a static response, but its weight comes
+from ages where the exact numerical tools no longer reach and the kink model is the instrument; it must then be
+checked against the exact integral where both work.
 
 \begin{figure}[t]
   \centering
@@ -584,11 +632,10 @@ $c_T\,\Delta(kT)$ of F6.8a, the optical points lie above it and grow faster than
 
 \subsection{What remains}
 
-The static response of old fields in the optical sector, $\varepsilon\gg\pi^2$, from the volumes of intervals
-with several rays (the scaling limit above reduces it to a one-dimensional variational problem); the origin of
-the differences between the sectors beyond the leading order (the age cut or the action); and the field of a
-point mass by Fourier inversion of Eq.~\eqref{eq:gammaABC}. These are the next computations
-(Part~\ref{part:predictions}).
+The static response of old fields in the optical sector (F6.8i: the age integral at fixed $\varpi$ against the order
+$\varpi\to0$ first, with the kink model checked against the exact integral); the origin of the differences between
+the sectors beyond the leading order (the age cut or the action); and the field of a point mass by Fourier inversion
+of Eq.~\eqref{eq:gammaABC}, for the old field (F8.1b). These are the next computations (Part~\ref{part:predictions}).
 
 % =============================================================================
 \section{The static section to first post-Newtonian order}\label{sec:static}
@@ -774,12 +821,21 @@ with $T^{\rm eff}$ carrying $F_\omega$ and $F_\nu$. It is the linearised Einstei
 belongs to the class of non-local quadratic gravity~\cite{Stelle1978}; the form factor and the source are counted
 from intervals, not chosen.
 
-\emph{Second order.} Not computed. In the continuum limit the mean BD action tends to the Einstein--Hilbert
-action~\cite{BenincasaDowker2010}, so the local limit should give the full $G_{ab}=8\pi GT_{ab}$ and $\beta=1$. The
-order adds a different expansion parameter: the nonlinearity is controlled by $\varepsilon=b(kT)^2$, not by the
-amplitude $b$ (Sec.~\ref{sec:optical}). For the young field of Eq.~\eqref{eq:fieldeq}, $\varepsilon=16b$,
+\emph{Second order.} The cubic static part of the expected BD action along the exponential metric
+$\dd s^2=-e^{2L}\dd t^2+e^{-2L}\dd\vec x^2$ of Sec.~\ref{sec:static} fixes $\beta$. At the age $n=kT=4$ of
+Eq.~\eqref{eq:fieldeq} it was computed for $k\ell_k=0.045$ to $0.12$ ($T=89$ to $33$) and fitted as
+$\kappa_3=\kappa_{30}-k^2(d_1\ln\tfrac1k+d_0)$, with $\beta_0=1-\kappa_{30}/8$:
+\begin{equation}
+  \beta_0=1.00006
+\end{equation}
+($0.99993$ without the longest wavelength; F6.12, \verdict{passed}, criterion $|\beta_0-1|\le0.01$). With
+$\gamma=1$ (F6.8g) the order reproduces both post-Newtonian parameters of general relativity in the young-field
+local limit, with nothing from general relativity put in. At finite $k\ell_k$ the cubic vertex has its own
+collinear form factor, $0.985$ at $k\ell_k=0.045$ to $0.919$ at $0.12$; this is not the $\beta$ of a point mass at
+that scale. The order adds a different expansion parameter: the nonlinearity is controlled by
+$\varepsilon=b(kT)^2$, not by the amplitude $b$ (Sec.~\ref{sec:optical}). For the young field, $\varepsilon=16b$,
 negligible for weak fields; for old fields it grows with the age, so the age problem and the nonlinear problem are
-one problem. The next computation is the cubic order at fixed $n$, which gives $\beta$.
+one problem, and the $\beta$ of an old field is open.
 
 \begin{center}
 \begin{tabular}{p{0.47\textwidth}p{0.45\textwidth}}
@@ -789,8 +845,8 @@ Part of the field equation & Status \\
 linear, static, young field, $k\ell_k\to0$ & Einstein, $\gamma=1$ (F6.8a, b2, c2, g; F6.10a, b) \\
 linear, static, young field, finite $k\ell_k$ & $F_0$ and the source form factors measured; $\Phi$, $\gamma(k)$ and the wall computed \\
 linear, time-dependent and tensor sectors & not measured \\
-second order ($\beta$) & not computed \\
-old fields & open: the age growth $(kT)^5$ (F6.8e3), no saturation at finite amplitude (F6.8f) \\
+second order ($\beta$), young field, $k\ell_k\to0$ & $\beta_0=1.00006$ (F6.12) \\
+old fields & open: the age growth $(kT)^5$ (F6.8e3), no saturation at finite amplitude (F6.8f), the cusp term $\varpi^{11/7}$ on $\pi^2<\varepsilon<4\pi^2$ (F6.8j); the static limit (F6.8i, development) \\
 entropic correction to the stiffness & not measured \\
 the value of $G$ & not derived \\
 \bottomrule
