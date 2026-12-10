@@ -89,3 +89,44 @@ statement that sharpens it: for any astrophysical age, a weak static field is ol
 If the old-field response of one mode is E∞ ∝ k^{15/7} b^{−1/2}, it is not analytic at b = 0, and the static field of a
 weak source is not linear in its mass. Whether this holds for the field of a point mass (a superposition of modes with
 b(k) ~ 2GMk/c², each with its own ε(k)) is the question F8.1b has to answer first.
+
+## 6. Rays in the field of a point mass: a lens, not a pendulum (10 Dec 2026; reasoning, not computed)
+
+**The plane wave.** In the optical sector the first arrival between the ends of a long interval (length ~ T) bends in
+the static plane wave f = b cos kz. A ray that stays in phase with the wave (p ≈ 2π) feels the same sign of the force
+along its whole length; that resonance gives the pendulum ψ'' = −ε sin(ps + θ + ψ) with ε = b(kT)². The caustics of
+F6.8j (cusps of the first arrival, π² < ε < 4π²) and the kink of f68i_dev §13 are those of this periodic lens.
+
+**A point mass is a single lens.** A ray passes the mass once, is deflected by α = 2R_s/r_⊥ (R_s = 2GM/c²) and then
+runs straight. For an interval of length L the lens is strong (several rays between its ends) when the straight line
+passes within the Einstein radius R_E = √(2R_sL) of the mass (for a lens half way). For the Sun:
+
+| L | R_E | lens strength R_sL/r² at r = 1 AU | plane-wave ε = (R_s/r)(L/r)² at 1 AU |
+|---|---|---|---|
+| age of the Sun, 4.35e25 m | 3 390 AU | 5.7e6 | 1.7e21 |
+| cosmological, 1.31e26 m | 5 870 AU | 1.7e7 | 1.5e22 |
+
+- **The Sun's field is also old for a point lens** (strength ≫ 1 at 1 AU), but by a factor of ~1e15 less than the
+  plane-wave ε suggests: the plane wave of wavenumber 1/r adds its deflections coherently over the whole length, a
+  point mass deflects once.
+- **The caustics are of another kind.** A point lens has a degenerate caustic: the whole Einstein ring maps onto the
+  axis behind the lens (a point caustic of an axially symmetric lens), not the fold and cusp lines of the pendulum.
+  A non-spherical source perturbs it into a small astroid with four cusps, of size set by the asphericity. The
+  exponent 11/7 belongs to the cusp of the pendulum's normal form; the age term of a point mass will carry the
+  exponents of its own caustics.
+- **Hence the estimate of section 2 does not transfer.** It applied the plane-wave cusp term, with its γ^{−10/7} and
+  b^{−5/2}, to the Sun's field mode by mode. The red flag stands for an old plane wave; for a point mass it has to be
+  recomputed with the lens map of a point mass.
+
+**What F8.1b has to compute (proposal).** The age term of the expected action for the field of a static point mass
+directly, not by Fourier modes: the expected action of the intervals of length up to T, with the first arrivals given
+by the lens map of the mass (in the weak-field optical metric), as a function of M and T. Its non-analytic part comes
+from the intervals whose straight line passes within R_E. Steps:
+1. the needle (the volume of nearly maximal intervals) for one interval as a function of the impact parameter, with
+   the point lens (two images inside R_E, one outside; the ring on the axis);
+2. the BD moments: which orders in the needle variable survive (as for the plane wave, μ₀ = μ₁ = μ₂ = 0);
+3. the integral over the intervals (impact parameter, position of the lens along the interval, length up to T);
+4. the dependence on M: is the age term analytic in M (a correction to the Newtonian field that is linear in M), or
+   not; and its size relative to the Newtonian action at r ~ 1 AU.
+Step 1 is a classical lensing problem and may have a closed form; the axial caustic gives its own power of the needle
+variable.
