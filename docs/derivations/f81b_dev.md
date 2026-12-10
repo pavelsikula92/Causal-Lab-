@@ -205,3 +205,38 @@ directions carry the lens, so the generalisation is expected to be
 A(c) ∝ c^{−2} ∫ds w(s) ∫d²X [c − Φ(s, X)]₊ with Φ built from two thin-lens Fermat potentials (x → z and z → y, the
 mass on one of the two segments). This form is not yet derived from the BD volume; D2 starts by deriving it and by
 checking it against the plane-wave case (one transverse direction flat must give back (c − Φ)^{3/2}).
+
+## 9. D2, first part: the needle of a point lens (10 Dec 2026; derivation; the numbers are a sketch)
+
+**The volume.** f68f_dev §6: in Brinkmann coordinates (u, v, X) around the ray from x to y, a point w is after x iff
+v ≥ G₁(u, X) and before y iff v ≤ V − G₂(u, X); the volume of the interval is ∫du ∫d²X [V − Φ(u, X)]₊ with
+Φ = G₁ + G₂. For the plane wave one transverse direction is flat (a quadratic a X_⊥²/2 with a = 1/s + 1/(1 − s)),
+and ∫dX_⊥ [c − Φ − aX_⊥²/2]₊ = (4√2/3)(c − Φ)^{3/2}/√a gives the (c − Φ)^{3/2} and the weight √(s(1 − s)) of
+f68i_d2d. For a point lens both transverse directions carry the lens, so
+
+    A(c) = (6/π) c^{−2} ∫₀¹ ds ∫d²X [c − Φ(s, X)]₊,     flat: Φ = |X|²/(2s(1 − s)) → A = 1,
+
+with Φ(s, X) = T(x → z) + T(z → y) − T(x → y) in units of R_s (z = (s, X); T the excess optical length; the segment
+that contains the mass is lensed, its first arrival is the global minimum over the point W where it crosses the plane
+of the mass; F of §8 is the case z in that plane). The check of decision 71 "plane wave": with one direction flat this
+reduces to the (c − Φ)^{3/2} form.
+
+**The point caustic gives a ring needle (sketch).** At exact alignment (Y = 0) the minimum of Φ is not a point but the
+whole family of ring rays: at each s a circle of radius ρ_r(s) (ρ_r = X_E s/s_l before the mass, X_E (1 − s)/(1 − s_l)
+after it), with Φ quadratic only across the circle. Then ∫d²X[c − Φ]₊ ≈ 2πρ_r (4/3)c^{3/2}/√a_ρ, and
+**A(c) ∝ c^{−1/2} at exact alignment** (for the plane-wave cusp: c^{−1/4}). Off the axis (|Y| > 0) the two images
+differ in Φ by about 2√2 X_E |Y| (D1: ΔF = 0.0283 at |Y| = 0.01, s_l = 0.5), so the ring needle holds for c ≫ |Y| and
+two separate images for c ≪ |Y|. Integrating over the pairs (d²Y) then gives a non-analytic part of order
+c^{−1/2} · c² = c^{3/2} in the pair-integrated needle.
+
+**Why this matters (sketch, not checked).** In physical units Φ is measured in R_s and the pair offsets in
+l_E² = R_s L, so a c^{3/2} term carries R_s L (c_phys/R_s)^{3/2} ∝ M^{−1/2}: not analytic in the mass, as the plane wave
+gave b^{−1/2}. It holds where c_phys ≪ R_s (the needle narrower than the lens structure), which for any real mass and
+ℓ_k near the Planck length is always the case. Whether the BD moments remove it is exactly the question of D2; a
+half-integer power is not removed by μ₀ = μ₁ = μ₂ = 0 in general.
+
+**Next (D2, numerical, cheap).** Φ(s, X) for the point lens has closed forms: for a segment with ends P (distance d₁
+before the mass) and Q (d₂ after), the stationary crossing points lie on the line of u = P/d₁ + Q/d₂ at
+|W| = (|u| ± √(|u|² + 8D))/(2D), D = 1/d₁ + 1/d₂ (both signs; the first arrival is the smaller excess). So A(c, Y)
+can be computed on (s, X) grids directly: first the c^{−1/2} at Y = 0 and the crossover at c ~ |Y|, then the
+pair-integrated needle and its small-c powers, before any statement about M.
