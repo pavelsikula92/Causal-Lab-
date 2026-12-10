@@ -1229,8 +1229,9 @@ insensitive to the layout. **That claim was wrong (§17)**. Smoke ε 50, row 0: 
 
 ## 17. The coarse layout cannot give Q; the window seen phase by phase (10 Dec 2026; development, decides nothing)
 
-**The layout.** The patch sum cancels strongly: single phases carry J ~ 1e-2, the total is Q ~ 1e-9. The normal form
-alone, summed on the layouts, gives Q_nf/prediction = 6.909 (ns 2, nt 3), 1.127 (2, 4) and 0.991 (3, 6, the F6.8j
+**The layout.** Q is small mostly through the area element (the Jacobian of the patch ~ γ^{10/7}), not through a
+cancellation of the J values; but J changes sign across the patch (along the fold line and between the rows on either
+side of the cusp), and coarse Gauss nodes misplace these structures. The normal form alone, summed on the layouts, gives Q_nf/prediction = 6.909 (ns 2, nt 3), 1.127 (2, 4) and 0.991 (3, 6, the F6.8j
 layout) at ε 200, the same at ε 140 and 50. The exact Q and Q_nf leave different residues of the cancellation, so
 Q/Q_nf on a coarse layout means nothing: at ε 200, γ 1e-3 it came out −20.1. Only the F6.8j layout (3, 6) gives Q.
 The claim of §16 that the ratio is insensitive to the layout is withdrawn; it had not been checked.
@@ -1260,3 +1261,11 @@ J/J_nf over the phases of each row (phases with |J_nf| below 1e-6 of the row max
 - **D8**: J from the kink model, Eq. (S(x)) of §13 with Gaussian transverse modes, for every phase of the full
   layout; checked phase by phase against these exact J values (about 800 at ε 200 alone); then Q(γ, ε) from the
   model on the F6.8j layout.
+
+**Cost, and a cheaper family that does not work.** On Claude's workspace one exact phase at ε 200 (dense, split) costs
+52 … 72 s; on the author's PC the v2 run took 230 … 345 s per phase with 10 workers, five times more. A likely cause
+is that every worker's numpy uses several BLAS threads (oversubscription); the next run sets OMP_NUM_THREADS,
+MKL_NUM_THREADS and OPENBLAS_NUM_THREADS to 1. Fewer uniform rays (1001 or 4001 plus the dense clusters) are not
+safe: at ε 200, row 0, τ 3.15e-2 they give a refusal or J = −1.04e-4 against −5.53e-9 with 64001. At 60 s per
+phase, the F6.8j layout (1470 phases) costs about 2.5 h per (ε, γ) on 10 workers: Q at fixed γ with the exact
+needle is feasible on ε ≤ 200 after all. D8 (the kink model) is then needed only beyond ε 200, for the tail.
