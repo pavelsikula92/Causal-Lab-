@@ -1717,3 +1717,30 @@ response does not exist. The fixed-γ form (ii) is accepted, under five conditio
    hypothesis must keep the classical structural relations and pass the checks the quantum section has set up.
 4. H1–H5 stay in the register of hypotheses. L_* near the proton radius is a numerical coincidence within a factor 2;
    it must not become an input of F8.1b nor a reason for a later change of F6.8i.
+
+## 71. F8.1b: a point mass needs its own caustic, and three development steps with frozen checks (10 Dec, 08:43)
+
+**What led here.** docs/derivations/f81b_dev.md (10 Dec) estimated the plane-wave cusp term for the Sun's field at
+~1e57 of the Newtonian stiffness (a red flag), and then argued that a point mass is a single lens, not a pendulum,
+so the plane-wave estimate does not transfer.
+
+**The author (10 Dec, 08:43):**
+1. A point lens has no ordinary cusp caustic (Einstein ring as critical curve, a point caustic at exact alignment).
+   11/7 must not be carried over to a point mass, nor may the new contribution be assumed harmless: the local normal
+   form of the point caustic in the geometry of F8.1b, with the BD kernel, has to be found first.
+2. The Einstein radius depends on D_eff = D_l D_ls/D_s; using a length from T is a separate geometric assumption and
+   must be stated. A "lens strength" must be a defined quantity (bending angle, deformation of the map, magnification,
+   or something new defined through BD intervals); these are not interchangeable. (Claude: the first estimate used
+   R_E = √(2R_sL); with the lens half way R_E = √(R_sL/2); corrected.)
+3. The lens map is not the BD needle: it says nothing about the transverse width of an interval, its inner elements
+   or which moments survive; "the ray bends once and runs straight" does not show that the age term stops
+   accumulating.
+- **Plan:** D1 geometry of a point source (bundle of rays, Jacobi matrix and determinant, exact alignment kept apart,
+  rays from the effective geometry of the causal theory, the thin-lens equation only as a check; the Sun's interior
+  profile or an explicit exclusion below its radius); D2 the BD interval and the survival of the moments, no exponent
+  assumed; D3 mass scaling (ΔΦ ∝ M away from the caustic first; lim_{M→0}∫ against ∫lim_{M→0}), then the integral and
+  the comparison at 1 AU.
+- **Checks frozen before the computation:** M = 0; plane wave (F6.8j in the same convention); point lens off the axis;
+  exact alignment (ring and point caustic); change of M (linearity off and near the caustic); change of γ (first
+  surviving BD term); larger region (convergence of the integral).
+- Recorded in f81b_dev §7.

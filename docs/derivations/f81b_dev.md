@@ -97,18 +97,22 @@ the static plane wave f = b cos kz. A ray that stays in phase with the wave (p �
 along its whole length; that resonance gives the pendulum ψ'' = −ε sin(ps + θ + ψ) with ε = b(kT)². The caustics of
 F6.8j (cusps of the first arrival, π² < ε < 4π²) and the kink of f68i_dev §13 are those of this periodic lens.
 
-**A point mass is a single lens.** A ray passes the mass once, is deflected by α = 2R_s/r_⊥ (R_s = 2GM/c²) and then
-runs straight. For an interval of length L the lens is strong (several rays between its ends) when the straight line
-passes within the Einstein radius R_E = √(2R_sL) of the mass (for a lens half way). For the Sun:
+**A point mass is a single lens.** A ray passes the mass once, is deflected by α = 2R_s/r_⊥ (R_s = 2GM/c²; 8.1e-3
+arcsec at r_⊥ = 1 AU for the Sun) and then runs straight. The thin-lens Einstein angle is θ_E² = 2R_s D_ls/(D_l D_s);
+its radius in the lens plane is R_E² = 2R_s D_eff, D_eff = D_l D_ls/D_s. **Assumption of this estimate:** the interval
+of length L has its ends at distance L/2 on either side of the lens, so D_eff = L/4 and R_E = √(R_s L/2). (Corrected
+10 Dec: the first version had √(2R_sL), a factor 2 too large.) The ratio (R_E/r)² is used below only as a measure of
+how far inside the Einstein radius a line at distance r passes; it is not a bending angle, a magnification or a
+deformation of the lens map.
 
-| L | R_E | lens strength R_sL/r² at r = 1 AU | plane-wave ε = (R_s/r)(L/r)² at 1 AU |
+| L | R_E (lens half way) | (R_E/r)² at r = 1 AU | plane-wave ε = (R_s/r)(L/r)² at 1 AU |
 |---|---|---|---|
-| age of the Sun, 4.35e25 m | 3 390 AU | 5.7e6 | 1.7e21 |
-| cosmological, 1.31e26 m | 5 870 AU | 1.7e7 | 1.5e22 |
+| age of the Sun, 4.35e25 m | 1 690 AU | 2.9e6 | 1.7e21 |
+| cosmological, 1.31e26 m | 2 940 AU | 8.6e6 | 1.5e22 |
 
-- **The Sun's field is also old for a point lens** (strength ≫ 1 at 1 AU), but by a factor of ~1e15 less than the
-  plane-wave ε suggests: the plane wave of wavenumber 1/r adds its deflections coherently over the whole length, a
-  point mass deflects once.
+- **The Sun's field is also old for a point lens** (lines at 1 AU pass deep inside R_E for intervals of astronomical
+  length), but the plane wave of wavenumber 1/r adds its deflections coherently over the whole length, a point mass
+  deflects once: the two measures differ by ~1e15 and are not the same quantity.
 - **The caustics are of another kind.** A point lens has a degenerate caustic: the whole Einstein ring maps onto the
   axis behind the lens (a point caustic of an axially symmetric lens), not the fold and cusp lines of the pendulum.
   A non-spherical source perturbs it into a small astroid with four cusps, of size set by the asphericity. The
@@ -118,7 +122,43 @@ passes within the Einstein radius R_E = √(2R_sL) of the mass (for a lens half 
   b^{−5/2}, to the Sun's field mode by mode. The red flag stands for an old plane wave; for a point mass it has to be
   recomputed with the lens map of a point mass.
 
-**What F8.1b has to compute (proposal).** The age term of the expected action for the field of a static point mass
+**Not yet the BD needle.** The lens map relates source and image positions. It says nothing by itself about the
+transverse width of a causal interval, the count of its inner elements, or which BD moments survive; that is the
+actual problem of F8.1b. Nor does "the ray bends once and runs straight" show that the age term stops accumulating
+(the author, 10 Dec). And the caustic of a point lens has its own degeneracy: its local normal form in the geometry of
+F8.1b, with the BD kernel, has to be found; neither 11/7 nor a "safer" exponent may be assumed.
+
+## 7. The plan for F8.1b development (the author, 10 Dec 2026; decision 71)
+
+Three development steps, each with its own checks:
+- **D1, geometry of a point source.** Fixed geometry: M, the position and profile of the source (the Sun is not a
+  point: for impact parameters below its radius the interior profile, or those lines are excluded explicitly); the
+  ends of the interval, T, the impact parameter and the offset from exact alignment; a bundle of neighbouring null
+  rays, not one central ray. Output: the ray map, its Jacobi matrix and determinant (where the bundle focuses, where
+  caustics form). Exact alignment is a degenerate special case and is kept apart. The rays come from the effective
+  geometry of the causal theory (the static section of the order), not from general relativity put in; the
+  thin-lens equation serves only as a check of the algorithm.
+- **D2, the BD interval and the survival of the moments.** For several impact parameters and offsets: the transverse
+  structure of the intervals, the BD layers and their contributions, whether μ₀, μ₁, μ₂ still cancel, the first
+  non-vanishing term and its exponent in the discreteness scale. No exponent is assumed.
+- **D3, mass scaling and the integral.** First, at non-zero impact parameter and away from the caustic, whether
+  ΔΦ(M, b) ∝ M for weak sources; then the limit towards the axis and the caustic part separately; lim_{M→0} ∫ db K
+  and ∫ db lim_{M→0} K need not agree. Only then the integral over all relevant intervals and the comparison with the
+  Newtonian response at 1 AU.
+
+**Checks, frozen before the computation:**
+
+| check | what it must show |
+|---|---|
+| M = 0 | the flat order and a zero contribution |
+| plane wave | the known F6.8j result in the same convention |
+| point lens off the axis | the right weak bending and a finite Jacobi map |
+| exact alignment | the ring critical curve and the point caustic of the lensing benchmark |
+| change of M | linearity in the mass away from the caustic and near it |
+| change of γ | the first surviving BD term, without the exponent of the plane wave |
+| larger region | convergence of the integral, not only stability of the local contribution |
+
+**Earlier proposal (superseded by section 7).** The age term of the expected action for the field of a static point mass
 directly, not by Fourier modes: the expected action of the intervals of length up to T, with the first arrivals given
 by the lens map of the mass (in the weak-field optical metric), as a function of M and T. Its non-analytic part comes
 from the intervals whose straight line passes within R_E. Steps:
