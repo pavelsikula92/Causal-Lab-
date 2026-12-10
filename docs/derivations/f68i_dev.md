@@ -1224,5 +1224,39 @@ against −2.25950325e-2 / −1.81287944e-2 of the old needle (largest |ΔJ| 6e-
 1.2e-9. v2 reproduces the control.
 
 **Layout.** f68i_d7 takes --ns and --nt (Gauss points per σ and τ segment; F6.8j: 3 and 6, 1470 phases at
-ε 140). For the development map ns 2, nt 3 (489 phases): Q and Q_nf are summed on the same nodes, so their ratio
-is much less sensitive to the layout than Q itself. Smoke ε 50, row 0: 30 phases, 834 s on one core.
+ε 140). For the development map ns 2, nt 3 (489 phases) was chosen on the claim that Q/Q_nf on the same nodes is
+insensitive to the layout. **That claim was wrong (§17)**. Smoke ε 50, row 0: 30 phases, 834 s on one core.
+
+## 17. The coarse layout cannot give Q; the window seen phase by phase (10 Dec 2026; development, decides nothing)
+
+**The layout.** The patch sum cancels strongly: single phases carry J ~ 1e-2, the total is Q ~ 1e-9. The normal form
+alone, summed on the layouts, gives Q_nf/prediction = 6.909 (ns 2, nt 3), 1.127 (2, 4) and 0.991 (3, 6, the F6.8j
+layout) at ε 200, the same at ε 140 and 50. The exact Q and Q_nf leave different residues of the cancellation, so
+Q/Q_nf on a coarse layout means nothing: at ε 200, γ 1e-3 it came out −20.1. Only the F6.8j layout (3, 6) gives Q.
+The claim of §16 that the ratio is insensitive to the layout is withdrawn; it had not been checked.
+
+**What the run does give: J against J_nf phase by phase.** The second PC run (v2, ns 2, nt 3, started 9 Dec ~17:00)
+had ε 200 complete at γ 1e-3 and 13 of 20 rows at 2.5e-4 on 10 Dec 06:50 (6000–9000 s per row). Median of
+J/J_nf over the phases of each row (phases with |J_nf| below 1e-6 of the row maximum left out):
+
+| Δ = p_c − p | +0.048 | +0.029 | +0.015 | +0.0071 | +0.0026 | +0.0007 | −0.0007 | −0.0026 | −0.0071 | −0.015 | −0.029 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| γ 1e-3 | 2.59 | 1.69 | 1.22 | 1.029 | 1.034 | 1.065 | 1.090 | 1.140 | 1.33 | 1.85 | 1.01 |
+| Δ (γ 2.5e-4 rows) | +0.022 | +0.013 | +0.0066 | +0.0032 | +0.0012 | +0.0003 | −0.0003 | −0.0012 | −0.0020 | | |
+| γ 2.5e-4 | 1.57 | 1.26 | 1.063 | 0.963 | 0.981 | 1.018 | 1.039 | 1.052 | 1.093 | | |
+
+(Single phases spread much more, up to factors of 10 … 6000 at the edge of the patch, where J_nf is tiny.)
+- At ε 200 the normal form misses the exact J by 3 … 9 % even at the centre of the patch for γ 1e-3, and by
+  2 … 4 % for 2.5e-4; at the edges of the patch by tens of per cent. **The cusp law at fixed γ does not hold at
+  ε 200 for γ ≥ 2.5e-4**, as §13 estimated (ε_max ≈ 125 at γ 1e-3).
+- The guide checks of v2 stayed at ≤ 1.7e-4 and min Φ = 0: the exact J is trustworthy; the disagreement is physical
+  (the kink beyond its normal form), not numerical.
+
+**Plan.**
+- The run continues to give the same phase-by-phase map at ε 140, 100, 70, 50 and γ 6.25e-5 at ε 200: where, for
+  each γ, J/J_nf → 1. That is the window, measured.
+- Q at fixed γ beyond the window needs the F6.8j layout, and the exact needle at ε ≥ 140 costs 100 … 300 s per
+  phase: about 1.3e6 s for one (ε 200, γ) with 1470 phases. Not feasible on that scale.
+- **D8**: J from the kink model, Eq. (S(x)) of §13 with Gaussian transverse modes, for every phase of the full
+  layout; checked phase by phase against these exact J values (about 800 at ε 200 alone); then Q(γ, ε) from the
+  model on the F6.8j layout.
