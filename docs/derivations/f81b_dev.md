@@ -69,3 +69,23 @@ fails for old fields.** This is not a result: no step of the chain was computed 
 - If the chain survives these checks, the theory as it stands predicts a non-Newtonian far field for every old,
   weak field, and the solar system falsifies it. That would be a result of the first importance and would have to be
   stated as such.
+
+## 5. First checks of section 3 (10 Dec 2026)
+
+**Item 1 (normalisation), checked on the definitions.** Per direction the smooth part is
+(T/(2l₂)) 4μ₃ (k²/l₂)³ ⟨ŝ₄A₀⁻²⟩ = (T/(2l₂)) 16γ³ ⟨…⟩ (f68f_dev §7, μ₃ = ½, (k²/l₂)³ = 8γ³), and the cusp part is
+(T/(2l₂)) ∫dp ∫dθ/(2π) J = (T/(2l₂)) C Ψ (2π)⁻¹ γ^{11/7} with the same J = ∫ds g₀(s²A(γs)) (F6.8j, f68i_d2d). Both
+carry the same prefactor and the same direction measure, so the relative factor (C/(32π)) γ^{−10/7} stands. What is
+not checked is the k-dependence of c₅ (measured at one kℓ_k); it does not touch the γ^{−10/7} ratio of the cusp part to
+the smooth part, which is what makes the estimate large.
+
+**Item 3 (the age).** The paper takes T as a cosmological age (abstract: "a cosmological age and a non-locality scale
+at the level of existing bounds … tens of micrometres"). The estimate of section 2 uses the age of the Sun; a
+cosmological T only increases ε.
+
+**Item 2 (plane wave against point mass) is therefore the main open point**, with the convergence (F6.8i). The
+statement that sharpens it: for any astrophysical age, a weak static field is old, ε = b(kT)² ≫ 1 (b ~ 1e-8, kT ~
+1e14 at 1 AU). The linear (young-field) regime, where γ = β = 1 were derived, does not describe any real static field.
+If the old-field response of one mode is E∞ ∝ k^{15/7} b^{−1/2}, it is not analytic at b = 0, and the static field of a
+weak source is not linear in its mass. Whether this holds for the field of a point mass (a superposition of modes with
+b(k) ~ 2GMk/c², each with its own ε(k)) is the question F8.1b has to answer first.
