@@ -240,3 +240,27 @@ before the mass) and Q (d₂ after), the stationary crossing points lie on the l
 |W| = (|u| ± √(|u|² + 8D))/(2D), D = 1/d₁ + 1/d₂ (both signs; the first arrival is the smaller excess). So A(c, Y)
 can be computed on (s, X) grids directly: first the c^{−1/2} at Y = 0 and the crossover at c ~ |Y|, then the
 pair-integrated needle and its small-c powers, before any statement about M.
+
+## 10. D2a: the needle of a point lens, computed (10 Dec 2026; diag/f81b_d2.py; record diag/out/f81b_d2a_20261210.txt)
+
+A(c, Y) for s_l = 0.5 (24 Gauss points in s, polar grid 3000 × 720 about the axis):
+
+| \|Y\| | c = 0.1 | 0.03 | 0.01 | 0.003 | 0.001 | d ln A/d ln c, last three |
+|---|---|---|---|---|---|---|
+| M = 0 | 1.00000 | 1.00000 | 1.00000 | 1.00000 | 1.00008 | (flat check) |
+| 0 (aligned) | 9.633 | 17.56 | 30.41 | 55.51 | 96.13 | −0.500, −0.500, −0.500 |
+| 1e-3 | 9.430 | 16.34 | 24.32 | 24.68 | 22.16 | −0.36, −0.01, +0.10 |
+| 1e-2 | 7.708 | 7.840 | 7.053 | 6.895 | 6.854 | +0.10, +0.02, +0.005 |
+| 1e-1 | 2.370 | 2.326 | 2.315 | 2.311 | 2.310 | ≈ 0 |
+| 1 | 1.108 | 1.107 | 1.107 | 1.107 | 1.107 | 0 |
+
+- **At exact alignment A ∝ c^{−1/2}** (local exponent −0.500 over two decades): the ring needle of §9, confirmed. The
+  plane-wave cusp has c^{−1/4}.
+- **Off the axis** A tends to a finite value as c → 0, reached once c is well below |Y|: the crossover at c ~ |Y| of
+  §9. The limit grows towards the axis roughly as |Y|^{−1/2} (6.85 at 1e-2, 2.31 at 1e-1: exponent −0.47).
+- So A(c, Y) ≈ c^{−1/2} h(|Y|/c) with h(0) finite and h(x) ~ x^{−1/2} for large x. Integrated over the pairs (d²Y),
+  the part of h beyond its large-x tail gives a term **∝ c^{3/2}**, not analytic in c (the tail itself gives terms
+  analytic in c with coefficients that become non-integrable at small |Y|).
+- Not yet done: other s_l; the s-structure (which slices carry the c^{−1/2}); the map from c to the BD variable and the
+  survival of this c^{3/2} under the BD moments; and the units, where §9 suggests M^{−1/2}. These decide whether the
+  point lens adds a non-analytic age term, and how large it is.
