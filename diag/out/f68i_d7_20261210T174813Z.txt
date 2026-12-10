@@ -1,0 +1,6 @@
+F6.8i-dev D7: the cusp patch at fixed gamma with the exact needle (development, decides nothing; f68i_dev section 12)
+code md5 {'diag/f68i_d7.py': 'fe969fa1cd545bb0184d63e239f48c45', 'diag/f68i_d6.py': 'b83e64eca1fc6fa81081ddc04e5d04e4', 'diag/f68i_d2d.py': '32ccc4d4dd77e27c1bfcbd310b330c23', 'diag/f68f_1b_exact.py': '691e97f189ca2c44b4172962c502b700', 'diag/f68i_d2b_nf.py': 'a3f3f5131c6c3c9788d35b636362a565'}
+layout ns 3, nt 6
+
+eps 100 gamma 0.001: Q -9.693605e-10  pred -9.754733e-10  Q/Q_nf 1.000259  R 0.99373  R_nf 0.99348  core -9.6704e-10  tails p 4.40 / 2.84  guides [0.0]  max rays 3  min Phi 0.0e+00  nv 32001  guide check 2.0e-04
+total 6861 s

@@ -1269,3 +1269,20 @@ MKL_NUM_THREADS and OPENBLAS_NUM_THREADS to 1. Fewer uniform rays (1001 or 4001 
 safe: at ε 200, row 0, τ 3.15e-2 they give a refusal or J = −1.04e-4 against −5.53e-9 with 64001. At 60 s per
 phase, the F6.8j layout (1470 phases) costs about 2.5 h per (ε, γ) on 10 workers: Q at fixed γ with the exact
 needle is feasible on ε ≤ 200 after all. D8 (the kink model) is then needed only beyond ε 200, for the tail.
+
+## 18. First full-layout D7 value: ε 100, γ 1e-3 (10 Dec 2026; development, decides nothing)
+
+Run on Claude's workspace, D7 v2 (dense + split needle everywhere), F6.8j layout ns 3, nt 6 (30 rows), 2 workers,
+BLAS threads 1, nv 32001, resumed from the cache over four 2 h slots. Record diag/out/f68i_d7_20261210T174813Z.txt.
+
+| ε | γ | Q (exact) | Q_nf | pred (cusp law, D5 Ψ) | Q/Q_nf | R = Q/pred |
+|---|---|---|---|---|---|---|
+| 100 | 1e-3 | −9.693605e-10 | −9.6911e-10 | −9.754733e-10 | 1.000259 | 0.99373 |
+
+Instrument: guide 0 everywhere, at most 3 rays per phase, guide cross-check 2.0e-4 on the max-|J| phase of every row.
+
+Reading (not a verdict): at ε 100 and γ 1e-3 the exact Q agrees with the near-field (cusp) quadrature on the same
+layout to 2.6e-4, and with the cusp law using the D5 constants to 0.6 %. The 0.6 % is mostly the layout's own NF
+quadrature error (R_nf 0.99348), not a departure of the needle. So ε 100 is inside the window at γ 1e-3, consistent
+with the phase-by-phase map of §17. The values needed for the F6.8i form (decision 70) at ε 140 and 200 are on the
+author's PC run; nothing is concluded before those and the author's review.
