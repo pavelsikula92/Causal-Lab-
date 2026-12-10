@@ -1,0 +1,36 @@
+F8.1b-dev D1: the rays of a point lens between the ends of a long interval (development, decides nothing)
+
+s_l = 0.5: X_E = 0.707107 (R_E / sqrt(R_s L))
+  M = 0: one ray X = [0.15, 0.0], |grad F| 0.0e+00, det A 1.000000000000 (must be 1)
+  |Y|  3.0e+00  X +1.78077641  |X|/X_E 2.518398  F +3.50357188  |grad| 0.0e+00  mu +1.025494e+00  thin-lens +1.025494e+00  ratio-1 -2.2e-16
+  |Y|  3.0e+00  X -0.28077641  |X|/X_E 0.397078  F +13.38272249  |grad| 8.9e-16  mu -2.549385e-02  thin-lens -2.549385e-02  ratio-1 +2.2e-16
+  |Y|  1.0e+00  X +1.00000000  |X|/X_E 1.414214  F +1.00000000  |grad| 0.0e+00  mu +1.333333e+00  thin-lens +1.333333e+00  ratio-1 +0.0e+00
+  |Y|  1.0e+00  X -0.50000000  |X|/X_E 0.707107  F +3.88629436  |grad| 0.0e+00  mu -3.333333e-01  thin-lens -3.333333e-01  ratio-1 +0.0e+00
+  |Y|  3.0e-01  X +0.78607313  |X|/X_E 1.111675  F +1.33558895  |grad| 0.0e+00  mu +2.896612e+00  thin-lens +2.896612e+00  ratio-1 -4.4e-16
+  |Y|  3.0e-01  X -0.63607313  |X|/X_E 0.899543  F +2.18570541  |grad| 4.4e-16  mu -1.896612e+00  thin-lens -1.896612e+00  ratio-1 +1.1e-15
+  |Y|  1.0e-01  X +0.73254858  |X|/X_E 1.035980  F +1.55919637  |grad| 8.9e-16  mu +7.584319e+00  thin-lens +7.584319e+00  ratio-1 -5.6e-16
+  |Y|  1.0e-01  X -0.68254858  |X|/X_E 0.965269  F +1.84209799  |grad| 0.0e+00  mu -6.584319e+00  thin-lens -6.584319e+00  ratio-1 +5.8e-15
+  |Y|  1.0e-02  X +0.70961120  |X|/X_E 1.003542  F +1.67908002  |grad| 4.4e-16  mu +7.121200e+01  thin-lens +7.121200e+01  ratio-1 -2.0e-14
+  |Y|  1.0e-02  X -0.70461120  |X|/X_E 0.996471  F +1.70736435  |grad| 4.4e-16  mu -7.021200e+01  thin-lens -7.021200e+01  ratio-1 -1.2e-14
+  |Y|  1.0e-04  X +0.70713178  |X|/X_E 1.000035  F +1.69300577  |grad| 4.4e-16  mu +7.071568e+03  thin-lens +7.071568e+03  ratio-1 -1.7e-12
+  |Y|  1.0e-04  X -0.70708178  |X|/X_E 0.999965  F +1.69328861  |grad| 0.0e+00  mu -7.070568e+03  thin-lens -7.070568e+03  ratio-1 -7.2e-13
+  Y = 0: ring |X| = X_E, max |grad F| 5.0e-16, det A on the ring 4.4e-16 (critical curve), F constant on the ring to 0.0e+00
+
+s_l = 0.2: X_E = 0.565685 (R_E / sqrt(R_s L))
+  M = 0: one ray X = [0.06, 0.0], |grad F| 0.0e+00, det A 1.000000000000 (must be 1)
+  |Y|  3.0e+00  X +0.94031242  |X|/X_E 1.662253  F +4.98500039  |grad| 4.4e-16  mu +1.150724e+00  thin-lens +1.150724e+00  ratio-1 -3.3e-16
+  |Y|  3.0e+00  X -0.34031242  |X|/X_E 0.601593  F +9.41886817  |grad| 8.9e-16  mu -1.507240e-01  thin-lens -1.507240e-01  ratio-1 +2.2e-16
+  |Y|  1.0e+00  X +0.67445626  |X|/X_E 1.192281  F +1.99116173  |grad| 4.4e-16  mu +1.979660e+00  thin-lens +1.979660e+00  ratio-1 -8.9e-16
+  |Y|  1.0e+00  X -0.47445626  |X|/X_E 0.838728  F +3.41270684  |grad| 8.9e-16  mu -9.796601e-01  thin-lens -9.796601e-01  ratio-1 +8.9e-16
+  |Y|  3.0e-01  X +0.59648036  |X|/X_E 1.054438  F +1.97782785  |grad| 4.4e-16  mu +5.233909e+00  thin-lens +5.233909e+00  ratio-1 -1.9e-15
+  |Y|  3.0e-01  X -0.53648036  |X|/X_E 0.948372  F +2.40229071  |grad| 4.4e-16  mu -4.233909e+00  thin-lens -4.233909e+00  ratio-1 +4.2e-15
+  |Y|  1.0e-01  X +0.57577381  |X|/X_E 1.017834  F +2.07434492  |grad| 4.4e-16  mu +1.464876e+01  thin-lens +1.464876e+01  ratio-1 -1.1e-14
+  |Y|  1.0e-01  X -0.55577381  |X|/X_E 0.982479  F +2.21577364  |grad| 0.0e+00  mu -1.364876e+01  thin-lens -1.364876e+01  ratio-1 +1.5e-14
+  |Y|  1.0e-02  X +0.56668631  |X|/X_E 1.001769  F +2.13241946  |grad| 0.0e+00  mu +1.419220e+02  thin-lens +1.419220e+02  ratio-1 -1.3e-13
+  |Y|  1.0e-02  X -0.56468631  |X|/X_E 0.998234  F +2.14656160  |grad| 0.0e+00  mu -1.409220e+02  thin-lens -1.409220e+02  ratio-1 +6.0e-14
+  |Y|  1.0e-04  X +0.56569543  |X|/X_E 1.000018  F +2.13936358  |grad| 0.0e+00  mu +1.414264e+04  thin-lens +1.414264e+04  ratio-1 -6.3e-12
+  |Y|  1.0e-04  X -0.56567543  |X|/X_E 0.999982  F +2.13950500  |grad| 8.9e-16  mu -1.414164e+04  thin-lens -1.414164e+04  ratio-1 +9.3e-12
+  Y = 0: ring |X| = X_E, max |grad F| 1.1e-15, det A on the ring 1.2e-15 (critical curve), F constant on the ring to 0.0e+00
+
+Shapiro term of n = e^(R_s/r), straight path, ends at +-1e6 R_s: excess(b 1000) - excess(b 10000) = 4.60653473 R_s against 2 ln(b2/b1) = 4.60517019 (relative +3.0e-04; corrections O(R_s/b), O(b^2/z^2))
+checks: all passed

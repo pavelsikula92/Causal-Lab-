@@ -170,3 +170,38 @@ from the intervals whose straight line passes within R_E. Steps:
    not; and its size relative to the Newtonian action at r ~ 1 AU.
 Step 1 is a classical lensing problem and may have a closed form; the axial caustic gives its own power of the needle
 variable.
+
+## 8. D1: the geometry of a point source (10 Dec 2026; diag/f81b_d1.py; record diag/out/f81b_d1_20261210.txt)
+
+**Geometry from the order.** The static section ds² = −e^{2L}dt² + e^{−2L}dx², L = −R_s/(2r) (young field, F6.8g),
+has the null rays of the optical index n = e^{R_s/r}. Its excess optical length along a straight path at impact
+parameter b is 2R_s ln(1/b) + const: checked by quadrature of ∫(e^{R_s/r} − 1)dz between b = 1e3 and 1e4 R_s (ends
+at ±1e6 R_s): 4.60653 R_s against 2 ln 10 = 4.60517 (3e-4, the size of the O(R_s/b) and O(b²/z²) corrections).
+Hence, for b ≫ R_s and an interval long against b, a path from x to y through the point X of the plane of the mass
+has the excess optical length R_s F(X), with (lengths along the interval in units of L, transverse in units of
+l_E = √(R_sL), the mass at s = s_l, y at transverse offset Y)
+
+    F(X) = |X|²/(2s_l) + |Y − X|²/(2(1 − s_l)) − 2 ln|X|.
+
+This is the thin-lens Fermat potential; here it is derived from the static section of the order (with γ = 1 of
+F6.8g), not put in. Corrections O(R_s/b), O(b/L): below 1e-8 for the Sun at 1 AU.
+
+**Checks of decision 71 (all passed):**
+- M = 0: one ray X = s_l Y, det A = 1 (A = s_l(1 − s_l)H, H the Hessian of F).
+- Off the axis (|Y| = 3 … 1e-4, s_l = 0.5 and 0.2): two rays, on the line of Y, at
+  X = [s_l|Y| ± √(s_l²|Y|² + 4X_E²)]/2, X_E² = 2s_l(1 − s_l) (R_E = X_E l_E); |∇F| ≤ 1e-15; the magnification of the
+  bundle 1/det A equals the thin-lens 1/(1 − (X_E/|X|)⁴) to 1e-11 (a check of the algebra, the same formula).
+- Exact alignment (Y = 0): the ring |X| = X_E is stationary (|∇F| ≤ 1e-15), det A = 0 on it (the critical curve),
+  F constant on it: a one-parameter family of rays with equal optical length, the point caustic at Y = 0.
+
+**What D1 does not do.** It gives the rays at the plane of the mass and their bundle there. The BD needle needs the
+excess optical length through any interior point z = (s, X) of the interval, not only through the plane of the mass
+(D2).
+
+**D2, the needle of a point lens: the formulation to be derived and checked.** For the plane wave (f68f_dev §6) the
+nearly maximal points z of an interval are those with Φ(z) = T(x → z) + T(z → y) − T(x → y) small; one transverse
+direction was flat and integrated in closed form, which gave (c − Φ)^{3/2} in A(c). For a point lens both transverse
+directions carry the lens, so the generalisation is expected to be
+A(c) ∝ c^{−2} ∫ds w(s) ∫d²X [c − Φ(s, X)]₊ with Φ built from two thin-lens Fermat potentials (x → z and z → y, the
+mass on one of the two segments). This form is not yet derived from the BD volume; D2 starts by deriving it and by
+checking it against the plane-wave case (one transverse direction flat must give back (c − Φ)^{3/2}).
