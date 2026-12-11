@@ -1286,3 +1286,35 @@ layout to 2.6e-4, and with the cusp law using the D5 constants to 0.6 %. The 0.6
 quadrature error (R_nf 0.99348), not a departure of the needle. So ε 100 is inside the window at γ 1e-3, consistent
 with the phase-by-phase map of §17. The values needed for the F6.8i form (decision 70) at ε 140 and 200 are on the
 author's PC run; nothing is concluded before those and the author's review.
+
+## 19. ε 200, γ 1e-3 on the full layout: the core agrees, the σ tails do not decay (11 Dec 2026; development, decides nothing)
+
+Source: the author's PC run (D7 v2, code md5 fe969fa1, layout ns 3, nt 6, nv 64001), its 30 cached rows for
+(ε 200, γ 1e-3), copied read-only on 11 Dec and summed here with `summarise` / `patch_sum` unchanged. The run continues.
+
+| quantity | exact needle | near-field (cusp) | ratio |
+|---|---|---|---|
+| core, \|σ̂\| ≤ 16 | −7.9633e-10 | −7.9459e-10 | 1.0022 |
+| tail fit σ̂ < 0 | p = 0.33, "tail" +3.27e-10 | p = 4.18, −4.5e-12 | — |
+| tail fit σ̂ > 0 | p = 1.73, −9.4e-11 | p = 3.39, −3.4e-12 | — |
+| printed total | −7.5930e-10 | −7.9584e-10 | 0.9541 |
+
+Instrument: guide 0 everywhere, at most 3 rays, guide cross-check ≤ 1.0e-4; pred (cusp law, rough ε 200 constants)
+−8.0335e-10.
+
+Row integrals, exact / near-field: 1.02 … 1.08 for |σ̂| ≤ 0.9 except the rows near the sign change of the row
+integral (σ̂ −2.3, −1.2); then rising steadily with |σ̂| on both sides: 1.5 at |σ̂| ≈ 3, 1.9 at 3.75 … 7.5,
+2.9 … 3.8 at 9.4 … 10.7, 5.9 / 5.2 at 13 and 14.8 / 8.8 at 15.3. On σ̂ < 0 the exact row integral is nearly flat
+(−3.4e-6 … −4.1e-6) over 10.7 ≤ |σ̂| ≤ 15.3.
+
+Reading (not a verdict):
+- The core of the patch reproduces the cusp quadrature to 0.2 %; the cusp form holds near the cusp at ε 200 and
+  γ 1e-3.
+- Away from it the exact needle carries more than the cusp form, by a factor growing with |σ̂|, and on σ̂ < 0 it does
+  not decay within the patch. A power fit with p = 0.33 < 1 has no finite tail: the printed total 0.954 is an artefact
+  of `patch_sum` applied outside its assumption (p > 1), not a measured Q.
+- So at (ε 200, γ 1e-3) the whole contribution (decision 70, condition 2) is not contained in the cusp patch. Q at this
+  γ is not determined by D7 as it stands. This is the window of §13 (ε_max(1e-3) ≈ 125) seen in the integral.
+- What would determine it: a layout reaching beyond |σ̂| = 16 until the exact row integrals decay (cost: more rows at
+  about 5 h each on the PC), or the kink model D8 checked on these rows. The smaller γ values of the same run are the
+  direct test whether the departure moves outward as γ falls, as the window predicts.

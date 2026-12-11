@@ -1,0 +1,6 @@
+F6.8i-dev D7 eps 200 gamma 1e-3, summed from the author's PC cache (30 rows, code md5 fe969fa1, ns 3 nt 6, nv 64001)
+core ex -7.9633358e-10  core nf -7.9459072e-10  ratio 1.002193
+tails ex: side-1 p 0.3347 tail 3.2685e-10; side+1 p 1.7278 tail -9.4164e-11
+tails nf: side-1 p 4.1838 tail -4.4745e-12; side+1 p 3.3885 tail -3.3549e-12
+printed total ex -7.5930031e-10 nf -7.9583680e-10 (ex tail invalid: p<1)
+guides [0.0] max rays 3 guide check 9.98e-05 pred -8.0335011e-10
