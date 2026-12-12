@@ -1,0 +1,28 @@
+F8.1b-dev D3(b): the weak point lens at order M^2 in closed form (development, decides nothing)
+
+Y 4.0, s_l 1/2: closed form against the gridless needle (Richardson in M from 1e-2, 2e-2)
+c, A2 closed, A2 series a0..a5, A2 numeric:
+   0.01   5.3321032858e-03   5.3321032858e-03   5.3318607823e-03
+   0.10   5.3515723360e-03   5.3515723360e-03   5.3513257053e-03
+   1.00   5.5574775294e-03   5.5574771327e-03   5.5571949181e-03
+   4.00   6.4461227086e-03   6.4438154728e-03   6.4456019633e-03
+
+a_k at Y 4: 5.329952e-03 2.150294e-04 1.168080e-05 7.558635e-07 5.488519e-08 4.323509e-09
+
+scaling: a_3 Y^10 at s_l 1/2 (exact power Y^-10 by construction):
+  Y  2.0  a_3 Y^10 = 0.792580284198
+  Y  4.0  a_3 Y^10 = 0.792580284198
+  Y  8.0  a_3 Y^10 = 0.792580284198
+  closed: 24 int_0^1/2 [32/5 s^5/(1-s)^3 - 128/25 s^6/(1-s)^4] ds = 0.792580284198
+
+s_l dependence of a_3 |Y|^10:
+  s_l 0.10  8.0164525126e+03
+  s_l 0.25  1.1911684446e+02
+  s_l 0.50  7.9258028420e-01
+  s_l 0.75  2.0172542204e-03
+  s_l 0.90  2.2990961272e-06
+
+BD integral against -M^2 a_3 gamma^3 (needle 1 + M^2 sum a_k c^k, k <= 5, Y 4, M^2 -> unit):
+  gamma   1e-02  J2 -7.59521107e-13  -a3 gamma^3 -7.55863461e-13  ratio 1.004839
+  gamma   3e-03  J2 -2.04345862e-14  -a3 gamma^3 -2.04083134e-14  ratio 1.001287
+  gamma   1e-03  J2 -7.53190282e-16  -a3 gamma^3 -7.55863461e-16  ratio 0.996463

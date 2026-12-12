@@ -441,3 +441,49 @@ with the O(M) correction of the next order; no linear part at any c < c₁.
   transverse size over L are not estimated here.
 - Next: the M² term (path bending and the non-harmonic Φ₂), its γ³ coefficient analytically, and with it the
   weak-field end of the pair integral (§12, condition 2).
+
+## 15. D3(b): the weak point lens at order M² in closed form (12 Dec 2026; diag/f81b_d3b.py; development, decides nothing)
+
+**Derivation.** One crossing of the lens plane, D = 1/d₁ + 1/d₂ of the segment that crosses it:
+T = T_free − M ln|W_f|² − 2M²/(D|W_f|²) + O(M³) (the path shift is (2M/D)W_f/|W_f|²). Hence
+Φ₂ = −2/(D_seg|W|²) + 2/(D_xy w₀²). To second order the slice volume is V₀ − M²∫_disc Φ₂ + (M²/2)∮δ(c − Φ₀)Φ₁²,
+with two closed forms for a disc of radius ρ about W₀, q = ρ/w₀ < 1:
+- mean of 1/|W|² over the disc: −ln(1 − q²)/ρ²;
+- circle mean of ln²(|W|²/w₀²): 2 Li₂(q²).
+
+The order-c⁻¹ part cancels slice by slice: 2(D_xy⁻¹ − D_seg⁻¹)/w₀² = κ(s) is the statement that Φ = 0 on the
+displaced ray. With κ(s) = 2α²s(1 − s)/w₀² and λ = 2s_l(1 − s_l)/w₀²,
+
+    A = 1 + M² Σ_k a_k c^k,   a_k = 12 ∫ds s(1 − s) [ λκ^{k+1}/(k + 2) − (k + 1)κ^{k+2}/(k + 2)² ],
+
+for c < c₁ (§14). The moments G(1/2) = G(1) = G(3/2) = 0 remove k = 0, 1, 2, and G(2) = 1 leaves
+
+    J = −M² a₃ γ³ + O(M³).
+
+κ and λ scale as w₀⁻², so a₃ = F(s_l) w₀⁻¹⁰ exactly, with w₀ the impact parameter in units of l_E. At s_l = 1/2:
+a₃|Y|¹⁰ = 24∫₀^{1/2}[(32/5)s⁵/(1 − s)³ − (128/25)s⁶/(1 − s)⁴]ds = 0.792580284198, i.e. F(1/2) = 7.740e-4.
+
+**Checks** (record diag/out/f81b_d3b_20261212.txt):
+- The closed-form O(M²) coefficient of A against the gridless needle of §13 (Richardson in M from 1e-2 and 2e-2) at
+  Y 4: 5.3321033e-3 vs 5.3318608e-3 (c 0.01), 5.5574775e-3 vs 5.5571949e-3 (c 1), 6.4461227e-3 vs 6.4456020e-3
+  (c 4): agreement to 5e-5, the size of the M⁴ remainder.
+- The series a₀ … a₅ reproduces the closed form to 7e-8 at c = 1 and 4e-4 at c = 4 (truncation).
+- The BD integral of the series against −a₃γ³: 1.0048, 1.0013, 0.9965 at γ 1e-2, 3e-3, 1e-3 (the γ⁴ term at large γ,
+  the quadrature floor at 1e-16 at small γ).
+- a₃|Y|¹⁰ is the same to 12 digits at Y 2, 4, 8; in terms of the impact parameter, F(s_l) = a₃|Y|¹⁰ s_l¹⁰ is symmetric
+  under s_l ↔ 1 − s_l (8.0e-7, 1.1e-4, 7.7e-4, 1.1e-4, 8.0e-7 at s_l 0.1, 0.25, 0.5, 0.75, 0.9), as exchanging the ends
+  requires.
+
+**In physical units** (γ = ℓ_k²/(2l₂LR_s), w₀ = b/√(R_sL), b the impact parameter of the pair):
+
+    J = −F(s_l) ℓ_k⁶ R_s² L² / (8 l₂³ b¹⁰).
+
+**Reading (not a verdict).**
+- Off the caustic the age term of a point mass starts at **order M²** and is analytic in M there; its γ³ coefficient
+  is negative and falls as **b⁻¹⁰**.
+- The pair integral over the impact parameter converges at large b and is dominated by b ~ R_E, the strong-lens
+  region of §11–12. The weak-field end adds no fractional power of γ and no logarithm at this order (§12,
+  condition 2, holds at O(M²)).
+- What remains for the far field: (i) K (the strong-region logarithm); (ii) the normalisation of the age term against
+  the local Einstein–Hilbert term in the pair language, so that the size relative to Newton at a given r can be stated;
+  (iii) the order of limits (decision 71, D3).
