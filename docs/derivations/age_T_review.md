@@ -70,7 +70,7 @@ code, only the kernel table replaced in the process (diag/kern_c5.py, record dia
 - The conformal stiffness of C5 tends to a constant, 1/2 in the BD normalisation a₄; with the operator normalised for
   C5 (a₄′ = 2a₄) it is the Einstein–Hilbert value, and its local correction is smaller than BD's (1 − 2K̂ = 0.020 at
   k 0.1 against 0.10).
-- **The conformal age term is gone at the leading order**: c_T drops from 0.10 to ~7e-5 at k 0.1 and grows as k², the
+- **The conformal age term is gone at the leading order**: c_T drops from 0.10 to ~7e-5 at k 0.1 (not resolved there, see §10) and grows as k², the
   τ⁸ survivor (G(5/2)), i.e. suppressed by a further (kℓ_k)².
 - Mixed and optical sectors: running (section 6 will be filled).
 
