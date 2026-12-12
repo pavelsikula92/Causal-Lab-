@@ -1355,3 +1355,37 @@ Reading (not a verdict):
   2.5e-4). The guide check there is 1e-7, so it is not the instrument. Whether the σ̂ < 0 tail stays integrable at
   6.25e-5 is decided when the run finishes; not interpreted before.
 - The guide check rises to 3e-3 on the outer σ̂ > 0 rows at γ 2.5e-4 (single-ray phases); it bounds those rows, not Q.
+
+## 21. ε 200, γ 6.25e-5 complete: the core agrees to 1.2 %; the outer rows reach the instrument's floor (12 Dec 2026; development, decides nothing)
+
+Source as §19–20 (author's PC cache; the run had been restarted, rows complete, none corrupt).
+
+| γ | core ex/nf | tail fit p (σ̂ < 0 / > 0) | printed Q/Q_nf | guide check max |
+|---|---|---|---|---|
+| 6.25e-5 | 0.9883 | 1.87 / 0.19 | 0.9818 (invalid: p < 1) | 1.7e-2 |
+
+Row ratios exact/NF on σ̂ > 0: 1.034, 1.052, 1.071, 1.089, 1.128, 1.186, 1.259 (σ̂ 1.2 … 5.6, smaller than at 2.5e-4, as
+the window predicts), then 1.52, 1.73, 1.96, 5.5, 6.9 at σ̂ 7.5 … 15.3; σ̂ < 0 outer rows 3.84, 2.03 (§20).
+
+**Cross-platform check on Claude's workspace** (same code md5, same ray continuation along the row, nv 64001), the
+max-|J| phase of a row against the PC's cached value:
+
+| row (σ̂) | PC | workspace | difference |
+|---|---|---|---|
+| 16 (0.5) | −8.107039e-4 | −8.107044e-4 | 6e-7 relative |
+| 25 (7.5) | 3.42680e-7 | 3.41703e-7 | 1.0e-9 absolute (0.3 %) |
+| 29 (15.3) | −1.31489e-8 | −1.07800e-8 | 2.4e-9 absolute (22 %) |
+
+Doubling nv to 128001 on the workspace changes row 29 by 2.6e-12: the family is resolved; the difference is in the
+conditioning of J = ∫ds g₀(s²A), whose O(1) pieces cancel to the J of the phase. Two platforms (numpy, BLAS, compiler)
+give the same A to ~1e-9 and therefore J to ~1e-9 absolute.
+
+Reading (not a verdict):
+- D7 has an absolute floor of about 1e-9 per phase at ε 200. At γ 1e-3 the outer phases carry J ~ 1e-6 to 1e-7, far
+  above it, so the non-decay of §19 is the needle; at γ 6.25e-5 the outer phases (J ~ 1e-8) are at the floor, so the
+  outer rows of this γ, and the σ̂ > 0 tail fit, do not measure the needle. The trend of §20 that looked
+  non-monotonic is at least partly this floor.
+- The core (|σ̂| ≲ 6) is above the floor at every γ: ex/nf 1.0022, 0.9825, 0.9883 at γ 1e-3, 2.5e-4, 6.25e-5.
+- For the card (decision 70, condition 3: finite range kept separate from the claim to infinity): the measurable
+  quantity at ε 200 is the core of the patch; its tails need either a floor-free J (extended precision in the needle
+  and the moment cancellation) or an analytic tail. Not to be decided without the author.
