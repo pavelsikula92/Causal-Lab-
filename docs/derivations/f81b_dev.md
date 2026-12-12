@@ -422,8 +422,8 @@ mass. Hence
 
     A₁(c) = 0  exactly for c < c₁(Y) = s_l|Y|²/(2(1 − s_l))  (|Y|²/2 at s_l = 1/2).
 
-In the BD integral c = γs, so the term linear in M needs s > c₁/γ, where g₀(s²) is exponentially small (g₀ = −2e-4,
-−4e-9, ≈0, ≈0 at w = 10, 20, 40, 80). It survives only for |Y| ≲ √γ, i.e. for pairs whose needle passes within
+In the BD integral c = γs, so the term linear in M needs s > c₁/γ, where g₀(s²) is exponentially small (g₀ = 2.8e-2,
+1.6e-5, 3.1e-13, 1.1e-29 at w = 10, 20, 40, 80). It survives only for |Y| ≲ √γ, i.e. for pairs whose needle passes within
 b ~ √γ l_E = ℓ_k/√(2l₂) of the mass: in physical terms, within about one non-locality length of the source.
 
 **Check** (diag/f81b_d3a.py --born, record diag/out/f81b_d3a_born_20261212.txt; gridless needle at Y 4, s_l 1/2,
