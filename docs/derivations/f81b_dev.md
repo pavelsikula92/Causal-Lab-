@@ -375,3 +375,33 @@ plane-wave exponent, which decision 71 forbade. Conditions, none yet checked:
 and with it ΔΦ ∝ M off the caustic (the first frozen D3 check); (b) the pair measure in physical units and the order of
 limits lim_{M→0}∫ against ∫lim_{M→0} (γ → ∞ as M → 0 leaves the regime γ ≪ 1); (c) only then the integral and the
 1 AU comparison.
+
+## 13. D3(a), first attempt: the one-ray needle without a grid (12 Dec 2026; diag/f81b_d3a.py; development, decides nothing)
+
+Method: for |Y| outside the core only the outer image ray is within reach of small c; V_s(c) = ∫d²X[c − Φ]₊ in polar
+coordinates about the ray point (edge by bisection, Gauss radially, trapezoid in angle), s by Gauss on [0, s_l] and
+[s_l, 1]. Record diag/out/f81b_d3a_20261212.txt.
+
+Checks: M = 0 gives A − 1 = 3e-15; doubling the nodes at Y 1, c 1e-3 changes A by 8e-15; against the D2 grid (both
+images) 1.107188 vs 1.106657 (the grid's own error, §10, is of that order).
+
+| Y | A₀ − 1 | J/γ³ at γ 3e-3 | 1e-3 | 3e-4 |
+|---|---|---|---|---|
+| 1 | 1.07e-1 | −6.1e-5 | −5.5e-5 | −2.0e-5 |
+| 2 | 2.60e-2 | −1.0e-6 | 1.2e-4 | 3.0e-4 |
+| 4 | 3.51e-3 | 1.8e-5 | 7.5e-5 | 1.2e-4 |
+| 8 | 2.96e-4 | −1.0e-5 | −2.5e-5 | −4.3e-5 |
+| 16 | 2.02e-5 | −1.6e-4 | −4.0e-4 | −5.5e-4 |
+
+**Instrument failure, not a result.** J/γ³ does not converge as γ falls, and grows with Y where the lens weakens. The
+cause is the precision of Φ: it is a difference of first-arrival times of size ~Y²/2, so its absolute error is
+~1e-16·Y², and A carries a relative error ~1e-16 Y²/c (seen directly: A(c) at Y 16 drifts by 5e-12 between c 1e-3 and
+1.5e-4, where its true change is ~1e-11·c). The γ³ coefficient is a cancellation of the O(1) needle to relative
+order γ³; at Y 16 the weak-field value is expected to be far below 1e-10. No floating-point quadrature of Φ reaches
+it. The Taylor coefficients a₃ of the table are also noise (a₃ grows with Y).
+
+**Consequence for D3(a).** The off-caustic needle must be expanded analytically in M (weak field, Born order by
+order): Φ = M Φ₁ + M² Φ₂ + … about the straight line, A = 1 + M A₁(c) + M² A₂(c) + …, each A_n a closed integral of the
+Shapiro-type delay along the unperturbed needle. That answers the first frozen D3 check directly (the term linear in M,
+and whether it survives the moments at γ³), and it gives the large-|Y| end of the pair integral that §12 (condition 2)
+needs. The numerical needle remains usable near the core, where A − 1 is of order one.
