@@ -1,0 +1,16 @@
+C5s mixed 0.12 33.3 {'Kab': np.float64(0.48589), 'Kc': np.float64(0.485897)} 80s
+C5s mixed 0.12 66.7 {'Kab': np.float64(0.485875), 'Kc': np.float64(0.485877)} 95s
+C5s mixed 0.06 66.7 {'Kab': np.float64(0.496434), 'Kc': np.float64(0.496433)} 85s
+C5s mixed 0.06 133.3 {'Kab': np.float64(0.496387), 'Kc': np.float64(0.496423)} 112s
+BD mixed 0.12 33.3 {'Kab': np.float64(0.849014), 'Kc': np.float64(0.84916)} 72s
+BD mixed 0.12 66.7 {'Kab': np.float64(0.850148), 'Kc': np.float64(0.853756)} 90s
+BD mixed 0.06 66.7 {'Kab': np.float64(0.952416), 'Kc': np.float64(0.952453)} 94s
+BD mixed 0.06 133.3 {'Kab': np.float64(0.952678), 'Kc': np.float64(0.953589)} 111s
+C5s optical 0.12 33.3 {'Kbb': np.float64(0.481317), 'Kc': np.float64(0.485897)} 160s
+C5s optical 0.12 66.7 {'Kbb': np.float64(0.481303), 'Kc': np.float64(0.485877)} 179s
+C5s optical 0.06 66.7 {'Kbb': np.float64(0.49519), 'Kc': np.float64(0.496433)} 170s
+C5s optical 0.06 133.3 {'Kbb': np.float64(0.494604), 'Kc': np.float64(0.496423)} 228s
+BD optical 0.12 33.3 {'Kbb': np.float64(0.800177), 'Kc': np.float64(0.84916)} 141s
+BD optical 0.12 66.7 {'Kbb': np.float64(0.795496), 'Kc': np.float64(0.853756)} 168s
+BD optical 0.06 66.7 {'Kbb': np.float64(0.936985), 'Kc': np.float64(0.952453)} 160s
+BD optical 0.06 133.3 {'Kbb': np.float64(0.935415), 'Kc': np.float64(0.953589)} 202s
