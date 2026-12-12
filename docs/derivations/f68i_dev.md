@@ -1318,3 +1318,40 @@ Reading (not a verdict):
 - What would determine it: a layout reaching beyond |σ̂| = 16 until the exact row integrals decay (cost: more rows at
   about 5 h each on the PC), or the kink model D8 checked on these rows. The smaller γ values of the same run are the
   direct test whether the departure moves outward as γ falls, as the window predicts.
+
+## 20. ε 200 at γ 2.5e-4 (complete) and 6.25e-5 (20 of 30 rows): the departure moves outward (12 Dec 2026; development, decides nothing)
+
+Same source and method as §19 (author's PC cache, read-only copy on 12 Dec; `summarise` / `patch_sum` unchanged).
+
+| γ | Q (exact) | Q_nf | Q/Q_nf | core ex/nf | tail fit p (σ̂ < 0 / > 0) | guide check max |
+|---|---|---|---|---|---|---|
+| 1e-3 | not determined (§19) | −7.9584e-10 | — | 1.0022 | 0.33 / 1.73 | 1.0e-4 |
+| 2.5e-4 | −8.8869e-11 | −9.0100e-11 | 0.9863 | 0.9825 | 3.37 / 2.71 | 3.0e-3 |
+| 6.25e-5 | (rows 20–29 pending) | | | | | |
+
+At γ 2.5e-4 the exact tail beyond |σ̂| = 16 is 0.5 % of Q (power fit with p > 1), so Q is defined on this layout;
+R = Q/pred = 0.977 against the rough ε 200 constants, R_nf = 0.991.
+
+Row integrals exact / near-field at the same σ̂:
+
+| σ̂ | γ 1e-3 | γ 2.5e-4 | γ 6.25e-5 |
+|---|---|---|---|
+| −15.3 | 14.8 | 2.09 | 3.84 |
+| −13.0 | 5.87 | 1.80 | 2.03 |
+| −9.4 | 2.30 | 1.43 | 1.26 |
+| −5.6 | 1.63 | 1.27 | 1.12 |
+| −3.75 | 1.53 | 1.23 | 1.09 |
+| −0.5 | 1.016 | 0.997 | 0.988 |
+| +0.5 | 1.145 | 1.054 | 1.013 |
+| +1.75 | 1.375 | 1.146 | 1.052 |
+| +5.6 | 2.44 | 1.51 | pending |
+| +15.3 | 8.83 | 2.76 | pending |
+
+Reading (not a verdict):
+- As γ falls the region where the exact needle follows the cusp form widens in σ̂, as the window of §13 predicts; at
+  γ 2.5e-4 the whole contribution is contained in the patch to about 1 %, and differs from the cusp quadrature by
+  −1.4 %.
+- Open: the two outermost rows on σ̂ < 0 at γ 6.25e-5 (ratio 3.84 and 2.03) do not continue the trend (2.09, 1.80 at
+  2.5e-4). The guide check there is 1e-7, so it is not the instrument. Whether the σ̂ < 0 tail stays integrable at
+  6.25e-5 is decided when the run finishes; not interpreted before.
+- The guide check rises to 3e-3 on the outer σ̂ > 0 rows at γ 2.5e-4 (single-ray phases); it bounds those rows, not Q.
