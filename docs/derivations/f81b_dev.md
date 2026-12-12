@@ -738,3 +738,37 @@ Reading (not a verdict):
   a test the optical age term, as it stands, fails by a wide margin unless the meaning of T or the interior lensing
   changes the effective age. A decision of the author is needed on how to proceed (the meaning of T; whether to compute
   the interior-lensing cap; whether the laboratory is in scope of F8.1b or a new card).
+
+## 23. The background, refined: the Earth's interior and asymmetric pairs (12 Dec 2026; derivation and quadrature; development, decides nothing)
+
+**The weight of a pair in the young kernel.** In the age layer (y at distance T from x, s_l = r_x/T, dΩ = 2πb db/r_x²,
+d³x = 4πT³s_l²ds_l) the order-M² needle of §15 gives
+
+    dE/dT ∝ T⁴ ∫ds_l F(s_l) × ∫2πb⁻⁹db,
+
+so the T⁵ of the kernel is recovered (the T-power check of §17, item 2, now done in this form), and the weight of a
+pair along its length is F(s_l) (F ≈ 20 s_l⁷ at small s_l, F(1/2) = 7.74e-4; quadrature of §15).
+
+**Asymmetric pairs.** The Earth's cap is R_E(Earth, pair) < R_⊕, i.e. L < L_max(s_l) = D_⊕/(4s_l(1 − s_l)). With the
+weight F,
+
+    E_eff ∝ ∫ds_l F(s_l) min(T, L_max(s_l))⁵  →  T_eff⁵ = D_⊕⁵ ⟨(4s_l(1 − s_l))⁻⁵⟩_F  for T ≫ D_⊕,
+
+and the quadrature gives ⟨(4s_l(1 − s_l))⁻⁵⟩_F = 1.738, **T_eff = 1.117 D_⊕ ≈ 1.1 light-years**.
+
+**The interior.** The order is transparent to gravity, so rays through the Earth exist; the Earth is an extended lens
+with deflection 2R_s m_cyl(b)/b. For such an axisymmetric lens the first-arrival image is the minimum of the Fermat
+potential, which lies outside the tangential critical curve, b₊ ≥ b_t(D), b_t² = 2R_sD m_cyl(b_t). A needle through a
+surface laboratory needs some first-arrival ray with b ≤ R_⊕ (every ray through a surface point has b ≤ R_⊕), hence
+b_t(D) < R_⊕; since m_cyl(R_⊕) = 1, this is again D < R_⊕²/(2R_s): **the cap D_⊕ is unchanged by the interior.** For
+D < D_⊕ the interior only removes some directions (b < b_t), which lowers the estimate further.
+
+**Result (estimate).** δU/U at 1 m ≈ 458 c₅ ℓ_k² (1.12 D_⊕)⁵/r⁷ ≈ 4e6 for Planck ℓ_k; |δU/U| < 1e-5 at 1 m requires
+ℓ_k ≲ 2.5e-41 m, or a physical age of laboratory fields well below a year. The Sun (cap 1600 ly), the Moon and the
+Galaxy give weaker caps than the Earth for a surface laboratory.
+
+Reading (not a verdict): refining the background does not change the conclusion of §22. With the age T read as the
+age of the static field in the paper's sense, the young optical kernel of a laboratory mass exceeds Newton by about
+six orders of magnitude at 1 m for Planck ℓ_k. What remains to decide is not a computation but a reading: the meaning
+of T for a laboratory field (the time since its source was assembled or last changed), or a revision of the optical
+age term. Both are the author's.
