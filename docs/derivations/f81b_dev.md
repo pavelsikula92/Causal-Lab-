@@ -487,3 +487,36 @@ a₃|Y|¹⁰ = 24∫₀^{1/2}[(32/5)s⁵/(1 − s)³ − (128/25)s⁶/(1 − s)�
 - What remains for the far field: (i) K (the strong-region logarithm); (ii) the normalisation of the age term against
   the local Einstein–Hilbert term in the pair language, so that the size relative to Newton at a given r can be stated;
   (iii) the order of limits (decision 71, D3).
+
+## 16. Order of magnitude for the far field of a point mass, replacing the chain of §2 (12 Dec 2026; estimate, nothing computed; development, decides nothing)
+
+The chain of §2 used the plane-wave cusp. With §11–15 the point mass has three regions of the pair integral, by the
+impact parameter b of a pair whose ends are both far (L ≈ T, s_l ~ 1/2; R_E = √(R_sL/2) ≈ 2900 AU for the Sun at
+T = 13.8 Gyr):
+1. b ≳ R_E (weak lens): the age term starts at M² and is analytic there (§14–15). At order M² the expected action is
+   a quadratic form in the field, so it is the plane-wave second-order kernel applied to the point mass: per mode
+   k ~ 1/b, 1 − K̂ ⊃ c₅(kℓ_k)²(kT)⁵ (optical; c₅ = 3.05e-7 measured at kℓ_k = 0.13 and taken constant, as in §2).
+2. γ^{4/3} ≪ b/l_E ≪ 1 (strong lens, two separate images): J ≈ γ³K(l_E/b)², the tail of j (§11); K unknown.
+3. b/l_E ≲ γ^{4/3} (the ring): contributes the (4/3)K ln(1/γ) ≲ 300 K enhancement of the pair integral (§11–12).
+
+Estimate (assumptions in the list above; K of order one or less):
+
+| ℓ_k | relative correction at b ~ R_E (region 1/2 boundary) | at 1 AU, × (1 AU/R_E)² × 300 K |
+|---|---|---|
+| Planck | 1e-48 | 3e-53 K |
+| 1e-19 m | 4e-17 | 1e-21 K |
+| 1e-12 m | 4e-3 | 1e-7 K |
+| 1 μm | 4e9 (perturbation theory fails) | — |
+
+The factor (1 AU/R_E)² comes from region 2: J grows as b⁻² inward while the Newtonian action density grows as b⁻⁴,
+so the relative correction falls inward as (b/R_E)².
+
+**Reading (not a verdict).**
+- For any ℓ_k up to ~1e-12 m, and K not large, the age term of a point mass is far below the 1e-5 to which the solar
+  system is Newtonian. The 1e57 of §2 does not survive for a point mass: it came from transferring the plane-wave cusp
+  exponent and its γ^{−10/7} enhancement, which a point lens does not have.
+- The paper's existing bound is unaffected: the conformal age term already requires ℓ_k ≲ 1e-19 m for a cosmological
+  T (abstract: breakdown at tens of micrometres), and at ℓ_k = 1e-19 m the optical estimate here is ~1e-21 K at 1 AU.
+- This is an order-of-magnitude chain, not a computation. What would make it one: K (region 2/3); the calibration of
+  the pair-language J against K̂ (so that region 1 is computed with the point-mass J of §15 instead of the plane-wave
+  c₅); the k-dependence of c₅ beyond kℓ_k = 0.13; the order of limits (decision 71). These are the remaining D3 items.
