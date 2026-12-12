@@ -113,5 +113,43 @@ def main():
               f"K {moment_J3([hi2, hi2 * b2[1], hi2 * b2[2], hi2 * b2[3]]):.6e}")
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--strong" not in __import__("sys").argv:
     main()
+
+
+def strong_integral(X_max=3000.0, n=160):
+    """C_r = lim_{X->inf} [int_0^X x j(x) dx - K ln X] for the ring model at s_l 1/2 (section 20)."""
+    sl = 0.5
+    XE, g, Is, H, rho = ring(sl)
+    hfun = lambda z: 8 * math.sqrt(2) / math.pi * Is * psi(g * z)
+
+    def j(x):
+        f = lambda t: float(g0(t ** 1.5 * hfun(x / t))) if t > 0 else -1.0
+        tmax = max((90 / hfun(x / 50.0)) ** (2 / 3) * 2 if x > 0 else 50.0, 50.0)
+        edges = np.concatenate([[0.0], np.geomspace(1e-6, tmax, 120)])
+        return sum(quad(f, edges[i], edges[i + 1], epsabs=0, epsrel=1e-12, limit=200)[0]
+                   for i in range(len(edges) - 1))
+
+    hinf = 8 * math.sqrt(2) / math.pi * Is * math.sqrt(2 / g) * C(0)
+    b = [C(k) / C(0) * (2 * g) ** -k for k in range(4)]
+    K = moment_J3([hinf, hinf * b[1], hinf * b[2], hinf * b[3]])
+    # x j(x) on [0, 1] linearly, then in ln x up to X_max
+    from scipy.interpolate import CubicSpline
+    xs1 = np.linspace(0, 1, 41)
+    v1 = np.array([x * j(x) for x in xs1])
+    I1 = np.trapezoid(v1, xs1) if hasattr(np, "trapezoid") else np.trapz(v1, xs1)
+    I1 = quad(CubicSpline(xs1, v1), 0, 1, epsabs=0, epsrel=1e-12)[0]
+    us = np.linspace(0, math.log(X_max), n)
+    w = np.array([math.exp(2 * u) * j(math.exp(u)) for u in us])    # x^2 j(x) = integrand in ln x
+    sp = CubicSpline(us, w)
+    I2 = quad(sp, 0, us[-1], epsabs=0, epsrel=1e-12, limit=400)[0]
+    # beyond X_max: x^2 j = K + d/x (fit d from the last points)
+    d = (w[-1] - K) * math.exp(us[-1])
+    tail_corr = d / X_max                                           # int_X^inf d/x^2 dx * ... in ln x: d e^-u du
+    Cr = I1 + I2 - K * us[-1] + tail_corr
+    return K, Cr, w[-5:], d
+
+
+if __name__ == "__main__" and "--strong" in __import__("sys").argv:
+    K, Cr, wl, d = strong_integral()
+    print(f"K {K:.8e}  C_r {Cr:.8e}  (last x^2 j: {wl}, 1/x coefficient {d:.4e})")

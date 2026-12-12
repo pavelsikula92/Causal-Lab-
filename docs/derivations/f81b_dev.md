@@ -619,3 +619,38 @@ s_l ↔ 1 − s_l, as it must be: −1.174e-4, −1.202e-4, −1.218e-4, −1.20
 - §16, region 2/3, with K now computed: the enhancement factor "≲ 300 K" is 0.15; at 1 AU the estimate of §16 becomes
   ~2e-56 (Planck ℓ_k) and ~6e-25 (1e-19 m) (§16 table × 0.15/(300 K) with K = −4.9e-4). Still an order-of-magnitude chain inside R_E (the local conversion of J
   to a field correction inside R_E is not done), but no unknown constant is left in it.
+
+## 20. The order of limits (decision 71, D3) (12 Dec 2026; derivation, with the strong part computed; development, decides nothing)
+
+At fixed ℓ_k and T the point-lens problem depends on M through γ = ℓ_k²/(2l₂LR_s) ∝ 1/M and through the lens units
+(l_E = √(R_sL), R_E ∝ √M). Two orders:
+
+**∫ lim_{M→0} (expand each pair first, then integrate).** At fixed physical impact b every pair becomes weak as
+M → 0 (R_E → 0), so its age term tends to the order-M² term of §15, J₂ = −F(s_l)ℓ_k⁶R_s²L²/(8l₂³b¹⁰). Its pair
+integral ∫2πb db J₂ diverges at small b as b⁻⁸. **The M² coefficient of the integrated age action does not exist.**
+(In k-space: Π_age ∝ |k|⁷ against |Ũ|² ∝ k⁻⁴ gives ∫k⁵dk, divergent at large k; §17.)
+
+**lim_{M→0} ∫ (integrate at finite M, then look at small M).** At finite M the integral is cut off where the weak
+expansion fails, at b ~ R_E (§14–15), and the region inside is the strong one of §11 and §19. In lens units
+(Y = b/l_E at s_l = 1/2) the strong part up to Y₁ ≪ 1 is computed (diag/f81b_d2c.py --strong, record
+diag/out/f81b_d2c_strong_20261212.txt):
+
+    ∫_{|Y|<Y₁} d²Y J = 2πγ³ [ (4/3) K ln(1/γ) + K ln Y₁ + C_r ],  K = −4.870e-4,  C_r = +1.0668e-3,
+
+with C_r = lim_X [∫₀^X x j(x)dx − K ln X] of the ring model (x²j reaches K to 1.6e-6 at x = 3000; the remaining tail
+changes C_r by < 1e-6). The weak part Y > Y₁ is ∫ of −a₃γ³ for Y ≫ 1 plus a crossover near Y ~ 1 that neither
+expansion covers (its value needs the full needle to relative order γ³, out of reach of floating point, §13). In
+physical units the whole is l_E²γ³ × [(4/3)K ln(1/γ) + O(1)] ∝ M⁻² [c₁ ln(1/γ) + c₀]: **finite at every M, and
+non-analytic in M** for γ ≪ 1, i.e. for every mass with R_s ≫ ℓ_k²/L (all but ~1e-69 kg and below for Planck ℓ_k);
+for γ ≫ 1 the needle is thicker than the lens and the integral becomes analytic, ∝ M².
+
+**So the two orders do not commute**, as decision 71 anticipated. The physical one is lim ∫ (the expected action of a
+given mass), and it is finite. What this means for the observable:
+- The far field at r ≳ R_E is a local linear response (§18), δU/U = −458 c₅(ℓ_k/r)²(T/r)⁵: it is linear in M and does
+  not see the non-commutation, because the pairs that carry the field at r have b ~ r ≫ R_E.
+- The non-analytic M⁻² ln(1/γ) belongs to the global action and is dominated by b ~ R_E; it is not a far-field
+  correction at 1 AU. Inside R_E (planetary system) the field correction is the order-of-magnitude chain of §16/§19
+  (~2e-56 at 1 AU for Planck ℓ_k, ~6e-25 for 1e-19 m), with no unknown constant left.
+
+Open (for the card, not for development): the local conversion of the strong-region J into a field correction inside
+R_E (a functional derivative of the pair sum), and the conformal and mixed age terms (linear in T) for a point mass.
