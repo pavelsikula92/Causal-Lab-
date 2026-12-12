@@ -328,3 +328,50 @@ Not yet checked:
 Reading (not a verdict): the red-flag chain of §1–4 transferred the plane-wave cusp exponent 11/7 to the Sun; decision
 71 forbade that, and the sketch here gives the point lens a different and much weaker non-analytic term after the
 pair integral. Whether K ≠ 0, and its size, decide whether anything beyond the smooth γ³ remains.
+
+## 12. D3 groundwork: γ in physical units, the Sun's radius, and what the γ³ ln(1/γ) means (12 Dec 2026; derivation and arithmetic, nothing new computed)
+
+**The map.** The BD variable is s = l₂σ², l₂ = √(π/24) (so s² = ρV of the flat interval), σ the Lorentzian distance of the
+pair (f68f_dev §3). For a long pair σ² ≈ 2L·(lag), and the lag is c R_s (Φ in units of R_s, §9). Hence c = s/(2l₂LR_s)
+and, lengths in units of ℓ_k,
+
+    γ = ℓ_k² / (2 l₂ L R_s)   (point lens; the plane wave has γ = k²/(2l₂)).
+
+The dimensionless point-lens problem depends on M only through γ ∝ 1/M (and on geometry: s_l, Y in units l_E).
+
+| L | ℓ_k | γ | ln(1/γ) |
+|---|---|---|---|
+| Sun's age (4.6 Gyr) | Planck | 2.8e-99 | 227 |
+| Sun's age | 1e-19 m | 1.1e-67 | 154 |
+| Sun's age | 1 μm | 1.1e-41 | 94 |
+| 13.8 Gyr | Planck | 9.4e-100 | 228 |
+
+**The Sun's radius hides the ring from the solar system.** For a point lens the two images satisfy b₊b₋ = R_E²,
+R_E² = 2R_s L s_l(1 − s_l) = 2R_s r_x r_y/L (from w₊w₋ = −2/D in the closed form of §9). Two images outside the Sun
+need R_E > R_☉, i.e. 2R_s r_x r_y/L > R_☉²; with one end far away (r_y ≈ L) this is r_x > R_☉²/(2R_s) = **548 AU**
+(the known start of the solar gravitational focal line). So:
+- no pair with an end inside 548 AU of the Sun has two exterior rays; its needle near the Sun is the one-ray, analytic
+  needle (plus rays through the interior, which decision 71 says to exclude or model; their focal distance needs a
+  solar model, not done);
+- ring needles belong to pairs with both ends beyond 548 AU. They pass the Sun at impact ~R_E: at 1 AU for
+  r_x ≈ AU²/(2R_s) ≈ 400 ly. Because the expected action sums over all pairs, these pairs do act on the field at 1 AU;
+  the statement above is about pairs ending at the observer, not about the action.
+
+**What γ³ ln(1/γ) means for the red-flag chain of §1–2 (power counting, conditional).** The chain's 1e57 came from the
+plane-wave cusp: cusp/smooth ∝ γ^{−10/7} ≈ 1e132 at γ ~ 1e-92. For a point lens §11 gives the near-alignment region at
+the integer order γ³, the order of the smooth term, enhanced by (4/3)K ln(1/γ) with (4/3)ln(1/γ) ≈ 300 at most. If that
+holds, the point mass has no analogue of the γ^{−10/7} enhancement, and its non-analytic part is at most a few hundred
+times its smooth age part, not 1e132 times. The 1e57 is then not a property of a point mass but of transferring the
+plane-wave exponent, which decision 71 forbade. Conditions, none yet checked:
+1. K is finite (§11: not resolved; |K| ≲ 1e-3 from j(3));
+2. the large-|Y| end of the pair integral (weak lensing, |Y| up to √(L/R_s) in units l_E) and the end layers s ≲ c add
+   no fractional power of γ;
+3. the smooth age part of a point mass is itself small: the plane-wave value (~5e-80 of Newton for the Sun, §2) uses
+   the b^{−5/2} of one old plane-wave mode and does not transfer; for the point lens it is the γ³ coefficient of the
+   analytic needle, integrated over pairs, normalised against the local Einstein–Hilbert term (D3 proper);
+4. the age T: the paper's cosmological T (§5, item 3) is used here.
+
+**D3 next (per decision 71).** (a) The analytic needle of one exterior ray: A = 1 + a₁c + a₂c² + a₃c³ + … at large |Y|,
+and with it ΔΦ ∝ M off the caustic (the first frozen D3 check); (b) the pair measure in physical units and the order of
+limits lim_{M→0}∫ against ∫lim_{M→0} (γ → ∞ as M → 0 leaves the regime γ ≪ 1); (c) only then the integral and the
+1 AU comparison.
