@@ -654,3 +654,50 @@ given mass), and it is finite. What this means for the observable:
 
 Open (for the card, not for development): the local conversion of the strong-region J into a field correction inside
 R_E (a functional derivative of the pair sum), and the conformal and mixed age terms (linear in T) for a point mass.
+
+## 21. Red flag moved, not removed: point masses are young outside R_E, and laboratory masses are small (12 Dec 2026; estimate from §14–18; development, decides nothing)
+
+**The old-field parameter of a point mass.** The paper escapes the (kT)⁵ growth of the optical age term by the
+statement that every long-lived field is old, ε = b(kT)² ≫ 1, with b the amplitude of one plane-wave mode. For a
+point mass the modes are not independent: a pair at impact b is bent once, by ~R_s/b, and its rays refocus after
+~b²/R_s. The pair is old (caustic within its length L ≈ T) only if L > b²/R_s, i.e. b < R_E (§12, §14). The
+point-mass analogue of ε is
+
+    ε_pm = R_sT/b² = 2(R_E/b)²,   not b_k(kT)² = (R_sT/b²)(T/b).
+
+Outside R_E the pairs are young, the order-M² truncation holds (§14–15), and the field correction is the young-field
+linear response of §18, δU/U = −458 c₅(ℓ_k/r)²(T/r)⁵, with no static cut-off from the old-field mechanism.
+
+**Where that is large.** δU/U is independent of M and reaches one at r_crit = (458c₅ℓ_k²T⁵)^{1/7}: 1.5e8 m for Planck
+ℓ_k, 4.7e12 m for 1e-19 m (T = 13.8 Gyr). For astrophysical bodies R_E ≫ r_crit (Sun 2900 AU, Earth ~5 AU) and the
+region r ≳ R_E is safe (§18). For laboratory masses R_E = √(R_sT/2) is small (0.31 m for 1 kg, 3.1 m for 100 kg), so
+gravity at r ≳ R_E is in the young region:
+
+| mass, r | R_E | ε_pm | δU/U, Planck ℓ_k | δU/U, ℓ_k = 1e-19 m |
+|---|---|---|---|---|
+| 1 kg, 1 m | 0.31 m | 0.19 | 1e57 | 5e88 |
+
+Inside R_E the order-of-magnitude chain of §16/§19 starts from the value at R_E, which for a laboratory mass is of the
+same enormous size. Taken at face value, **the optical age term with a cosmological T contradicts laboratory gravity
+by ~57 orders of magnitude for any ℓ_k ≥ ℓ_Planck.** For δU/U < 1e-5 at r = 1 m one needs T ≲ 5e13 m (about two
+light-days) for Planck ℓ_k, T ≲ 2e7 m (0.08 light-seconds) for 1e-19 m.
+
+**What this rests on, and what could change it** (none checked):
+1. The kernel c₅k²(kT)⁵ (F6.8e3, series confirmed to 1e-3, scaling limit) and its use at order M² (exact as a
+   quadratic form, §17). Solid within the theory as computed.
+2. **The isolated point mass.** A laboratory mass sits in the fields of the Earth, the Sun and the Galaxy. Long pairs
+   through the laboratory are inside the Einstein radii of the Earth (~5 AU) and the Sun (2900 AU): with respect to the
+   background they are old, with caustics. The age term of the laboratory mass is then a perturbation of strongly
+   lensed needles, and the moments act on a needle that is not the flat one. Whether the background makes the
+   laboratory mass old (as the plane-wave ε suggests) or leaves the young kernel in place is not computed. This is the
+   first thing to settle.
+3. **The meaning of T** (open in the paper, §3 item 3): if the age of a static field is the time since its source last
+   changed, laboratory fields are young in T as well, and the bound on T above is a statement about that meaning.
+4. **The sign and the normalisation of c₅ relative to the conformal and mixed terms**; the conformal term alone gives
+   the paper's "tens of micrometres" for 1e-19 m.
+
+Reading (not a verdict): F8.1b removes the 1e57 for the Sun's far field (§16–20) but moves the problem to laboratory
+masses, whose Einstein radius is below a metre and whose pairs outside it are young. The old-field escape that the
+paper invokes ("every long-lived field is old") does not hold for an isolated point mass outside its Einstein radius.
+Item 2 decides whether it holds for a laboratory mass in the real background. This is a question for the author before
+any card on the laboratory or the solar system is frozen.

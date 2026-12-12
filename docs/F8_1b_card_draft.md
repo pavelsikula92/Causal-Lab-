@@ -109,6 +109,10 @@ global action, dominated by b ~ R_E (§20).
   and mixed age terms of a point mass (linear in T, Part II), nor the Sun's interior (excluded: exterior rays never
   cross for an observer inside 548 AU, f81b_dev §12), nor the physical meaning of T.
 - The solar-system comparison is F8.7b.
+- **Development after draft 0 (f81b_dev §21):** outside R_E a point mass is young (ε_pm = R_sT/b²), so the young
+  optical kernel applies there with no static cut-off; for laboratory masses (R_E < 1 m) this gives δU/U ~ 1e57 at 1 m
+  (Planck ℓ_k, cosmological T) for an isolated mass. Whether the Earth/Sun background makes laboratory pairs old is
+  not computed. Part B and the scope of this card must be revisited with the author before a freeze.
 
 ## 7. Files (to be written after the freeze)
 
