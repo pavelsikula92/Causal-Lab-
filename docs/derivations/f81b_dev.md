@@ -617,5 +617,5 @@ s_l ↔ 1 − s_l, as it must be: −1.174e-4, −1.202e-4, −1.218e-4, −1.20
 - The sign agrees with the weak region (J = −a₃γ³ < 0, §15): the age term of a point mass has one sign over all
   impact parameters.
 - §16, region 2/3, with K now computed: the enhancement factor "≲ 300 K" is 0.15; at 1 AU the estimate of §16 becomes
-  ~5e-54 (Planck ℓ_k) and ~2e-22 (1e-19 m). Still an order-of-magnitude chain inside R_E (the local conversion of J
+  ~2e-56 (Planck ℓ_k) and ~6e-25 (1e-19 m) (§16 table × 0.15/(300 K) with K = −4.9e-4). Still an order-of-magnitude chain inside R_E (the local conversion of J
   to a field correction inside R_E is not done), but no unknown constant is left in it.
