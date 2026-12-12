@@ -1,0 +1,103 @@
+# The age T and the laboratory red flag: what the axioms allow, and a minimal kernel (development)
+
+**Status: development, 12 Dec 2026. Decides nothing.** Written on the author's instruction of 12 Dec ("Nechám to na
+tobě, projeď všechny znalosti a axiomy kauzální fyziky + hypotézy"), after f81b_dev §21–23 found that the optical age
+term, read with a cosmological age, contradicts laboratory gravity. Nothing here is frozen; every choice below is a
+proposal for the author.
+
+## 1. Where T enters
+
+- Paper, Sec. "The conformal sector", Method: the expected action "in the bulk of a region of age T (the past of
+  every event cut at time T)". T is an infrared cut of the causal past used in the computation of a static field.
+- The age terms of all three static sectors come from long, nearly null intervals ("needles"). The BD moments
+  G(z) = ∫w^{z−1}g(w)dw vanish at z = 1/2, 1, 3/2 (orders τ⁰, τ², τ⁴), and the first survivor, τ⁶, carries
+  G(2) = 1 (paper Sec. "The age term"; f68f_dev §7). Conformal: 1 − K̂ ⊃ 0.10 k³ℓ_k²T. Optical (second order):
+  c₅k²(kT)⁵. Mixed: 1.78 × conformal.
+- The paper lists the physical meaning of T as open (f81b_dev §3, item 3).
+
+## 2. The readings of T, against the axioms
+
+**R1. The depth of the causal past of the needles that cross the source.** For a point source a pair is affected only
+where its needle crosses the source; the source must exist at the crossing, nothing more. Its earlier motion does not
+enter (the crossing lasts ~b/c; a moving lens is a boosted lens, and the substrate has no preferred frame,
+Axiom "Lorentz-invariant substrate"). With the past of the order as deep as the universe, T is cosmological for every
+real source, capped only by geometry: the Einstein radius of a background lens (the Earth, ~1 ly for a surface
+laboratory, f81b_dev §22–23). This is the reading the computations use. Consequence: f81b_dev §23, δU/U ≈ (8.8 m/r)⁷
+at a laboratory for Planck ℓ_k: excluded by laboratory tests by ~6 orders of magnitude at 1 m.
+
+**R2. The time since the source was assembled or last changed.** Not supported by the structure: by R1 the needle
+does not see the source's history, only its presence at the crossing. A laboratory mass has existed as matter for
+gigayears; its assembly as an object changes where it is, not whether needles crossing it see it.
+
+**R3. A growth (retarded) reading.** Axiom "Primacy of events" (an event is an act of realisation) and Axiom "Causal
+order" (time is the order) suggest that the response is fixed as the order grows, by the past. The BD operator is
+itself retarded (each element's term sums over its past). But a retarded split of the quadratic form keeps the long
+pairs that link the field point and the source through their interior, so the T⁵ growth is not removed; it is at most
+redistributed between past and future halves. Not a resolution as it stands; the growth law is open (status of
+Axiom "The order responds to matter").
+
+**R4. Stationarity to the needle's tolerance.** The needles carrying the age term tolerate a delay change of only
+c ~ ℓ_k²/L (~1e-86 m for L ~ 1 ly). But a point lens acts on a pair only at its crossing, so the source's own motion
+does not enter (R1); background fluctuations distort the needle without removing the lens's second-order effect on
+it (a smooth background changes the coefficient by O(1), §15 of f81b_dev used the flat needle). Not a resolution
+without a computation that is not in sight.
+
+**Conclusion of section 2.** No reading of T compatible with the axioms removes the laboratory problem. It is not a
+question of T; it is a property of the action as computed.
+
+## 3. Where the problem sits
+
+- The age terms are the τ⁶ survivor of the BD kernel, i.e. G(2) ≠ 0. The kernel is not an axiom: Axiom "The order
+  responds to matter" names the BD action as **the candidate action**, and the 3+1 BD coefficients (−1, 9, −16, 8) are
+  the unique four-layer kernel with G(1/2) = G(1) = G(3/2) = 0 (checked: G = 0 to 2e-15).
+- The local part (the Einstein–Hilbert stiffness of all three sectors, γ = 1, β = 1) does not come from needles.
+- Hypothesis H3 of the paper already anticipates that something beyond the expected BD action may have to regulate
+  the age term; the laboratory now says it must, at the τ⁶ order.
+
+## 4. A minimal kernel with G(2) = 0 (computed, conformal sector)
+
+Five layers, G(1/2) = G(1) = G(3/2) = G(2) = 0, the scale fixed by annihilating a constant field (the null row of
+F6.8a, J₀ = 0): **C5 = (−2, 28, −82, 88, −32)** (integers to 1e-8), G(5/2) = −2.659. Computed with the frozen F6.8a
+code, only the kernel table replaced in the process (diag/kern_c5.py, record diag/out/kern_c5_20261212.txt):
+
+| | BD | C5 |
+|---|---|---|
+| null row J₀/J (k 0.1) | 2.6e-6 | −1.6e-7 |
+| K̂ at k 0.2, 0.1, 0.05, 0.025 (age 8/k) | 0.673, 0.891, 0.966, 0.990 | 0.4616, 0.4901, 0.4975, 0.4992 |
+| K̂(2T) − K̂(T) at k 0.2, 0.1 | −3.5e-2, −8.8e-3 | −8.7e-5, −1.7e-6 |
+| asymptotic c_T at k 0.1, 0.2 | 0.1017, 0.1012 | 6.7e-5, 2.9e-4 |
+
+- The conformal stiffness of C5 tends to a constant, 1/2 in the BD normalisation a₄; with the operator normalised for
+  C5 (a₄′ = 2a₄) it is the Einstein–Hilbert value, and its local correction is smaller than BD's (1 − 2K̂ = 0.020 at
+  k 0.1 against 0.10).
+- **The conformal age term is gone at the leading order**: c_T drops from 0.10 to ~7e-5 at k 0.1 and grows as k², the
+  τ⁸ survivor (G(5/2)), i.e. suppressed by a further (kℓ_k)².
+- Mixed and optical sectors: running (section 6 will be filled).
+
+## 5. What C5 would change (derivation from the moment structure; not computed beyond section 4)
+
+- **Point mass, off the caustic:** the order-M² needle (f81b_dev §15) survives first at k = 4:
+  J = −(5/4)G(5/2) a₄ γ⁴ M², an extra factor ~γ(l_E/b)² ~ (ℓ_k/b)² against BD. The laboratory estimate falls from
+  ~4e6 (§23) by (ℓ_k/1 m)² to ~1e-64 (Planck ℓ_k). The red flag disappears.
+- **Point mass, near alignment:** the axis term γ^{1/3} carries G(2/3), unchanged in kind by C5; the tail of j(x)
+  (K x⁻², from G(2)) falls faster, so the pair integral of the core becomes 2πγ³ C_r′ with no logarithm.
+- **Plane-wave cusp (F6.8j, γ^{11/7}):** carries G(9/7), not removed by C5; its coefficient changes.
+- **Predictions of the paper that would go:** the conformal age term 0.10 k³ℓ_k²T (and with it the "tens of
+  micrometres" estimate and hypothesis H1, L* ~ fm), the mixed age term, the optical (kT)⁵ law at leading order. Each
+  would be replaced by the next survivor, smaller by (kℓ_k)².
+- **What stays:** the Einstein–Hilbert stiffness (to be confirmed for mixed and optical), γ = 1, β = 1 (F6.12 to be
+  re-run), the quantum layer (Q.1–Q.3 use the chain sum, not the BD kernel).
+
+## 6. Mixed and optical sectors with C5
+
+(to be filled from the running computation)
+
+## 7. Proposal (for the author)
+
+1. Record the laboratory problem of f81b_dev §21–23 as a finding of development: with the BD kernel and any reading
+   of T allowed by the axioms, the optical age term contradicts laboratory gravity.
+2. Adopt as a hypothesis (H6): the action of the order has a kernel with G(2) = 0, the minimal one being C5; the τ⁶
+   age terms are an artefact of the four-layer kernel.
+3. Test it by pre-registered cards: the three sectors' stiffness with C5 (re-running F6.8a, F6.8b2, F6.8c2 with the
+   kernel as a parameter), F6.12 (β) with C5, and the point-lens age term with C5 (F8.1b part A with G(2) = 0).
+4. Revise the predictions chapter only after those cards.

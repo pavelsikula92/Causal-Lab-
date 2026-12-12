@@ -1,0 +1,20 @@
+Five-layer kernel with G(2) = 0 against BD, conformal sector (development, decides nothing)
+
+unit solution (-1.0, np.float64(14.0), np.float64(-41.0), np.float64(44.0), np.float64(-16.0))  scale 2.000000017
+C5 = (-2.000000017, np.float64(28.000000238), np.float64(-82.000000698), np.float64(88.00000075), np.float64(-32.000000273))
+  BD: G(1/2), G(1), G(3/2), G(2), G(5/2) = -2.220e-15 +0.000e+00 +5.551e-16 +1.000e+00 +5.317e+00
+  C5: G(1/2), G(1), G(3/2), G(2), G(5/2) = +2.487e-14 +1.421e-14 +0.000e+00 +2.842e-14 -2.659e+00
+
+asymptotic conformal age coefficient c_T (F6.8a age_coefficient_asymptotic):
+  BD: k 0.1 +1.016597e-01   k 0.2 +1.012217e-01
+  C5: k 0.1 +6.701323e-05   k 0.2 +2.868217e-04
+
+K_hat (normalised with the BD a_4) at ages n/k, n = 8 and 16:
+  BD k 0.200: K(T) 0.673224  K(2T) 0.638269  dK -3.50e-02  null J0/J +2.2e-07
+  BD k 0.100: K(T) 0.891278  K(2T) 0.882508  dK -8.77e-03  null J0/J +2.6e-06
+  BD k 0.050: K(T) 0.965964  K(2T) 0.963764  dK -2.20e-03  null J0/J +1.2e-05
+  BD k 0.025: K(T) 0.989807  K(2T) 0.989277  dK -5.31e-04  null J0/J +5.3e-05
+  C5 k 0.200: K(T) 0.461574  K(2T) 0.461487  dK -8.69e-05  null J0/J -1.8e-06
+  C5 k 0.100: K(T) 0.490147  K(2T) 0.490145  dK -1.69e-06  null J0/J -1.6e-07
+  C5 k 0.050: K(T) 0.497510  K(2T) 0.497534  dK +2.34e-05  null J0/J +2.2e-05
+  C5 k 0.025: K(T) 0.499215  K(2T) 0.499525  dK +3.10e-04  null J0/J +3.9e-04
