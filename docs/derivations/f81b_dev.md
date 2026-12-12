@@ -581,3 +581,41 @@ relative size 458 c₅(ℓ_k/r)²(T/r)⁵, negative (it weakens the field), and 
 r ≈ R_E, falling as r⁻⁷. The coefficient rests on c₅ (one measured constant, scaling-limit series confirmed to
 1e-3) and on the age T = 13.8 Gyr; the conformal and mixed age terms (linear in T, Part II) are not included here.
 Open: K (inside R_E) and the order of limits (decision 71).
+
+## 19. K from the ring model (12 Dec 2026; diag/f81b_d2c.py; development, decides nothing)
+
+**Model.** For c, |Y| ≪ 1 the set {Φ < c} hugs the Einstein ring. Radially Φ is harmonic about the ring with curvature
+H_r(s) (closed form from the min over W; e.g. H_r = 1/s + G″/(1 + (s_l − s)G″), G″ = 1/(1 − s_l) + 2/X_E² for s < s_l).
+Along the ring the source offset adds, to first order in Y, **Y g(1 − cos φ) with g = X_E/(1 − s_l) at every slice**
+(φ = 0 at the outer image; φ = π is the inner image, where the set closes around the ring at c = 2Yg). Radial
+couplings and the shift of the ring are O(Y²), subleading. The radial integral gives (4√2/3)(c − u)^{3/2}H_r^{−1/2},
+and the s- and φ-integrals separate:
+
+    A(c, Y) = c^{−1/2} h(Y/c),  h(z) = (8√2/π) I_s ψ(gz),  I_s = ∫ds ρ_r(s)/√H_r(s),
+    ψ(r) = ∫dφ (1 − r(1 − cos φ))₊^{3/2} = √(2/r) Σ_n C_n (2r)^{−n}  (r > 1/2),  C_n = binom(2n, n) 4^{−n} B(n + ½, 5/2).
+
+**Checks** (record diag/out/f81b_d2c_20261212.txt):
+- H_r closed form against finite differences of the exact Φ of D2: agreement to ≤ 5e-8 at five slices.
+- Axis amplitude a = 16√2 I_s = 3.040118 against the computed 3.04007 (D2b part 1): 1.6e-5.
+- j(x) of the model against the collapse of D2b (γ 1e-3 / 1e-4 / 1e-5):
+
+| x | ring model | computed |
+|---|---|---|
+| 0 | 2.65536e-2 | 2.6554e-2 |
+| 0.3 | 8.3119e-3 | 8.286e-3 / 8.336e-3 / 8.301e-3 |
+| 1 | −2.7770e-3 | −2.757e-3 / −2.785e-3 / −2.796e-3 |
+| 3 | −1.085e-4 | −1.31e-4 / −1.19e-4 / −0.90e-4 |
+
+**K.** From the large-z series and the moment formula (only the c³ order survives):
+**K = −4.870e-4 at s_l = 1/2.** The direct x²j(x) of the model runs −6.23e-4, −5.40e-4, −5.07e-4, −4.96e-4 at
+x = 10, 30, 100, 300, approaching it as 1/x. In the impact variable w₀ = s_lY the coefficient K s_l² is symmetric under
+s_l ↔ 1 − s_l, as it must be: −1.174e-4, −1.202e-4, −1.218e-4, −1.202e-4, −1.174e-4 at s_l 0.1, 0.25, 0.5, 0.75, 0.9.
+
+**Consequences.**
+- K ≠ 0: the pair integral of the near-alignment region is 2πγ³[(4/3)K ln(1/γ) + finite], a genuine γ³ ln(1/γ)
+  term, **negative**, with (4/3)|K| ln(1/γ) ≈ 0.15 at γ ~ 1e-99 (Planck ℓ_k, cosmological T).
+- The sign agrees with the weak region (J = −a₃γ³ < 0, §15): the age term of a point mass has one sign over all
+  impact parameters.
+- §16, region 2/3, with K now computed: the enhancement factor "≲ 300 K" is 0.15; at 1 AU the estimate of §16 becomes
+  ~5e-54 (Planck ℓ_k) and ~2e-22 (1e-19 m). Still an order-of-magnitude chain inside R_E (the local conversion of J
+  to a field correction inside R_E is not done), but no unknown constant is left in it.
