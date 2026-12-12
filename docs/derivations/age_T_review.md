@@ -164,3 +164,22 @@ process; frozen code is untouched. Run time 6017 s on 2 processes.
 
 Reading (not a verdict): the C5 kernel keeps the Einstein–Hilbert structure that F6.12 tests (correct stiffness, small
 anisotropy) and reduces the finite-k deviation. Whether the reduction comes from the missing τ⁶ term is not shown here.
+
+## 10. The next conformal age term with C5 (development; diag/kern_c5_ct.py, record diag/out/kern_c5_ct_20261213.txt)
+
+The F6.8a asymptotic instrument c_T(k) = −(dK̂/dT)/k³ (ℓ_k = 1), at the default and a finer quadrature; rows that
+differ by more than 1e-3 are left out.
+
+| k | 0.8 | 0.6 | 0.4 | 0.3 | 0.2 | 0.15 | 0.1 |
+|---|---|---|---|---|---|---|---|
+| BD c_T | 0.09296 | 0.09673 | 0.09951 | 0.10051 | 0.10122 | 0.10147 | 0.10165 |
+| C5 c_T/k² | 6.604e-3 | 6.864e-3 | 7.055e-3 | 7.123e-3 | 7.175e-3 | 7.220e-3 | unresolved (5 %) |
+
+- Fit c + k²(d₁ ln(1/k) + d₀) over the resolved rows k ≤ 0.6: BD c = 0.10180; C5 c = 7.248e-3 (the two-parameter
+  form c + d k² gives 7.215e-3, so c ≈ 7.2e-3 to about 0.5 %).
+- **With C5 the conformal age term is a k⁵ law:** dK̂/dT = −7.2e-3 k⁵ℓ_k⁴ in the a₄ normalisation, i.e. relative to
+  the Einstein–Hilbert value (1/2) δK/K = −0.0145 k⁵ℓ_k⁴T, against BD's −0.102 k³ℓ_k²T. The ratio is 0.14 (kℓ_k)².
+- Below k ≈ 0.15 the asymptotic instrument does not resolve the C5 value (the BD-size integrands cancel to 1e-3);
+  the fit rests on k = 0.15 … 0.6.
+- Consequence (arithmetic, not a verdict): for any physical k the conformal age prediction drops by (kℓ_k)²; for
+  k ~ 1/(10 μm) and Planck ℓ_k that is ~1e-60. With C5 the theory keeps no observable age term in this sector.

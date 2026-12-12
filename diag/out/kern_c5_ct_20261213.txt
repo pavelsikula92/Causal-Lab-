@@ -1,0 +1,24 @@
+Conformal age coefficient c_T(k), BD against C5 (development, decides nothing)
+
+BD
+  k 0.80  c_T +9.296048e-02  fine +9.296048e-02  rel 1.6e-10  ok
+  k 0.60  c_T +9.673096e-02  fine +9.673096e-02  rel 2.0e-10  ok
+  k 0.40  c_T +9.951445e-02  fine +9.951445e-02  rel 5.7e-10  ok
+  k 0.30  c_T +1.005069e-01  fine +1.005069e-01  rel 1.3e-08  ok
+  k 0.20  c_T +1.012217e-01  fine +1.012216e-01  rel 3.7e-07  ok
+  k 0.15  c_T +1.014734e-01  fine +1.014730e-01  rel 3.8e-06  ok
+  k 0.10  c_T +1.016597e-01  fine +1.016513e-01  rel 8.3e-05  ok
+  k 0.05  c_T +1.021723e-01  fine +1.023527e-01  rel 1.8e-03  UNRESOLVED
+  fit c_T = c + k^2 (d1 ln(1/k) + d0) over 6 resolved rows k <= 0.6: c +1.01804e-01  d1 -4.853e-04  d0 -1.385e-02
+
+C5
+  k 0.80  c_T +4.226634e-03  fine +4.226634e-03  rel 1.1e-09  ok
+  k 0.60  c_T +2.470862e-03  fine +2.470862e-03  rel 8.9e-09  ok
+  k 0.40  c_T +1.128769e-03  fine +1.128769e-03  rel 5.0e-08  ok
+  k 0.30  c_T +6.410755e-04  fine +6.410772e-04  rel 2.6e-06  ok
+  k 0.20  c_T +2.869992e-04  fine +2.869985e-04  rel 2.3e-06  ok
+  k 0.15  c_T +1.625028e-04  fine +1.624535e-04  rel 3.0e-04  ok
+  k 0.10  c_T +7.846202e-05  fine +7.439250e-05  rel 5.5e-02  UNRESOLVED
+  k 0.05  c_T -4.640039e-04  fine +2.437407e-03  rel 1.2e+00  UNRESOLVED
+  fit c_T/k^2 = c + k^2 (d1 ln(1/k) + d0) over 5 resolved rows k <= 0.6: c +7.24819e-03  d1 -4.345e-04  d0 -8.435e-04
+

@@ -90,7 +90,8 @@ band, or M2 fails by more than a factor 10. **UNDECIDED** otherwise. The bands a
 |---|---|---|---|
 | null row J₀/J (k 0.1) | 2.6e-6 | −1.6e-7 | §4 |
 | conformal K̂, k 0.2 / 0.1 / 0.05 / 0.025 | 0.673 / 0.891 / 0.966 / 0.990 | 0.4616 / 0.4901 / 0.4975 / 0.4992 | §4 |
-| conformal c_T, k 0.1 | 0.1017 | 6.7e-5 | §4 |
+| conformal c_T, k 0.1 | 0.1017 | 6.7e-5 (not resolved, §10) | §4 |
+| conformal age law (fit k 0.15–0.6) | c_T → 0.1018 | c_T/k² → 7.2e-3 (k⁵ law) | §10 |
 | mixed K(T), K(2T), k 0.06 | 0.9524, 0.9527 | 0.496434, 0.496387 | §6 |
 | optical K(T), K(2T), k 0.12 | 0.8002, 0.7955 | 0.481317, 0.481303 | §6 |
 | optical, k 0.06 | 0.9370, 0.9354 | not resolved at mult 1 (1.5e-3) | §6 |
