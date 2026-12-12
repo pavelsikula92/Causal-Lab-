@@ -119,3 +119,28 @@ a₄ (so the Einstein–Hilbert value is 1 for BD and 1/2 for C5); ages n = kT =
 3. Test it by pre-registered cards: the three sectors' stiffness with C5 (re-running F6.8a, F6.8b2, F6.8c2 with the
    kernel as a parameter), F6.12 (β) with C5, and the point-lens age term with C5 (F8.1b part A with G(2) = 0).
 4. Revise the predictions chapter only after those cards.
+
+## 8. The point-lens age term with C5 (computed; diag/kern_c5_lens.py, record diag/out/kern_c5_lens_20261212.txt)
+
+The F8.1b tools run with the kernel table replaced in the process.
+
+| | BD | C5 |
+|---|---|---|
+| G(2/3) (axis term γ^{1/3}) | 0.08359 | 0.11145 |
+| G(2) | 1 | 0 (to 1e-14) |
+| G(5/2) | 5.317 | −2.659 |
+
+- **Near alignment** (ring model, f81b_dev §19): with C5 the axis term stays (j(0) = 0.0354 against 0.0266), but the
+  tail of j(x) falls as x⁻³ instead of x⁻² (x³j = 1.30e-3, 8.3e-4, 8.6e-4, 1.06e-3 at x = 3, 10, 30, 100; BD: x²j → K).
+  So ∫x j dx converges: the pair integral of the core is 2πγ³C_r′ with **no logarithm**.
+- **Off the caustic, order M²:** the moments now remove k = 0 … 3, and J = −(5/4)G(5/2)a₄γ⁴M². The direct BD integral
+  of the series agrees with it (1.021, 1.017 at γ 3e-2, 1e-2, the γ⁵ term and the quadrature floor ~2e-17 at smaller γ).
+  Against BD, in physical units:
+
+      J_C5 / J_BD = (5/4) G_C5(5/2) (F₄/F₃) ℓ_k²/(2l₂b²) = −1.33 (ℓ_k/b)²   (s_l = 1/2).
+
+  The C5 term has the opposite sign and is smaller by (ℓ_k/b)². The laboratory estimate of f81b_dev §23 (~4e6 at 1 m,
+  Planck ℓ_k) becomes ~5e-64. With C5 the young region outside R_E is harmless for any ℓ_k up to ~1e-8 m at 1 m.
+
+Reading (not a verdict): with the minimal G(2) = 0 kernel the point mass has no problematic age term anywhere: off the
+caustic it is (ℓ_k/b)² smaller than with BD, and near alignment it is a pure γ³ with a finite coefficient.

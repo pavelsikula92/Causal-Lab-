@@ -1,0 +1,29 @@
+Point-lens age term with the five-layer kernel C5 (development, decides nothing)
+
+  BD: G(2/3) +8.358753e-02  G(2) +1.000e+00  G(5/2) +5.317362e+00  g0(0) -1.0
+  C5: G(2/3) +1.114500e-01  G(2) +0.000e+00  G(5/2) -2.658681e+00  g0(0) -2.0
+
+near alignment, ring model (s_l 1/2): j(x), x^2 j, x^3 j
+  BD x    0.0  j +2.655359e-02  x^2 j +0.0000e+00  x^3 j +0.0000e+00
+  BD x    0.3  j +8.311866e-03  x^2 j +7.4807e-04  x^3 j +2.2442e-04
+  BD x    1.0  j -2.776958e-03  x^2 j -2.7770e-03  x^3 j -2.7770e-03
+  BD x    3.0  j -1.084707e-04  x^2 j -9.7624e-04  x^3 j -2.9287e-03
+  BD x   10.0  j -6.228024e-06  x^2 j -6.2280e-04  x^3 j -6.2280e-03
+  BD x   30.0  j -6.000940e-07  x^2 j -5.4008e-04  x^3 j -1.6203e-02
+  BD x  100.0  j -5.074751e-08  x^2 j -5.0748e-04  x^3 j -5.0748e-02
+  C5 x    0.0  j +3.540479e-02  x^2 j +0.0000e+00  x^3 j +0.0000e+00
+  C5 x    0.3  j +6.792021e-02  x^2 j +6.1128e-03  x^3 j +1.8338e-03
+  C5 x    1.0  j -6.474415e-03  x^2 j -6.4744e-03  x^3 j -6.4744e-03
+  C5 x    3.0  j +4.817691e-05  x^2 j +4.3359e-04  x^3 j +1.3008e-03
+  C5 x   10.0  j +8.262174e-07  x^2 j +8.2622e-05  x^3 j +8.2622e-04
+  C5 x   30.0  j +3.201456e-08  x^2 j +2.8813e-05  x^3 j +8.6439e-04
+  C5 x  100.0  j +1.057601e-09  x^2 j +1.0576e-05  x^3 j +1.0576e-03
+
+off the caustic, order M^2 (Y 4, s_l 1/2): series a_0..a_5, BD integral against the first surviving term
+  BD gamma   3e-03  J2 -2.04349039e-14  first survivor (k=3) -2.04083134e-14  ratio 1.00130
+  BD gamma   1e-03  J2 -7.54166064e-16  first survivor (k=3) -7.55863461e-16  ratio 0.99775
+  C5 gamma   3e-02  J2 +1.50918059e-13  first survivor (k=4) +1.47746227e-13  ratio 1.02147
+  C5 gamma   1e-02  J2 +1.85507147e-15  first survivor (k=4) +1.82402749e-15  ratio 1.01702
+  C5 gamma   3e-03  J2 +3.23876503e-17  first survivor (k=4) +1.47746227e-17  ratio 2.19211
+
+C5/BD off the caustic = (5/4) G_C5(5/2) (F4/F3) l_k^2/(2 l2 b^2) = -1.3340 (l_k/b)^2  (F3 7.7400e-04, F4 2.2481e-04 at s_l 1/2)
