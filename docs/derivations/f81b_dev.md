@@ -548,3 +548,36 @@ limit: a k-dependent c₅ would change the tail exponent.
 
 Reading (not a verdict): the estimate of §16 for region 1 stands on a computed kernel, not on an analogy; its
 remaining uncertainty is the coefficient check (1–2) and K for the regions inside R_E.
+
+## 18. Calibration, second part: the far field outside R_E as a linear response (12 Dec 2026; derivation and arithmetic; development, decides nothing)
+
+The static field equation with the age term is, mode by mode, K̂(k) k² Ũ = −4πGρ̃, with 1 − K̂ ⊃ c₅(kℓ_k)²(kT)⁵ in the
+optical sector (F6.8e3; §17). This is the action at order U², hence the field equation at order U: the response to a
+point mass is linear in M, as it must be, and the absence of an O(M) needle change (§14) is the absence of a tadpole,
+not of a linear response. To first order in 1 − K̂:
+
+    Ũ = −(4πGM/k²)[1 + c₅ℓ_k²T⁵k⁷],   δU(r) = −4πGM c₅ℓ_k²T⁵ ∫d³k/(2π)³ e^{ik·r} k⁵ .
+
+With ∫d³k/(2π)³ e^{ik·r}k^ν = 2^ν Γ((3 + ν)/2)/(π^{3/2}Γ(−ν/2)) r^{−3−ν} (check: ν = −2 gives 1/(4πr)), ν = 5 gives
+−36.476 r⁻⁸, so, against U = −GM/r,
+
+    δU/U = −458.4 c₅ (ℓ_k/r)² (T/r)⁵   (optical age term, r ≳ R_E).
+
+The r⁻⁸ of δU is the field-equation side of the b⁻¹⁰ needle of §15 (one inverse Laplacian, r² apart).
+
+| ℓ_k | r = R_E ≈ 2900 AU | 1e4 AU | 1e5 AU |
+|---|---|---|---|
+| Planck | −4.4e-46 | −8.3e-50 | −8.3e-57 |
+| 1e-19 m | −1.7e-14 | −3.2e-18 | −3.2e-25 |
+
+Validity: the order-U kernel holds where the pairs that carry the field at r are off the caustic, i.e. r ≳ R_E
+(§14–15). Inside R_E, including the planetary system, region 2 of §16 applies (J ∝ b⁻², coefficient K) and the
+relative correction falls further inward (§16). The global pair sum of the order-M² action is dominated by its inner
+boundary b ~ R_E (∫b⁻⁹db), so its T-dependence is not a test of the kernel; the local check is the pair of powers
+r⁻⁸ ↔ b⁻¹⁰ (item 2 of §17 is withdrawn in this form).
+
+Reading (not a verdict): outside the Einstein radius the age term of a point mass is a linear-response correction of
+relative size 458 c₅(ℓ_k/r)²(T/r)⁵, negative (it weakens the field), and for ℓ_k ≤ 1e-19 m at most ~1e-14 at
+r ≈ R_E, falling as r⁻⁷. The coefficient rests on c₅ (one measured constant, scaling-limit series confirmed to
+1e-3) and on the age T = 13.8 Gyr; the conformal and mixed age terms (linear in T, Part II) are not included here.
+Open: K (inside R_E) and the order of limits (decision 71).
