@@ -1,6 +1,6 @@
 # Card F6.8i (draft 0, 7 Dec 2026): the static response of an old field, ε ≥ 4π²
 
-**Status: draft 0, 7 Dec 2026. Not frozen.** Step 1 of the sequence of decision 64 (after F6.12 and F8.7). The
+**Status: draft 0, 7 Dec 2026, with section 8 (12 Dec) toward draft 1. Not frozen.** Step 1 of the sequence of decision 64 (after F6.12 and F8.7). The
 numbers in section 5 come from development (docs/derivations/f68i_dev.md §8 and §9) and decide nothing.
 
 Origin:
@@ -142,3 +142,24 @@ diag/f68i_d5.py gives the full grid; its numbers will be added here before the f
 - Development: diag/f68i_d5.py (census, constants, Ψ grid).
 - Test file: phases/F6_order_dynamics/F6_08i_old_field.py, built from diag/f68i_d5.py (parts A1: census and Ψ grid;
   A2: the cusp law at ε 50 and 100, from the F6.8j code). Constants of A2 written in before the run.
+
+## 8. Toward draft 1 (12 Dec 2026; choices delegated by the author on 12 Dec, "to už nechám na tobě"; not frozen)
+
+Decision 70 replaced the form of this draft (γ → 0 first) by the fixed-γ form. The D7 runs (f68i_dev §18–21) fix how
+the fixed-γ quantity can be measured. Choices for draft 1:
+
+1. **Measured quantity: the core of the patch.** Q_core(ε, γ) over |σ̂| ≤ 6 (the rows above the instrument floor at
+   every γ), against the near-field quadrature on the same rows. Core ex/nf at ε 200: 1.0022, 0.9825, 0.9883 at
+   γ 1e-3, 2.5e-4, 6.25e-5; at ε 100, γ 1e-3: 1.0003 (whole patch).
+2. **Tails reported, not judged.** Beyond |σ̂| ≈ 6 the rows either leave the cusp window (γ 1e-3 at ε 200: the exact
+   needle exceeds the cusp form and does not decay, §19) or fall to the floor of about 1e-9 per phase (γ 6.25e-5,
+   cross-platform check, §21). A power-law tail fit is used only where its exponent exceeds 1 on both sides and the
+   outer phases lie at least 100 times above the floor; otherwise the whole-patch Q is reported as "not determined".
+3. **Finite range kept apart from infinity (decision 70, condition 3).** The card judges Q_core on the computed
+   range ε ≤ 200 at the frozen γ values; any statement about ε → ∞ is a separate, labelled extrapolation, made only
+   with a method verified on the computed range (condition 4), e.g. the kink model checked against these rows.
+4. **The role for F8.1b has changed.** F8.1b development (f81b_dev §11–17) shows that a point mass has no analogue of
+   the plane-wave cusp enhancement: the near-alignment region of a point lens enters at the integer order γ³ (times at
+   most a logarithm), and off the caustic the age term starts at M² with a b⁻¹⁰ tail. F6.8i therefore no longer
+   carries the far field of a point mass; it remains the test of the static response of an old, extended wave field.
+   Section "Why" is to be rewritten accordingly in draft 1.
