@@ -144,3 +144,23 @@ The F8.1b tools run with the kernel table replaced in the process.
 
 Reading (not a verdict): with the minimal G(2) = 0 kernel the point mass has no problematic age term anywhere: off the
 caustic it is (ℓ_k/b)² smaller than with BD, and near alignment it is a pure γ³ with a finite coefficient.
+
+## 9. F6.12 anisotropy check with C5 at one k (development; diag/kern_c5_beta.py, record diag/out/kern_c5_beta_20261212.txt)
+
+The F6.12 directional instrument (16 directions, n = 4, T = 4/k) runs at k = 0.12 with the kernel table replaced in the
+process; frozen code is untouched. Run time 6017 s on 2 processes.
+
+| k = 0.12 | BD (F6.12 main record 20261206T161005Z) | C5 |
+|---|---|---|
+| D20 | −1.879107e-03 | −9.074842e-04 |
+| D21 | +4.564577e-04 | +3.334843e-05 |
+| K̂_dir = −8 D20/k² | 1.043949 (EH = 1) | 0.504158 (EH = 1/2) |
+| β − 1 = D21/(3 D20) | −0.080971 | −0.012249 |
+
+- K̂_dir sits 0.8 % above the C5 continuum value 1/2 (BD: 4.4 % above 1).
+- The finite-k anisotropy β − 1 is 6.6× smaller with C5.
+- Limit: one k only. For BD, β → 1 came from a five-k fit (β0 = 1.00006). The same fit with C5 needs the full F6.12 set
+  (~70 CPU-h), which is a job for the author's PC. This table does not replace that fit.
+
+Reading (not a verdict): the C5 kernel keeps the Einstein–Hilbert structure that F6.12 tests (correct stiffness, small
+anisotropy) and reduces the finite-k deviation, as expected when the τ⁶ term no longer contributes.
