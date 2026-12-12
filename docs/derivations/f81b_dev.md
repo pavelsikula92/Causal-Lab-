@@ -264,3 +264,44 @@ A(c, Y) for s_l = 0.5 (24 Gauss points in s, polar grid 3000 × 720 about the ax
 - Not yet done: other s_l; the s-structure (which slices carry the c^{−1/2}); the map from c to the BD variable and the
   survival of this c^{3/2} under the BD moments; and the units, where §9 suggests M^{−1/2}. These decide whether the
   point lens adds a non-analytic age term, and how large it is.
+
+## 11. D2b: the BD moments acting on the point-lens needle (12 Dec 2026; diag/f81b_d2b.py; development, decides nothing)
+
+The age term of one pair is taken in the form of the plane wave (f68i_dev §5): J = ∫₀^∞ds g₀(s² A(γs)), with the
+point-lens needle A(c, Y) of §9–10 in place of the plane-wave one. The map from γ to physical units (D3) is not made
+here; the question is only which powers of γ survive the moments.
+
+**Part 1: exact alignment (computed; record diag/out/f81b_d2b_20261212.txt).** At Y = 0 the field is axisymmetric, so
+A(c, 0) is computed with one azimuth and 40000 radial nodes (flat check A = 1.000000).
+- A c^{1/2} = 3.04007 for 1e-7 ≤ c ≤ 1e-4 (local slope −0.5000 ± 0.0002), 3.0462 at c = 0.1.
+- If A = a c^{−1/2}, J = (2/3) a^{−2/3} G(2/3) γ^{1/3}, with G(z) = ∫v^{z−1}g₀(v)dv. The moments remove G(1/2), G(1),
+  G(3/2) (all 0 to 1e-15), but G(2/3) = 0.0835875.
+- Computed J / prediction: 1.000016, 1.000008, 1.000004, 0.999968, 1.0005, 0.9996, 1.0020 for γ = 1e-2 … 1e-5 (the
+  last three limited by the noise of the needle table at c ≤ 1e-6).
+- So **on the axis the moments do not remove the ring needle: J ∝ γ^{1/3}**, far above the smooth γ³ (the plane-wave
+  cusp gives γ^{11/7} only after the integral over its unfolding plane).
+
+**Part 2: off the axis, the scaling (derivation; numerical check running).** With A(c, Y) = c^{−1/2} h(|Y|/c) for
+c, |Y| ≪ 1 (§10), substituting s = γ^{1/3} t:
+
+    J(Y, γ) = γ^{1/3} j(x),   j(x) = ∫dt g₀(t^{3/2} h(x/t)),   x = |Y| / γ^{4/3}.
+
+The pair integral over the transverse offset then scales as ∫d²Y J = 2π γ^{1/3} γ^{8/3} ∫x dx j(x) = **2π γ³ ∫x dx
+j(x)**: the near-alignment region contributes at the integer power γ³, the order of the smooth term, not at a
+fractional one. For large x the two images are separate and A is analytic in c/|Y| (a line minimum with a
+two-dimensional transverse section gives integer powers of c); h = b z^{−1/2}(1 + e₁/z + e₂/z² + e₃/z³ + …). The
+moments remove the orders z^0 … z^{−2} (G(1/2), G(1), G(3/2)), and the first survivor, G(2) = 1, gives j ≈ K x^{−2}.
+If K ≠ 0 the integral is logarithmic, and
+
+    ∫d²Y J ≈ 2π γ³ [ (4/3) K ln(1/γ) + finite ],
+
+with the finite part from |Y| ~ γ^{4/3} up to the edge of the strong-lens region. So the point lens would add
+**γ³ ln(1/γ)**, enhanced over the smooth γ³ by a logarithm only. Not yet checked:
+- the collapse J/γ^{1/3} = j(x) (running: x 0.3 … 10 at γ 1e-2 and 1e-3);
+- K: it needs the off-axis needle to relative order (c/|Y|)³, beyond what a grid gives; a semi-analytic expansion of
+  ∫d²X[c − Φ]₊ about the two image rays is needed, including the end layers s ≲ c where the expansion is not uniform;
+- other s_l; the map γ ↔ (ℓ_k, L, R_s) and with it the M-dependence (D3).
+
+Reading (not a verdict): the red-flag chain of §1–4 transferred the plane-wave cusp exponent 11/7 to the Sun; decision
+71 forbade that, and the sketch here gives the point lens a different and much weaker non-analytic term after the
+pair integral. Whether K ≠ 0, and its size, decide whether anything beyond the smooth γ³ remains.
