@@ -520,3 +520,31 @@ so the relative correction falls inward as (b/R_E)².
 - This is an order-of-magnitude chain, not a computation. What would make it one: K (region 2/3); the calibration of
   the pair-language J against K̂ (so that region 1 is computed with the point-mass J of §15 instead of the plane-wave
   c₅); the k-dependence of c₅ beyond kℓ_k = 0.13; the order of limits (decision 71). These are the remaining D3 items.
+
+## 17. Calibration, first part: the weak region is the plane-wave kernel, and the powers agree (12 Dec 2026; derivation; development, decides nothing)
+
+**Exactness of region 1 at order M².** The expected action of a static field, expanded to second order in the field,
+is a translation-invariant quadratic form: E₂[U] = ∫d³k Π(k, T)|Ũ(k)|². A plane wave measures Π(k, T) mode by mode;
+F6.8e3 and the q² series of f68f_dev §7 give its optical age part, 1 − K̂ ⊃ c₅k²(kT)⁵, i.e. Π_age ∝ |k|⁷T⁵ (in units
+of the Einstein–Hilbert Π_EH ∝ k², times k² × k⁵), the series and the brute force agreeing to 1e-3 with no free
+constant. For a point mass the same Π applies at order M² without further assumption. So region 1 of §16 is not a
+heuristic transfer: at order M² it is the plane-wave kernel, valid where the order-M² truncation holds (pairs off the
+caustic, b ≳ R_E, §14–15).
+
+**Cross-check of powers (passes).** |k|⁷ is odd in |k|, hence non-analytic in k², and its Fourier transform in three
+dimensions falls as r^{−3−7} = r^{−10}. The point-lens needle of §15, derived independently in position space, gives
+J ∝ b^{−10}. The two calculations agree on the power. This also supports taking c₅ independent of k in the scaling
+limit: a k-dependent c₅ would change the tail exponent.
+
+**What the quantitative calibration still needs** (not done):
+1. The coefficient: Fourier transform of c₅k²(kT)⁵ Π_EH applied to Ũ = −4πGM/k², against the pair sum of
+   J = −F(s_l)ℓ_k⁶R_s²L²/(8l₂³b¹⁰) over the pairs of the age layer. This needs Π_EH in the normalisation of E[S]
+   (K̂ = ∂²E/(6k²) of Part II) written in the pair language.
+2. The age power: the pair sum must reproduce T⁵. Per pair J ∝ L² (L ≈ T); the remaining T³ must come from the
+   measure of the age layer (T/(2l₂) per direction) and from the dependence of F on s_l (F ∝ s_l⁷ for s_l → 0, from the
+   integrals of §15). Not yet assembled.
+3. The k-dependence of c₅ at kℓ_k ≪ 0.13 beyond the argument above (the series is the scaling limit; its O(k²)
+   corrections were seen at the 1e-3 level in f68f_dev §7).
+
+Reading (not a verdict): the estimate of §16 for region 1 stands on a computed kernel, not on an analogy; its
+remaining uncertainty is the coefficient check (1–2) and K for the regions inside R_E.
