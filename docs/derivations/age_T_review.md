@@ -163,4 +163,4 @@ process; frozen code is untouched. Run time 6017 s on 2 processes.
   (~70 CPU-h), which is a job for the author's PC. This table does not replace that fit.
 
 Reading (not a verdict): the C5 kernel keeps the Einstein–Hilbert structure that F6.12 tests (correct stiffness, small
-anisotropy) and reduces the finite-k deviation, as expected when the τ⁶ term no longer contributes.
+anisotropy) and reduces the finite-k deviation. Whether the reduction comes from the missing τ⁶ term is not shown here.
