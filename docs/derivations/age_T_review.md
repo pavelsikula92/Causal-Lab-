@@ -88,9 +88,27 @@ code, only the kernel table replaced in the process (diag/kern_c5.py, record dia
 - **What stays:** the Einstein–Hilbert stiffness (to be confirmed for mixed and optical), γ = 1, β = 1 (F6.12 to be
   re-run), the quantum layer (Q.1–Q.3 use the chain sum, not the BD kernel).
 
-## 6. Mixed and optical sectors with C5
+## 6. Mixed and optical sectors with C5 (computed; diag/kern_c5_mo.py, record diag/out/kern_c5_mixed_optical_20261212.txt)
 
-(to be filled from the running computation)
+Rows of the frozen F6.8b2 (mixed) and F6.8c (optical) codes, kernel table replaced in the process, BD normalisation
+a₄ (so the Einstein–Hilbert value is 1 for BD and 1/2 for C5); ages n = kT = 4 and 8:
+
+| sector, k | BD: K(T), K(2T) | C5: K(T), K(2T) | C5 × 2 |
+|---|---|---|---|
+| mixed, 0.12 | 0.8490, 0.8501 | 0.485890, 0.485875 | 0.9718 |
+| mixed, 0.06 | 0.9524, 0.9527 | 0.496434, 0.496387 | 0.9929 |
+| optical, 0.12 | 0.8002, 0.7955 | 0.481317, 0.481303 | 0.9626 |
+| optical, 0.06 | 0.9370, 0.9354 | 0.49519, 0.49460 (mult 1); 0.495207, 0.496094 (mult 1.5) | 0.9904 |
+
+- **Stiffness:** with C5 every sector tends to 1/2 in the BD normalisation, i.e. to the Einstein–Hilbert value with the
+  C5 operator normalised (a₄′ = 2a₄), and closer to it than BD at the same k (mixed 0.993 against 0.952, optical 0.990
+  against 0.937 at k 0.06). The mixed row equals the conformal row to 1e-5 (as for BD, Kab ≈ Kc).
+- **Age dependence:** optical at k 0.12, K(2T) − K(T) = −1.4e-5 with C5 against −4.7e-3 with BD (330 times smaller);
+  mixed at k 0.12, −1.5e-5 against +1.1e-3. At k 0.06 the optical row at T = 133 is not resolved at the default
+  quadrature (mult 1.5 moves it by 1.5e-3), so the two-age difference there (and BD's) is below the resolution; a
+  pre-registered card would use the fits and resolution levels of F6.8b2/F6.8c2.
+- Reading: the minimal G(2) = 0 kernel keeps the Einstein–Hilbert stiffness in all three static sectors and removes
+  the leading age terms where they are resolved. This is development, not a test.
 
 ## 7. Proposal (for the author)
 
