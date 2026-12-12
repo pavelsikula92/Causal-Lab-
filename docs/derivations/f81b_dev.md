@@ -701,3 +701,40 @@ masses, whose Einstein radius is below a metre and whose pairs outside it are yo
 paper invokes ("every long-lived field is old") does not hold for an isolated point mass outside its Einstein radius.
 Item 2 decides whether it holds for a laboratory mass in the real background. This is a question for the author before
 any card on the laboratory or the solar system is frozen.
+
+## 22. The background, first estimate: the Earth caps the effective age of laboratory needles at about one light-year (12 Dec 2026; estimate; development, decides nothing)
+
+**A geometric fact.** For a point lens the first-arrival (outer) image of every pair passes at b₊ ≥ R_E(pair)
+(b₊b₋ = R_E², b₊ ≥ b₋). The needle at small c follows the first-arrival ray (the inner image enters only at c above
+its delay). So **no needle of a pair with R_E(pair) > d passes within d of the lens.**
+
+**Applied to a laboratory on the Earth.** The young-kernel growth ∝ T⁵ comes from long pairs with the laboratory mass
+near their middle (s_l ~ 1/2; for s_l → 0 the needle carries F ∝ s_l⁷, §15). Such a pair of length D passes the Earth
+at about the same s_l, with R_E(Earth, pair) = √(R_{s,⊕}D/2). Its needle can pass through a laboratory at the Earth's
+surface only if R_E < R_⊕, i.e.
+
+    D < D_⊕ = 2R_⊕²/R_{s,⊕} = 9.2e15 m ≈ 1 light-year   (the Sun alone: 2 AU²/R_{s,☉} ≈ 1600 ly).
+
+Longer symmetric pairs are lensed by the Earth around the laboratory, not through it. In the young kernel T is then
+replaced by an effective age of order D_⊕ for laboratory gravity (asymmetric pairs reach further but carry F ∝ s_l⁷;
+the factor is O(1), not computed).
+
+| ℓ_k | δU/U at 1 m, T_eff = D_⊕ | ℓ_k needed for 1e-5 |
+|---|---|---|
+| Planck | 2e6 | 3e-41 m |
+| 1e-19 m | 9e37 | |
+
+Reading (not a verdict):
+- The background matters enormously: it lowers the laboratory estimate of §21 from ~1e57 to ~1e6 (Planck ℓ_k). It
+  does not remove the red flag: with T_eff ~ 1 ly the optical young kernel still exceeds Newton by about six orders of
+  magnitude at 1 m, unless ℓ_k ≲ 3e-41 m (sub-Planckian) or the physical age of a laboratory field is far shorter than
+  a year (the open meaning of T).
+- Not included, each able to change the estimate by orders of magnitude: rays through the Earth's interior (the order
+  is transparent to gravity; an extended lens has first-arrival rays inside, which weakens the cap); the asymmetric
+  pairs (O(1)); the conformal and mixed age terms; any nonlinearity of the laboratory mass inside the background's
+  strong region (pairs with D > D_⊕ whose rays hug the Earth's ring do not pass the laboratory, so they do not see the
+  laboratory mass at all at this order).
+- This is the most important open point of F8.1b: the far field of the Sun is safe (§16–20), but laboratory gravity is
+  a test the optical age term, as it stands, fails by a wide margin unless the meaning of T or the interior lensing
+  changes the effective age. A decision of the author is needed on how to proceed (the meaning of T; whether to compute
+  the interior-lensing cap; whether the laboratory is in scope of F8.1b or a new card).
