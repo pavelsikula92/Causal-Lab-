@@ -296,8 +296,31 @@ If K ≠ 0 the integral is logarithmic, and
     ∫d²Y J ≈ 2π γ³ [ (4/3) K ln(1/γ) + finite ],
 
 with the finite part from |Y| ~ γ^{4/3} up to the edge of the strong-lens region. So the point lens would add
-**γ³ ln(1/γ)**, enhanced over the smooth γ³ by a logarithm only. Not yet checked:
-- the collapse J/γ^{1/3} = j(x) (running: x 0.3 … 10 at γ 1e-2 and 1e-3);
+**γ³ ln(1/γ)**, enhanced over the smooth γ³ by a logarithm only.
+
+**Part 2, the collapse (computed; record diag/out/f81b_d2b_part2c_20261212.txt).** A(c, Y) off the axis on a polar
+annulus that holds both image rays (600 × 16000 nodes per slice, one annulus per decade of c, 25 values per decade;
+against the axis grid at Y = 0: 2.5e-4 at c = 1e-5, 1e-5 at 1e-3; doubling both node counts at Y = 1e-4 changes A by
+2e-4 at c = 1e-5).
+
+| x = \|Y\|/γ^{4/3} | j at γ = 1e-3 | 1e-4 | 1e-5 |
+|---|---|---|---|
+| 0 (part 1) | 2.6554e-2 | 2.6554e-2 | 2.6554e-2 |
+| 0.3 | 8.286e-3 | 8.336e-3 | 8.301e-3 |
+| 1 | −2.757e-3 | −2.785e-3 | −2.796e-3 |
+| 3 | −1.31e-4 | −1.19e-4 | −0.90e-4 |
+| 10 | 1e-6 | 1.7e-5 | −3.4e-5 |
+
+- The scaling J = γ^{1/3} j(|Y|/γ^{4/3}) holds over two decades of γ to 0.6 % at x = 0.3 and 1.5 % at x = 1: the
+  near-alignment region is confirmed, and with it the γ³ of its pair integral.
+- j falls fast and changes sign near x ≈ 0.6. The noise floor of j is about 3e-5 (x = 10 scatters around zero), so
+  the tail K x^{−2}, and K itself, are below what this grid resolves; j(3) ≈ −1e-4 is compatible with |K| of order
+  1e-3. K is not determined.
+- Instrument history (kept): the first part-2 run cut the s-integral where the on-axis power law put it (a bug of
+  J_of, record f81b_d2b_part2_20261212.txt, superseded); the second used 5 needle values per decade, too few at the
+  threshold where the second image enters (kink of A at c ≈ ΔΦ), and scattered by 1e-3 (part2b, superseded).
+
+Not yet checked:
 - K: it needs the off-axis needle to relative order (c/|Y|)³, beyond what a grid gives; a semi-analytic expansion of
   ∫d²X[c − Φ]₊ about the two image rays is needed, including the end layers s ≲ c where the expansion is not uniform;
 - other s_l; the map γ ↔ (ℓ_k, L, R_s) and with it the M-dependence (D3).
