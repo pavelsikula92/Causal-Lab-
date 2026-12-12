@@ -154,5 +154,16 @@ def main():
               f"J3 {J3: .6e}  direct {Js[0]: .6e} {Js[1]: .6e} {Js[2]: .6e}  (fit resid {resid:.1e})", flush=True)
 
 
+def born_check():
+    """The needle change off the caustic against M: first order vanishes by the mean-value property (section 14)."""
+    print("F8.1b-dev D3(a) Born check: A - 1 against M at Y 4 (development, decides nothing)\n")
+    print("c, A - 1 at M 1e-2, 2e-2, 4e-2, ratios (4 = quadratic, 2 = linear):")
+    y = 4.0
+    for c in (0.01, 0.1, 1.0, 4.0):
+        d = [A_one([c], y, M=M)[0] - 1 for M in (1e-2, 2e-2, 4e-2)]
+        print(f"  {c:5.2f}  {d[0]:.6e} {d[1]:.6e} {d[2]:.6e}  {d[1] / d[0]:.6f} {d[2] / d[1]:.6f}", flush=True)
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    born_check() if "--born" in sys.argv else main()

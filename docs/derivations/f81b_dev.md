@@ -405,3 +405,39 @@ order): Φ = M Φ₁ + M² Φ₂ + … about the straight line, A = 1 + M A₁(c
 Shapiro-type delay along the unperturbed needle. That answers the first frozen D3 check directly (the term linear in M,
 and whether it survives the moments at γ³), and it gives the large-|Y| end of the pair integral that §12 (condition 2)
 needs. The numerical needle remains usable near the core, where A − 1 is of order one.
+
+## 14. D3(a): the term linear in M vanishes off the caustic (12 Dec 2026; derivation, checked numerically; development, decides nothing)
+
+**Derivation.** To first order in M about the straight pair, Φ = Φ₀ + MΦ₁ with Φ₀ = |X − X̄(s)|²/(2s(1 − s)) and,
+from the closed form of §9 (Fermat stationarity: the path change is second order),
+
+    Φ₁(s, X) = −ln|W(s, X)|² + ln|W₀|²,   W = W₀ + α(s)(X − X̄(s)),   W₀ = s_l Y,
+
+W the crossing of the lens plane by the segment of x → z → y that crosses it, α = (1 − s_l)/(1 − s) for s < s_l and
+s_l/s for s > s_l. The needle changes by A₁(c) = −(6/π)c⁻² ∫ds ∫_{Φ₀<c} Φ₁ d²X. The region Φ₀ < c of a slice is a disc
+about X̄(s); its image in W is a disc about W₀ of radius α√(2cs(1 − s)). **ln|W|² is harmonic in two dimensions**, so
+its mean over a disc that does not contain W = 0 is its value at the centre, and the slice integral of Φ₁ vanishes.
+The largest image disc (s → s_l) reaches the mass when c > s_l|Y|²/(2(1 − s_l)), i.e. when the needle encloses the
+mass. Hence
+
+    A₁(c) = 0  exactly for c < c₁(Y) = s_l|Y|²/(2(1 − s_l))  (|Y|²/2 at s_l = 1/2).
+
+In the BD integral c = γs, so the term linear in M needs s > c₁/γ, where g₀(s²) is exponentially small (g₀ = −2e-4,
+−4e-9, ≈0, ≈0 at w = 10, 20, 40, 80). It survives only for |Y| ≲ √γ, i.e. for pairs whose needle passes within
+b ~ √γ l_E = ℓ_k/√(2l₂) of the mass: in physical terms, within about one non-locality length of the source.
+
+**Check** (diag/f81b_d3a.py --born, record diag/out/f81b_d3a_born_20261212.txt; gridless needle at Y 4, s_l 1/2,
+c₁ = 8): A − 1 at M = 1e-2, 2e-2, 4e-2 grows by factors 3.980, 3.961 at c = 0.01, and 3.975, 3.950 at c = 4: quadratic,
+with the O(M) correction of the next order; no linear part at any c < c₁.
+
+**Reading (not a verdict).**
+- The first frozen D3 check, "ΔΦ ∝ M off the caustic", comes out as: the age term has **no part linear in M** off the
+  caustic; the needle of a weak point lens changes first at order M², as the plane wave does at order b². The
+  Newtonian (linear) response is the local Einstein–Hilbert term (Part II); the age term does not modify it at first
+  order in the far field.
+- The linear age term is confined to intervals whose needle encloses the mass. For an extended source the same
+  argument holds wherever the projected potential is harmonic, i.e. outside the projected matter: a first-order age
+  term can come only from needles that cross the source's matter. Paraxial (thin-needle) limit; corrections in the
+  transverse size over L are not estimated here.
+- Next: the M² term (path bending and the non-harmonic Φ₂), its γ³ coefficient analytically, and with it the
+  weak-field end of the pair integral (§12, condition 2).
