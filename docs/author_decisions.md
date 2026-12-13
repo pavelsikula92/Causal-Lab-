@@ -1762,3 +1762,16 @@ docs/H6_card_draft.md was written.
   G(5/2) survivors, smaller by (kℓ_k)²); a PASS does not single out C5 among kernels with G(2) = 0.
 - Order (Claude's proposal, 13 Dec 08:00): the PC finishes D7 (F6.8i); then S4 of H6 (F6.12 with C5) on the PC; F8.1b
   and the predictions chapter after H6.
+
+## 73. H6 frozen (13 Dec, 11:59)
+
+**What led here.** Decision 72 (H6 to be tested). The S4 runner diag/h6_s4.py was written and smoke-tested on
+13 Dec (mechanics only; cache path checked); Claude's message of 13 Dec noted that the instrument I3 of the card
+(F6.12 level 2 at k 0.045 and 0.12) is not yet in the runner.
+
+**The author:** "zmraz ji".
+- Card docs/H6_card_draft.md draft 0 frozen unchanged (status line and heading only).
+- The test files of section 9 are written now, from the development scripts, with the kernel as a parameter and the
+  frozen codes unchanged; I3 is added to the S4 runner before S4 runs.
+- Order unchanged (decision 72): S1, S2, S3, S5 in the workspace; S4 on the author's PC after D7 (F6.8i), its BD
+  control row (I2) first.

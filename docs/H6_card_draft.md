@@ -1,6 +1,7 @@
-# Card H6 (draft 0, 12 Dec 2026): a kernel with G(2) = 0 keeps Einstein–Hilbert and removes the τ⁶ age terms
+# Card H6 (draft 0, FROZEN 13 Dec 2026): a kernel with G(2) = 0 keeps Einstein–Hilbert and removes the τ⁶ age terms
 
-**Status: draft 0, 12 Dec 2026. Not frozen.** Proposed by Claude under the author's delegation of 12 Dec ("projeď
+**Status: draft 0, FROZEN by the author 13 Dec 2026 (decision 73), unchanged except this status line and the heading.**
+Proposed by Claude under the author's delegation of 12 Dec ("projeď
 všechny znalosti a axiomy … + hypotézy"); the adoption of H6 and every freeze are the author's. All numbers in section
 6 come from development (docs/derivations/age_T_review.md §4–9) and decide nothing.
 
