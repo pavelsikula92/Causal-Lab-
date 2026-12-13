@@ -1744,3 +1744,21 @@ so the plane-wave estimate does not transfer.
   exact alignment (ring and point caustic); change of M (linearity off and near the caustic); change of γ (first
   surviving BD term); larger region (convergence of the integral).
 - Recorded in f81b_dev §7.
+
+## 72. H6: test whether a kernel with G(2) = 0 works (13 Dec, 08:02)
+
+**What led here.** f81b_dev §21–23 (12 Dec): with the BD kernel the optical age term of a laboratory mass gives
+δU/U ≈ 4e6 at 1 m even with the Earth as background (Planck ℓ_k, cosmological T). docs/derivations/age_T_review.md
+(12–13 Dec, delegated to Claude: "projeď všechny znalosti a axiomy kauzální fyziky + hypotézy"): no reading of T removes
+it; the term is carried by the moment G(2) = 1 of the four-layer kernel, which also carries the conformal, mixed and
+optical age predictions. The minimal five-layer kernel with G(2) = 0, C5 = (−2, 28, −82, 88, −32), was computed in
+development in all three static sectors, in F6.12 at one k and for the point lens (§4–10), and card draft
+docs/H6_card_draft.md was written.
+
+**The author (13 Dec, 08:02):** "no zkusíme zda h6 bude fungovat" — H6 is to be tested.
+- The card H6 (draft 0) is not frozen; the freeze, and any adoption of C5 as the kernel of the theory, remain the
+  author's.
+- Claude's note: a PASS would also remove the age predictions of the paper at the order of G(2) (replaced by the
+  G(5/2) survivors, smaller by (kℓ_k)²); a PASS does not single out C5 among kernels with G(2) = 0.
+- Order (Claude's proposal, 13 Dec 08:00): the PC finishes D7 (F6.8i); then S4 of H6 (F6.12 with C5) on the PC; F8.1b
+  and the predictions chapter after H6.
