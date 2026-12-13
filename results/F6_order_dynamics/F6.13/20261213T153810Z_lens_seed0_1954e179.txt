@@ -1,0 +1,9 @@
+point lens (F8.1b tools: ring model near alignment, order-M^2 series off the caustic), kernel C5
+  I2 BD ring j(0.3) +8.311866129e-03 vs record +8.311866e-03: rel 1.5e-08
+  I2 BD ring j(1) -2.776958257e-03 vs record -2.776958e-03: rel 9.3e-08
+  I2 BD ring j(10) -6.228023896e-06 vs record -6.228024e-06: rel 1.7e-08
+  I2 BD off-caustic J2 (gamma 0.003) -2.0434903857e-14 vs record -2.04349039e-14: rel 2.1e-09
+  I2 F(1/2) = a_3 (Y = 1) / 2^10 = 7.740041837867e-04 vs a_3 Y^10 / 1024 = 7.740041837871e-04: rel 5.2e-13 (tol 1e-06)
+  M4a ring tail with C5: j(300) +4.9681e-11 (x^3 j +1.341e-03), j(3000) +8.4026e-14 (x^3 j +2.269e-03); |x^2 j(3000)| 7.56e-07 vs 0.01 |K_BD| = 4.87e-06
+  M4b off the caustic, C5, gamma 0.01: J2 +1.85507147e-15 vs -(5/4) G(5/2) a_4 gamma^4 +1.82402749e-15: ratio 1.01702 (band 1 +- 0.03)
+cost: 2 s
