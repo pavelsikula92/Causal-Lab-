@@ -1,0 +1,7 @@
+diag/opt_row_sens.py, 2026-12-13, workspace Linux, python 3.13.18, numpy 2.2.6
+optical_row(0.12, 8/0.12*(1+eps)), BD kernel, default quad (as F6.8c2)
+eps +0e+00: Kbb 0.7955096344955711  Kc 0.8537644428205118  (339s)
+eps +1e-13: Kbb 0.7955126864282822  Kc 0.8537644065047045  (327s)
+eps -1e-13: Kbb 0.7955149530481171  Kc 0.8537644241449031  (326s)
+F6.8c2 record (Windows, 20261029): Kbb 0.7955065700088385, Kc 0.8537644431760418
+Reading: a 1e-13 relative change of T moves Kbb by 3-5e-6 and Kc by 4e-8: rounding noise of the optical row; the 3.9e-6 difference to the record is of this size.
