@@ -1,0 +1,12 @@
+h6_s4 smoke (mechanics only, n_s 2, no cache; values meaningless at n_s 2), 13 Dec 2026; cache path checked separately: first call and cache hit equal the direct result bit for bit
+H6 S4, kernel C5 (-2.0, 28.0, -82.0, 88.0, -32.0), n 4, ks [0.5, 0.45, 0.4]: 96 direction tasks, 4 workers (SMOKE: n_s 2, no cache)
+  parallel: 96 tasks on 4 processes
+
+ kernel C5: k, D20, D21, K_hat_dir (BD norm.), K_hat_dir/K_EH, beta - 1
+  k 0.500  D20 -1.065037e+02  D21 -2.825955e+02  K_hat_dir 3408.119967  /K_EH 6816.239933  beta-1 +0.884462
+  k 0.450  D20 -1.398768e+02  D21 -3.657052e+02  K_hat_dir 5525.995611  /K_EH 11051.991222  beta-1 +0.871494
+  k 0.400  D20 -1.873482e+02  D21 -4.845520e+02  K_hat_dir 9367.409512  /K_EH 18734.819025  beta-1 +0.862124
+
+ fit beta(k) = beta0 - k^2 (c1 ln(1/k) + c0): beta0 1.869305  (|beta0 - 1| 8.69e-01; F6.12 band 0.01)  c1 +0.4728  c0 -0.3884  max|res| 4.4e-16
+
+ 1986 s
