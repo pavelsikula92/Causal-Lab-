@@ -1423,3 +1423,22 @@ Reading (not a verdict):
   integrable and changes Q by 0.3 %. The window estimate of §13 (ε_max(1e-3) ≈ 125) is an order-of-magnitude edge: the
   departure grows between ε 100 and 200 and makes Q undefined on this layout only at 200.
 - ε 140 at γ 2.5e-4 and 6.25e-5 and ε 100 at the two smaller γ are still running on the PC (140/270 tasks at 07:56).
+
+## 23. ε 140, γ 2.5e-4 complete (13 Dec 2026; development, decides nothing)
+
+Same source and reader as §22 (record diag/out/f68i_d7_eps140_g2.5e-4_from_pc_20261213.txt).
+
+| quantity | exact needle | near-field (cusp) | ratio |
+|---|---|---|---|
+| core \|σ̂\| ≤ 6 | −9.7054e-11 | −9.7392e-11 | 0.9965 |
+| core \|σ̂\| ≤ 16 | −9.9303e-11 | −9.9287e-11 | 1.0002 |
+| tail fit σ̂ < 0 / > 0 | p 4.81 / 3.02 | p 4.18 / 3.39 | — |
+| Q (printed total) | −9.9495e-11 | −9.9443e-11 | 1.0005 |
+
+R = Q/pred = 0.994 (R_nf 0.993). Guide check: ≤ 1e-7 for |σ̂| ≤ 2.8; 1e-5 … 2e-4 for 3.7 ≤ σ̂ ≤ 9.4; 3.5e-3 … 9.5e-3 for
+σ̂ ≥ 10.7, where |J| ≤ 1e-7 (above the 1e-9 floor of §21). Row ratios exact/nf: 1.00 … 1.04 for |σ̂| ≤ 1, rising to
+1.1 … 1.2 on σ̂ < 0 and to 1.4 … 1.65 at σ̂ ≥ 10.7.
+
+Fixed ε = 140 across γ: Q/Q_nf 1.0028 (γ 1e-3), 1.0005 (γ 2.5e-4); the outer row ratio at σ̂ +15.3 falls from 2.31 to
+1.65. Reading (not a verdict): at fixed ε the exact needle approaches the cusp form as γ decreases, as the window
+estimate expects (ε_max grows as γ decreases). γ 6.25e-5 at ε 140 and ε 100 at the two smaller γ are still running.
