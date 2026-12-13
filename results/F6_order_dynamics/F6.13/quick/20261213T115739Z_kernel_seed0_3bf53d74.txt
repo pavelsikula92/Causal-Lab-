@@ -1,0 +1,5 @@
+kernel C = (-2.0, 28.0, -82.0, 88.0, -32.0)
+  K1 moments G(1/2), G(1), G(3/2), G(2): -1.5e-14, +0.0e+00, -3.1e-14, +0.0e+00 (tol 1e-12); G(5/2) -2.658681, G(2/3) +0.111450
+  K1 solution of the moment conditions with C0 = -2: -2.0000000000, +28.0000000000, -82.0000000000, +88.0000000000, -32.0000000000; max distance to integers 5.7e-12 (tol 1e-08)
+  K2 null row of F6.8a at k 0.1, T 80: J0 +3.054e-09, J +5.627894e-04, J0/J +5.4e-06 (tol 1e-05)
+  part kernel is the instrument I1 of the card: OK

@@ -1,0 +1,19 @@
+mixed sector: the frozen F6.8b2 run with C5; K in the a_4 normalisation (Einstein-Hilbert 1/2)
+  I2 BD mixed_row k 0.1, T 80: K_hat_ab 0.8887728057855762 vs record 0.8887727875872902, rel 2.0e-08 (tol 1e-06)
+  worker probe: the tasks of the source run see C5 (kernel set in each task): True
+  --- F6.8b2 run with C5 (its own criterion on Delta is not used here) ---
+  | 3+1, eps rho = 1 (l_k = 1); g = e^(2af)(-dt^2 + e^(2bh)dx^2), f = h = cos(k z1), phase-averaged; K_hat_ab = d2E[S]/da db / EH 4k^2; K_hat = conformal (F6.8a) on the same nodes
+  |   I1 geometry: dV/db +0.0573046 vs spherical +0.0573026 (rel 3.5e-05); d2V/da db -0.0737713 vs -0.0737756 (rel 5.8e-05); uniform null 8.6e-14 (tol 0.002, 1e-09)
+  |   I2 conformal K_hat on this grid +0.461575 vs F6.8a row +0.461575 (k = 0.2, T = 40): |diff| 4.5e-10 (tol 0.001)
+  |   I3 null k = 0 at T = 20: J_ab = +4.4e-07; in K_hat units at k = 0.1: 3.6e-05 (tol 0.002)
+  |   I4 k = 0.2, T = 20: K_hat_ab level 1 +0.461680, level 2 +0.461680, |diff| 1.3e-08 (tol 0.002)
+  |   k       ages T                   K_hat_ab(T) | K_hat(T)                              K_loc_ab  K_loc     Delta     c_T,ab   c_T
+  |   0.1     20, 40                   +0.4902|+0.4902 +0.4902|+0.4902          +0.49015  +0.49016  -0.00001  -0.0001  +0.0001
+  |   0.2     20, 40                   +0.4617|+0.4617 +0.4616|+0.4616          +0.46181  +0.46189  -0.00008  +0.0008  +0.0010
+  |   max over k <= 0.2 of |Delta| = 8.27e-05
+  ---
+  I3 instruments of F6.8b2 with C5: OK (its status PASSED)
+  M1 not evaluated (no fit: quick run)
+  reported: k 0.1: age slope c_T,ab -5.682e-05, c_T +1.243e-04
+  reported: k 0.2: age slope c_T,ab +7.885e-04, c_T +9.797e-04
+cost: 1173 s

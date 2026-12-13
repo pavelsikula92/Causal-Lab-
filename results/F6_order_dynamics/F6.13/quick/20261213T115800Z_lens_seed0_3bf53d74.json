@@ -1,0 +1,151 @@
+{
+ "id": "F6.13",
+ "part": "lens",
+ "seed": 0,
+ "quick": true,
+ "status": "UNDECIDED",
+ "test_file": "phases/F6_order_dynamics/F6_13_h6_kernel_g2.py",
+ "test_sha256": "3bf53d74ba4bdbeb8f7ec84ee244000521b925ac6ec88a863246abf2d9159beb",
+ "core_sha256": "4bffabab92250f713b62474d22a7741eca9ec922e6b2eaa677a40cdeeaf6e42e",
+ "files_changed_during_run": false,
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.2.6",
+  "scipy": "1.18.1",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "laboratory": "1.0.0"
+ },
+ "time_utc": "20261213T115800Z",
+ "duration_s": 1.4,
+ "params": {
+  "C": [
+   -2.0,
+   28.0,
+   -82.0,
+   88.0,
+   -32.0
+  ],
+  "C_bd": [
+   -1.0,
+   9.0,
+   -16.0,
+   8.0
+  ],
+  "tol_I2": 1e-06,
+  "tol_mom": 1e-12,
+  "tol_int": 1e-08,
+  "k_null": 0.1,
+  "T_null": 80.0,
+  "tol_null": 1e-05,
+  "ks_conf": [
+   0.2,
+   0.1
+  ],
+  "n_conf": [
+   8.0
+  ],
+  "n_fit": 8.0,
+  "k_cT": 0.1,
+  "ref_conf": [
+   0.1,
+   80.0,
+   0.8912782460317205
+  ],
+  "tol_M1": 0.01,
+  "tol_M2": 0.001,
+  "ref_mixed": [
+   0.1,
+   80.0,
+   0.8887727875872902
+  ],
+  "ref_opt": [
+   0.12,
+   8.0,
+   0.7955065700088385
+  ],
+  "i5_scale": 2.0,
+  "ks_beta": [
+   0.5
+  ],
+  "n_beta": 4.0,
+  "k_level": 0.5,
+  "mult_level": 2.0,
+  "ref_beta": [
+   0.5,
+   -1.0,
+   1.0
+  ],
+  "tol_level_beta": 0.00025,
+  "tol_M3": 0.01,
+  "n_s": 2,
+  "s_top": 12.0,
+  "quad": [
+   4,
+   12,
+   0.5,
+   8
+  ],
+  "hfd": 0.05,
+  "nth": 8,
+  "cache": false,
+  "x_tail": 100.0,
+  "K_bd": -0.000487,
+  "tail_frac": 0.01,
+  "gamma_M4": 0.01,
+  "Y": 4.0,
+  "tol_M4": 0.03,
+  "ref_ring_bd": [
+   [
+    0.3,
+    0.008311866
+   ],
+   [
+    1.0,
+    -0.002776958
+   ],
+   [
+    10.0,
+    -6.228024e-06
+   ]
+  ],
+  "ref_J2_bd": [
+   0.003,
+   -2.04349039e-14
+  ],
+  "a3Y10": 0.792580284198
+ },
+ "lines": [
+  "point lens (F8.1b tools: ring model near alignment, order-M^2 series off the caustic), kernel C5",
+  "  I2 BD ring j(0.3) +8.311866129e-03 vs record +8.311866e-03: rel 1.5e-08",
+  "  I2 BD ring j(1) -2.776958257e-03 vs record -2.776958e-03: rel 9.3e-08",
+  "  I2 BD ring j(10) -6.228023896e-06 vs record -6.228024e-06: rel 1.7e-08",
+  "  I2 BD off-caustic J2 (gamma 0.003) -2.0434903857e-14 vs record -2.04349039e-14: rel 2.1e-09",
+  "  I2 F(1/2) = a_3 (Y = 1) / 2^10 = 7.740041837867e-04 vs a_3 Y^10 / 1024 = 7.740041837871e-04: rel 5.2e-13 (tol 1e-06)",
+  "  M4a ring tail with C5: j(10) +8.2622e-07 (x^3 j +8.262e-04), j(100) +1.0576e-09 (x^3 j +1.058e-03); |x^2 j(100)| 1.06e-05 vs 0.01 |K_BD| = 4.87e-06",
+  "  M4b off the caustic, C5, gamma 0.01: J2 +1.85507147e-15 vs -(5/4) G(5/2) a_4 gamma^4 +1.82402749e-15: ratio 1.01702 (band 1 +- 0.03)",
+  "cost: 1 s"
+ ],
+ "data": {
+  "ring_bd": [
+   0.008311866128527029,
+   -0.0027769582570741106,
+   -6.228023895688579e-06
+  ],
+  "ring_c5": {
+   "10.0": 8.262173631210301e-07,
+   "100.0": 1.0576007192211491e-09
+  },
+  "J2_bd": {
+   "J2": -2.0434903856860692e-14,
+   "pred": -2.0408313439688557e-14
+  },
+  "J2_c5": {
+   "J2": 1.8550714674996593e-15,
+   "pred": 1.824027489856609e-15
+  },
+  "F3": 0.0007740041837867068,
+  "instrument": {
+   "I2": true
+  }
+ }
+}

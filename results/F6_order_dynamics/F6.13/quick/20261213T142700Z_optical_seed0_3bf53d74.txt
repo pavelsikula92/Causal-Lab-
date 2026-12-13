@@ -1,0 +1,21 @@
+optical sector: the frozen F6.8c2 run with C5; K in the a_4 normalisation (Einstein-Hilbert 1/2)
+  I2 BD optical_row k 0.12, n 8: K_hat_bb 0.7955096344955711 vs record 0.7955065700088385, rel 3.9e-06 (tol 1e-06)
+  worker probe: the processes of parallel_map see C5: True
+  --- F6.8c2 run with C5 (its status and its I5 assume Einstein-Hilbert 1; not used here) ---
+  | 3+1, eps rho = 1 (l_k = 1); optical sector as F6.8c, read at fixed n = k T; K_hat_bb = d2E[S]/db2 / EH 2k^2
+  |   I1a <T2> vs numerical Fermat ray: rel 4.0e-07; rel 7.9e-05; rel 9.2e-06 (tol 0.002)
+  |   I1b d2V/db2 -0.0159484 vs -0.0159590 (rel 6.6e-04); uniform null 3.6e-15 (tol 0.002, 1e-09)
+  |   I2 conformal K_hat +0.461575 vs F6.8a row +0.461575 (k = 0.2, T = 40): |diff| 4.5e-10 (tol 0.001)
+  |   I3 null k = 0: T = 40: J_bb +5.8e-09, 3.3e-07 at k = 0.17 (tol 0.002)
+  |   I4 k = 0.17, T = 47.0588: K_hat_bb level 1 +0.462920, level 2 +0.462919, |diff| 1.5e-06 (tol 0.002)
+  |   I5 not evaluated (fewer than four wavenumbers: quick run)
+  |   k       n    T          K_hat_bb   K_hat (conformal)
+  |   0.12    8    66.67      +0.481303  +0.485877
+  |   0.17    8    47.06      +0.462920  +0.472005
+  |   fit at n = 8: optical K0_bb = 0.50550 (c1 0.594, c0 0.420, max res 0.0e+00); conformal K0 = 0.50413 (max res 0.0e+00)
+  |   reported: gamma(0) = 2 K0_ab / K0_bb - 1 = 2 x 0.99988 / 0.50550 - 1 = +2.95600
+  |   reported: age dependence per k, D(n) = (K0_bb - K_hat_bb(k, n/k)) / k^2: k = 0.12: 1.680; k = 0.17: 1.473
+  ---
+  I3 instruments of F6.8c2 with C5: I1a OK, I1b OK, I3 OK, I4 OK, I5 OK
+  M1 not evaluated (fewer than four wavenumbers: quick run)
+cost: 4287 s

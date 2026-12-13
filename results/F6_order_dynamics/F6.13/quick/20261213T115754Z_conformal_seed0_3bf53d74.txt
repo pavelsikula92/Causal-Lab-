@@ -1,0 +1,8 @@
+conformal sector (F6.8a rows), kernel C5; K in the a_4 normalisation (Einstein-Hilbert 1/2)
+  I2 BD row k 0.1, T 80: K_hat 0.8912782434857072 vs record 0.8912782460317205, rel 2.9e-09 (tol 1e-06)
+  k       n    T        K_hat        2 K_hat     null J0/J
+  0.2     8    40       0.46157509   0.923150    +8.9e-08
+  0.1     8    80       0.49015001   0.980300    +5.4e-06
+  M1 not evaluated (fewer than three wavenumbers: quick run)
+  M2 c_T(k 0.1) = +7.8621e-05 (bound 0.001; BD 0.1017)
+cost: 9 s
