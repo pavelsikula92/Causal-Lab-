@@ -1,8 +1,13 @@
-# Card H6 (draft 1, FROZEN 13 Dec 2026): a kernel with G(2) = 0 keeps Einstein–Hilbert and removes the τ⁶ age terms
+# Card H6 (draft 2, FROZEN 13 Dec 2026): a kernel with G(2) = 0 keeps Einstein–Hilbert and removes the τ⁶ age terms
 
-**Status: draft 1, FROZEN by the author 13 Dec 2026 (decision 74).** Draft 0 was frozen the same day (decision 73) and
+**Status: draft 2, FROZEN by the author 13 Dec 2026 (decision 75).** Draft 0 was frozen the same day (decision 73) and
 reopened by the author before any run (decision 74) for: M2 judged only where it is resolved; I3 of S4 at k 0.12 only;
-and, to make the test runnable, the layouts and readings of S2, S3, the rows of I2 and the test file name. Proposed by Claude under the author's delegation of 12 Dec ("projeď
+and, to make the test runnable, the layouts and readings of S2, S3, the rows of I2 and the test file name. Draft 1
+was reopened by the author after quick runs only (no full run; decision 75) for three instrument corrections: the I2
+row of the point lens (draft 1 compared two kernel-independent numbers of 3 and 6 digits to 1e-6); the reading of
+F6.8c2's I5 with C5 (it assumes Einstein–Hilbert 1); and the tolerance of the optical I2 row, whose BD value moves by
+3–5e-6 under a 1e-13 relative change of the age (rounding noise of the optical row; diag/out/opt_row_sens_20261213.txt).
+No criterion, metric or band changed. Proposed by Claude under the author's delegation of 12 Dec ("projeď
 všechny znalosti a axiomy … + hypotézy"); the adoption of H6 and every freeze are the author's. All numbers in section
 6 come from development (docs/derivations/age_T_review.md §4–9) and decide nothing.
 
@@ -66,11 +71,15 @@ this card import them and replace the kernel table in the process, as diag/kern_
 
 - **I1:** K1, K2.
 - **I2:** with the kernel set to BD, one row per source reproduces its frozen or development record to 1e-6
-  relative: F6.8a K̂ at k 0.1 (its frozen record), F6.8b2 K_hat_ab at k 0.1 and its first age, F6.8c2 K_hat_bb at
-  k 0.12, n 8, F6.12 D20 and D21 at k 0.12 (main record 20261206T161005Z), F8.1b the ring amplitude 3.04007 and
-  F(1/2) = 7.74e-4 of f81b_dev.
-- **I3:** the instruments of the source tests run with C5 (F6.8b2 I1–I4, F6.8c2 I1–I5, with their tolerances); for
-  S4 the F6.12 level 2 (mult 2) at k 0.12 only, |Δβ| ≤ 2.5e-4 (F6.12's 2e-3 on κ₃, divided by 8).
+  relative (the optical row to 1e-5): F6.8a K̂ at k 0.1 (its frozen record), F6.8b2 K_hat_ab at k 0.1 and its first
+  age, F6.8c2 K_hat_bb at k 0.12, n 8 (1e-5: rounding noise of the optical row 3–5e-6, see the status), F6.12 D20 and
+  D21 at k 0.12 (main record 20261206T161005Z); for the point lens, the BD ring model j(x) at x = 0.3, 1, 10
+  (8.311866e-3, −2.776958e-3, −6.228024e-6) and the BD off-caustic J2 at γ = 3e-3 (−2.04349039e-14), both from the
+  kern_c5_lens development record (diag/out/kern_c5_lens_20261212.txt), and F(1/2) against a₃Y¹⁰ = 0.792580284198
+  (times 0.5¹⁰).
+- **I3:** the instruments of the source tests run with C5 (F6.8b2 I1–I4, F6.8c2 I1–I5, with their tolerances;
+  F6.8c2's I5, which assumes Einstein–Hilbert 1, is read as |2K0_conf − 1| ≤ 2e-3 in the a₄ normalisation of
+  section 1); for S4 the F6.12 level 2 (mult 2) at k 0.12 only, |Δβ| ≤ 2.5e-4 (F6.12's 2e-3 on κ₃, divided by 8).
 
 ## 4. Metrics and criterion
 

@@ -1794,3 +1794,20 @@ zprávy a zmraz ji."
      cross-platform differences can exceed);
   5. test file phases/F6_order_dynamics/F6_13_h6_kernel_g2.py, test ID F6.13 (the registry takes F numbers).
 - No run of the test had been made before this freeze.
+
+## 75. H6 reopened and frozen as draft 2 (13 Dec, 16:16)
+
+**What led here.** The quick runs of F6.13 (decide nothing; results/F6_order_dynamics/F6.13/quick/) showed three
+instrument defects of draft 1: the I2 row of the point lens compared two kernel-independent numbers of 3 and 6 digits
+to 1e-6; F6.8c2's I5 assumes Einstein–Hilbert 1, which C5 gives as 1/2 in the a₄ normalisation; and the optical I2
+row (BD, k 0.12, n 8) differed from its Windows record by 3.9e-6 > 1e-6, while a 1e-13 relative change of the age
+moves it by 3–5e-6 in the same environment (rounding noise of the optical row; diag/out/opt_row_sens_20261213.txt).
+
+**The author (16:16):** "Uprav zmrazenou kartu H6 (docs/H6_card_draft.md) na draft 2: oprava I2 pro čočku, upřesnění
+I5 a tolerance 1e-5 pro optický řádek I2, jak navrhuješ, a zmraz ji"
+- Card docs/H6_card_draft.md draft 2 frozen. Changes from draft 1:
+  1. I2 of the point lens: BD ring j(x) at x = 0.3, 1, 10 and BD off-caustic J2 at γ = 3e-3 against the kern_c5_lens
+     development record, and F(1/2) against a₃Y¹⁰ = 0.792580284198, to 1e-6;
+  2. I3: F6.8c2's I5 read as |2K0_conf − 1| ≤ 2e-3;
+  3. I2 of the optical row to 1e-5 (the other rows stay at 1e-6).
+- No criterion, metric or band changed. Only quick runs had been made before this freeze; no full run.
