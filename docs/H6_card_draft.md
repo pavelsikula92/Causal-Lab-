@@ -1,7 +1,8 @@
-# Card H6 (draft 0, FROZEN 13 Dec 2026): a kernel with G(2) = 0 keeps Einstein–Hilbert and removes the τ⁶ age terms
+# Card H6 (draft 1, FROZEN 13 Dec 2026): a kernel with G(2) = 0 keeps Einstein–Hilbert and removes the τ⁶ age terms
 
-**Status: draft 0, FROZEN by the author 13 Dec 2026 (decision 73), unchanged except this status line and the heading.**
-Proposed by Claude under the author's delegation of 12 Dec ("projeď
+**Status: draft 1, FROZEN by the author 13 Dec 2026 (decision 74).** Draft 0 was frozen the same day (decision 73) and
+reopened by the author before any run (decision 74) for: M2 judged only where it is resolved; I3 of S4 at k 0.12 only;
+and, to make the test runnable, the layouts and readings of S2, S3, the rows of I2 and the test file name. Proposed by Claude under the author's delegation of 12 Dec ("projeď
 všechny znalosti a axiomy … + hypotézy"); the adoption of H6 and every freeze are the author's. All numbers in section
 6 come from development (docs/derivations/age_T_review.md §4–9) and decide nothing.
 
@@ -52,8 +53,10 @@ development (point lens), with the kernel taken as a parameter. The frozen files
 this card import them and replace the kernel table in the process, as diag/kern_c5*.py do.
 
 - **S1 conformal:** K̂(k) at k = 0.2, 0.1, 0.05, 0.025, ages n = kT = 8 and 16 (F6.8a rows).
-- **S2 mixed:** the F6.8b2 rows and fit, n = 4 and 8.
-- **S3 optical:** the F6.8c2 rows, fit and resolution levels, n = 4 and 8.
+- **S2 mixed:** the F6.8b2 run with its own layout (k 0.05 … 0.3, three ages T ≥ max(40, 8/k)); reading K0_ab of its
+  fit K_loc_ab = K0_ab − k²(c₁ ln(1/k) + c₀) over k ≤ 0.14.
+- **S3 optical:** the F6.8c2 run with its own layout (k 0.06 … 0.17 at n = 6, 8, 10); reading K0_bb of its fit at
+  n = 8.
 - **S4 F6.12:** the five judged rows k = 0.045 … 0.12 at n = 4, β(k) = 1 + D₂₁/(3D₂₀), fit
   β(k) = β₀ − k²(d₁ ln(1/k) + d₀) (the F6.12 fit form).
 - **S5 point lens:** F8.1b part A with C5: axis amplitude and G(2/3) term (A1), the tail of j(x) of the ring model
@@ -62,16 +65,20 @@ this card import them and replace the kernel table in the process, as diag/kern_
 ## 3. Instruments (INSTRUMENT_FAILED if any fails)
 
 - **I1:** K1, K2.
-- **I2:** with the kernel parameter set to BD, each test file reproduces its frozen record (F6.8a, F6.8b2, F6.8c2,
-  F6.12 at the rows used, F8.1b development) to 1e-8 relative.
-- **I3:** the resolution levels of the source cards (F6.8c2 mult levels, F6.12 level 2 at k 0.045 and 0.12) with
-  their own tolerances.
+- **I2:** with the kernel set to BD, one row per source reproduces its frozen or development record to 1e-6
+  relative: F6.8a K̂ at k 0.1 (its frozen record), F6.8b2 K_hat_ab at k 0.1 and its first age, F6.8c2 K_hat_bb at
+  k 0.12, n 8, F6.12 D20 and D21 at k 0.12 (main record 20261206T161005Z), F8.1b the ring amplitude 3.04007 and
+  F(1/2) = 7.74e-4 of f81b_dev.
+- **I3:** the instruments of the source tests run with C5 (F6.8b2 I1–I4, F6.8c2 I1–I5, with their tolerances); for
+  S4 the F6.12 level 2 (mult 2) at k 0.12 only, |Δβ| ≤ 2.5e-4 (F6.12's 2e-3 on κ₃, divided by 8).
 
-## 4. Metrics and criterion (proposed)
+## 4. Metrics and criterion
 
-- **M1 (stiffness):** in every sector the fitted k → 0 limit of 2K̂ is 1 within 0.01.
-- **M2 (no τ⁶ age term):** the asymptotic age coefficient c_T of S1 at k 0.1 is ≤ 1e-3 (BD 0.10), and in S2, S3 the
-  difference K(2T) − K(T) at the smallest resolved k is ≤ 1e-2 of BD's.
+- **M1 (stiffness):** |2K0 − 1| ≤ 0.01 in each sector: S1 the fit K̂ = K0 − k²(c₁ ln(1/k) + c₀) at n = 8 over
+  k 0.2 … 0.025; S2 K0_ab; S3 K0_bb at n = 8.
+- **M2 (no τ⁶ age term):** the asymptotic age coefficient c_T of S1 at k 0.1 is ≤ 1e-3 (BD 0.10). In S2 and S3 the
+  C5 age differences are at the level of the numerical noise of the source codes (development: 1e-5 … 1e-3); they
+  are reported (section 5), not judged.
 - **M3 (β):** |β₀ − 1| ≤ 0.01 (the F6.12 band).
 - **M4 (point lens):** x³j(x) of the ring model bounded (no x⁻² tail: |x²j| at x = 3000 ≤ 1e-2 |K_BD|), and the
   off-caustic BD integral of the series against −(5/4)G(5/2)a₄γ⁴ within 1 ± 0.03 at γ = 1e-2.
@@ -84,6 +91,7 @@ band, or M2 fails by more than a factor 10. **UNDECIDED** otherwise. The bands a
 - The next survivor: c_T of S1 against k² (the τ⁸ term carried by G(5/2)) and its coefficient.
 - The plane-wave cusp of F6.8j (γ^{11/7}, carried by G(9/7)) with C5: its coefficient. C5 does not remove it.
 - K̂ at finite k against BD (the local correction 1 − 2K̂).
+- S2, S3: the age slopes and K(2T) − K(T) against the BD frozen records of F6.8b2 and F6.8c2.
 
 ## 6. Development (decides nothing)
 
@@ -116,10 +124,12 @@ band, or M2 fails by more than a factor 10. **UNDECIDED** otherwise. The bands a
 ## 8. Cost and where it runs
 
 Estimated (not measured): S1 ~1 CPU-h, S2 and S3 ~10 CPU-h, S5 ~1 CPU-h (workspace). S4 is the F6.12 main run with the kernel replaced, ~70 CPU-h
-(author's PC, like the F6.12 main run of 6 Dec).
+(author's PC, like the F6.12 main run of 6 Dec), plus its level 2 at k 0.12 and the BD control row at k 0.12.
 
 ## 9. Files (to be written after the freeze)
 
 - Development: diag/kern_c5.py, kern_c5_mo.py, kern_c5_lens.py, kern_c5_beta.py.
-- Test files: phases/F6_order_dynamics/H6_*.py, one per part (K, S1–S5), importing the frozen codes and setting the
-  kernel table in the process; records under results/F6_order_dynamics/H6/.
+- Test file: phases/F6_order_dynamics/F6_13_h6_kernel_g2.py, test ID F6.13 (the registry takes F numbers; H6 is the
+  hypothesis it tests), parts kernel (K), conformal (S1), mixed (S2), optical (S3), beta (S4), lens (S5); the frozen
+  codes imported unchanged, the kernel table set in every worker process; records under
+  results/F6_order_dynamics/F6.13/.

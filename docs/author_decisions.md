@@ -1775,3 +1775,22 @@ docs/H6_card_draft.md was written.
   frozen codes unchanged; I3 is added to the S4 runner before S4 runs.
 - Order unchanged (decision 72): S1, S2, S3, S5 in the workspace; S4 on the author's PC after D7 (F6.8i), its BD
   control row (I2) first.
+
+## 74. H6 reopened and frozen as draft 1 (13 Dec, 12:11)
+
+**What led here.** While writing the test of the frozen draft 0 (decision 73), Claude found that M2 in the mixed and
+optical sectors would be decided by numerical noise (C5 age differences 1e-5 … 1e-3, at the level of the source codes'
+resolution; the optical row at k 0.06 moves by 1.5e-3 between levels), and that I3 of S4 at two k would add ~85 CPU-h.
+The author chose (13 Dec): "Odmrazit, upravit, zmrazit" for M2, and "Jen k 0,12" for I3.
+
+**The author (12:11):** "Uprav zmrazenou kartu H6 (docs/H6_card_draft.md) na draft 1 se změnami 1–5 z tvé předchozí
+zprávy a zmraz ji."
+- Card docs/H6_card_draft.md draft 1 frozen. Changes from draft 0:
+  1. M2 judged only in S1 (c_T at k 0.1 ≤ 1e-3); the S2, S3 age differences reported (section 5);
+  2. I3 of S4: F6.12 level 2 at k 0.12 only, |Δβ| ≤ 2.5e-4;
+  3. S2, S3 run with the source tests' own layouts and fits (F6.8b2: K0_ab; F6.8c2: K0_bb at n = 8); M1 written per
+     sector;
+  4. I2: one row per source with the kernel set to BD, 1e-6 relative (in place of full reproduction at 1e-8, which
+     cross-platform differences can exceed);
+  5. test file phases/F6_order_dynamics/F6_13_h6_kernel_g2.py, test ID F6.13 (the registry takes F numbers).
+- No run of the test had been made before this freeze.
