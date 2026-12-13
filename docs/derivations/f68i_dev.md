@@ -1389,3 +1389,37 @@ Reading (not a verdict):
 - For the card (decision 70, condition 3: finite range kept separate from the claim to infinity): the measurable
   quantity at ε 200 is the core of the patch; its tails need either a floor-free J (extended precision in the needle
   and the moment cancellation) or an analytic tail. Not to be decided without the author.
+
+## 22. ε 140, γ 1e-3 complete: Q is defined and agrees with the cusp form to 0.3 % (13 Dec 2026; development, decides nothing)
+
+Source: the author's PC cache (D7 v2, layout ns 3, nt 6, nv 32001), the 30 rows of (ε 140, γ 1e-3), copied read-only
+on 13 Dec and summed with `summarise` / `patch_sum` unchanged (diag/f68i_d7_read.py, record
+diag/out/f68i_d7_eps140_g1e-3_from_pc_20261213.txt).
+
+| quantity | exact needle | near-field (cusp) | ratio |
+|---|---|---|---|
+| core \|σ̂\| ≤ 6 | −8.5369e-10 | −8.6025e-10 | 0.9924 |
+| core \|σ̂\| ≤ 16 | −8.7834e-10 | −8.7699e-10 | 1.0015 |
+| tail fit σ̂ < 0 / > 0 | p 4.84 / 2.96, tails −4.3e-12 / −1.1e-11 | p 4.18 / 3.39 | — |
+| Q (printed total) | −8.8079e-10 | −8.7836e-10 | 1.0028 |
+
+R = Q/pred = 0.996 (R_nf 0.993). Instrument: guide 0 everywhere, at most 3 rays, guide check ≤ 4.5e-4 (outer σ̂ > 0
+rows; ≤ 1e-7 for |σ̂| ≤ 3); the outer phases carry |J| ≥ 5e-8, above the ~1e-9 floor of §21.
+
+Row integrals exact / near-field: 1.02 … 1.07 for |σ̂| ≤ 0.9 (apart from the sign change of the row integral at
+σ̂ −2.3 and −1.2); rising to 1.2 … 1.4 on σ̂ < 0 and to 2.1 … 2.4 at σ̂ ≥ 10.7 on σ̂ > 0, but the exact rows decay
+(p > 1 on both sides), so the tail beyond |σ̂| = 16 is 1.7 % of Q.
+
+Fixed γ = 1e-3 across ε (same layout):
+
+| ε | Q/Q_nf | tails p (σ̂ < 0 / > 0) | outer row ratio (σ̂ +15.3) | source |
+|---|---|---|---|---|
+| 100 | 1.00026 | (§18) | (§18) | §18 |
+| 140 | 1.0028 | 4.84 / 2.96 | 2.31 | this section |
+| 200 | not determined | 0.33 / 1.73 | 8.83 | §19 |
+
+Reading (not a verdict):
+- At ε 140 the departure of the exact needle from the cusp form has started in the outer rows, but it stays
+  integrable and changes Q by 0.3 %. The window estimate of §13 (ε_max(1e-3) ≈ 125) is an order-of-magnitude edge: the
+  departure grows between ε 100 and 200 and makes Q undefined on this layout only at 200.
+- ε 140 at γ 2.5e-4 and 6.25e-5 and ε 100 at the two smaller γ are still running on the PC (140/270 tasks at 07:56).
