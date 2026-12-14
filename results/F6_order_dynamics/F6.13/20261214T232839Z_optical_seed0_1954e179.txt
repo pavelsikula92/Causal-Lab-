@@ -1,0 +1,36 @@
+optical sector: the frozen F6.8c2 run with C5; K in the a_4 normalisation (Einstein-Hilbert 1/2)
+  I2 BD optical_row k 0.12, n 8: K_hat_bb 0.7955065700088385 vs record 0.7955065700088385, rel 0.0e+00 (tol 1e-05)
+  worker probe: the tasks of the source run see C5 (kernel set in each task): True
+  --- F6.8c2 run with C5 (its status and its I5 assume Einstein-Hilbert 1; not used here) ---
+  | 3+1, eps rho = 1 (l_k = 1); optical sector as F6.8c, read at fixed n = k T; K_hat_bb = d2E[S]/db2 / EH 2k^2
+  |   I1a <T2> vs numerical Fermat ray: rel 4.3e-07; rel 7.9e-05; rel 9.2e-06 (tol 0.002)
+  |   I1b d2V/db2 -0.0159484 vs -0.0159590 (rel 6.6e-04); uniform null 3.6e-15 (tol 0.002, 1e-09)
+  |   I2 conformal K_hat +0.461575 vs F6.8a row +0.461575 (k = 0.2, T = 40): |diff| 4.4e-10 (tol 0.001)
+  |   I3 null k = 0: T = 40: J_bb +5.8e-09, 3.3e-07 at k = 0.17; T = 100: J_bb +3.4e-08, 1.5e-05 at k = 0.06; T = 170: J_bb +3.1e-08, 1.4e-05 at k = 0.06 (tol 0.002)
+  |   I4 k = 0.06, T = 133.333: K_hat_bb level 1 +0.497231, level 2 +0.495418, |diff| 1.8e-03 (tol 0.002)
+  |   I4 k = 0.17, T = 47.0588: K_hat_bb level 1 +0.462920, level 2 +0.462919, |diff| 1.5e-06 (tol 0.002)
+  |   I5 reading method on the conformal sector, n = 8: K0_conf = 0.50008 (F6.8a 1.00005; tol 0.002)
+  |   k       n    T          K_hat_bb   K_hat (conformal)
+  |   0.06    6    100        +0.495163  +0.496436
+  |   0.06    8    133.3      +0.497231  +0.496425
+  |   0.06    10   166.7      +0.466582  +0.496428
+  |   0.085   6    70.59      +0.490583  +0.492866
+  |   0.085   8    94.12      +0.490608  +0.492864
+  |   0.085   10   117.6      +0.487088  +0.492861
+  |   0.12    6    50         +0.481326  +0.485886
+  |   0.12    8    66.67      +0.481297  +0.485877
+  |   0.12    10   83.33      +0.480868  +0.485875
+  |   0.17    6    35.29      +0.462976  +0.472043
+  |   0.17    8    47.06      +0.462920  +0.472005
+  |   0.17    10   58.82      +0.462836  +0.471994
+  |   fit at n = 6: optical K0_bb = 0.49989 (c1 0.026, c0 1.231, max res 5.6e-05); conformal K0 = 0.50011 (max res 6.2e-06)
+  |   fit at n = 8: optical K0_bb = 0.50404 (c1 0.524, c0 0.492, max res 5.4e-04); conformal K0 = 0.50008 (max res 9.2e-06)
+  |   fit at n = 10: optical K0_bb = 0.44337 (c1 -6.462, c0 10.806, max res 6.7e-03); conformal K0 = 0.50009 (max res 6.7e-06)
+  |   reported row k = 0.12, T = 133.333 (n = 16): K_hat_bb +0.478397, K_hat +0.485866
+  |   reported row k = 0.12, T = 200 (n = 24): K_hat_bb +0.426092, K_hat +0.485853
+  |   reported: gamma(0) = 2 K0_ab / K0_bb - 1 = 2 x 0.99988 / 0.50404 - 1 = +2.96748
+  |   reported: age dependence per k, D(n) = (K0_bb - K_hat_bb(k, n/k)) / k^2: k = 0.06: 2.465, 1.891, 10.405; k = 0.085: 1.862, 1.859, 2.346; k = 0.12: 1.577, 1.579, 1.609; k = 0.17: 1.421, 1.423, 1.426
+  ---
+  I3 instruments of F6.8c2 with C5: I1a OK, I1b OK, I3 OK, I4 OK, I5 OK (I5: 2 K0_conf = 1.00017)
+  M1 K0_bb (n = 8) 0.504038, 2 K0_bb 1.008077 (|2K0 - 1| 8.1e-03, band 0.01)
+cost: 6593 s
