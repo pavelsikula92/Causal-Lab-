@@ -1497,11 +1497,11 @@ Core |σ̂| ≤ 6 ratio across the D7 grid:
 |---|---|---|---|
 | 100 | 0.9957 | 0.9978 | 0.9989 |
 | 140 | 0.9924 | 0.9965 | 0.9985 |
-| 200 (rough constants, §19–21) | — | — | — |
+| 200 (rough constants, §19–21; F6.8i card §8) | 1.0022 | 0.9825 | 0.9883 |
 
 Reading (not a verdict): at ε 100 and 140 the gap 1 − ratio of the core halves for every factor 4 in γ (ε 100:
 4.3e-3, 2.2e-3, 1.1e-3; ε 140: 7.6e-3, 3.5e-3, 1.5e-3), i.e. it falls as γ^{1/2}, and is larger at larger ε. The
 printed totals are within 0.35 % of the near-field quadrature but do not converge in γ; their differences sit in the
 outer σ̂ > 0 rows, where the guide check reaches 1e-3 … 1e-2. The core is the quantity the instrument resolves at every
-γ; F6.8i card draft 1 measures it and reports the tails (§8 of the card). The ε 200 core ratios are in §19–21 with
-the rough constants of that run and are not tabulated here.
+γ; F6.8i card draft 1 measures it and reports the tails (§8 of the card). At ε 200 the core ratios, with the rough
+constants of that run, do not follow the γ^{1/2} pattern; ε 200 needs its constants refined before it enters the card.
