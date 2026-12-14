@@ -1442,3 +1442,35 @@ R = Q/pred = 0.994 (R_nf 0.993). Guide check: ≤ 1e-7 for |σ̂| ≤ 2.8; 1e-5 
 Fixed ε = 140 across γ: Q/Q_nf 1.0028 (γ 1e-3), 1.0005 (γ 2.5e-4); the outer row ratio at σ̂ +15.3 falls from 2.31 to
 1.65. Reading (not a verdict): at fixed ε the exact needle approaches the cusp form as γ decreases, as the window
 estimate expects (ε_max grows as γ decreases). γ 6.25e-5 at ε 140 and ε 100 at the two smaller γ are still running.
+
+## 24. ε 140, γ 6.25e-5 complete: the core converges, the σ̂ > 0 tail sits at the instrument's floor (14 Dec 2026; development, decides nothing)
+
+Same source and reader as §22 (record diag/out/f68i_d7_eps140_g6.25e-5_from_pc_20261214.txt).
+
+| quantity | exact needle | near-field (cusp) | ratio |
+|---|---|---|---|
+| core \|σ̂\| ≤ 6 | −1.10099e-11 | −1.10261e-11 | 0.9985 |
+| core \|σ̂\| ≤ 16 | −1.12576e-11 | −1.12407e-11 | 1.0015 |
+| tail fit σ̂ < 0 / > 0 | p 4.91 / 2.18 | p 4.18 / 3.39 | — |
+| Q (printed total) | −1.12977e-11 | −1.12584e-11 | 1.0035 |
+
+R = Q/pred = 0.997 (R_nf 0.993). Guide check: ≤ 1.5e-6 for |σ̂| ≤ 2.8; 4.5e-6 … 1.2e-4 for 3.7 ≤ σ̂ ≤ 7.5;
+2.1e-3 … 1.5e-2 for σ̂ ≥ 9.4, where |J| ≤ 1.4e-7. Row ratios exact/nf: 0.995 … 1.025 for |σ̂| ≤ 1 (0.88 and 1.08 at
+the two rows next to the sign change of J near σ̂ −1.2 and −2.3); 1.04 … 1.16 on σ̂ < 0 out to −10.7, then 1.49 and 0.68
+at −13.0 and −15.3; 1.03 … 1.20 on σ̂ > 0 to +10.7, then 1.96 and 1.91 at +13.0 and +15.3.
+
+Fixed ε = 140 across γ = 1e-3, 2.5e-4, 6.25e-5:
+
+| | γ 1e-3 | γ 2.5e-4 | γ 6.25e-5 |
+|---|---|---|---|
+| core \|σ̂\| ≤ 6 ratio | 0.9924 | 0.9965 | 0.9985 |
+| Q/Q_nf | 1.0028 | 1.0005 | 1.0035 |
+| tail p (σ̂ < 0 / > 0) | 4.84 / 2.96 | 4.81 / 3.02 | 4.91 / 2.18 |
+| row ratio at σ̂ +15.3 | 2.31 | 1.65 | 1.91 |
+
+Reading (not a verdict): the core ratio approaches 1 monotonically as γ decreases (gaps 7.6e-3, 3.5e-3, 1.5e-3: halving
+per factor 4 in γ). The total and the σ̂ > 0 tail do not follow: at γ 6.25e-5 the two outermost σ̂ > 0 rows carry
+guide-check errors of 1e-2 (as at ε 200, γ 6.25e-5, §21), and the tail fit p 2.18 is set by them. The total is
+therefore resolved to ~0.3 % only; the core |σ̂| ≤ 6 is the quantity the instrument measures at all three γ. This
+supports the plan for F6.8i card draft 1 (measured core |σ̂| ≤ 6; tails reported). ε 100 at γ 2.5e-4 and 6.25e-5 are
+still running on the author's PC.
