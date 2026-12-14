@@ -1,0 +1,14 @@
+F6.8i-dev D7: the cusp patch at fixed gamma with the exact needle (development, decides nothing; f68i_dev section 12)
+code md5 {'diag/f68i_d7.py': 'fe969fa1cd545bb0184d63e239f48c45', 'diag/f68i_d6.py': 'b83e64eca1fc6fa81081ddc04e5d04e4', 'diag/f68i_d2d.py': '32ccc4d4dd77e27c1bfcbd310b330c23', 'diag/f68f_1b_exact.py': '691e97f189ca2c44b4172962c502b700', 'diag/f68i_d2b_nf.py': 'a3f3f5131c6c3c9788d35b636362a565'}
+layout ns 3, nt 6
+
+eps 100 gamma 0.001: Q -9.692489e-10  pred -9.754733e-10  Q/Q_nf 1.000144  R 0.99362  R_nf 0.99348  core -9.6702e-10  tails p 4.42 / 2.89  guides [0.0]  max rays 3  min Phi 0.0e+00  nv 32001  guide check 5.9e-04
+eps 100 gamma 0.00025: Q -1.097198e-10  pred -1.104387e-10  Q/Q_nf 1.000005  R 0.99349  R_nf 0.99349  core -1.0950e-10  tails p 4.16 / 3.03  guides [0.0]  max rays 3  min Phi 0.0e+00  nv 32001  guide check 8.5e-04
+eps 100 gamma 6.25e-05: Q -1.240859e-11  pred -1.250336e-11  Q/Q_nf 0.998937  R 0.99242  R_nf 0.99348  core -1.2400e-11  tails p 4.76 / 8.05  guides [0.0]  max rays 3  min Phi 0.0e+00  nv 32001  guide check 8.7e-03
+eps 140 gamma 0.001: Q -8.807862e-10  pred -8.841194e-10  Q/Q_nf 1.002757  R 0.99623  R_nf 0.99349  core -8.7834e-10  tails p 4.84 / 2.96  guides [0.0]  max rays 3  min Phi 0.0e+00  nv 32001  guide check 4.5e-04
+eps 140 gamma 0.00025: Q -9.949495e-11  pred -1.000960e-10  Q/Q_nf 1.000523  R 0.99400  R_nf 0.99348  core -9.9303e-11  tails p 4.81 / 3.02  guides [0.0]  max rays 3  min Phi 0.0e+00  nv 32001  guide check 9.5e-03
+eps 140 gamma 6.25e-05: Q -1.129772e-11  pred -1.133241e-11  Q/Q_nf 1.003497  R 0.99694  R_nf 0.99346  core -1.1258e-11  tails p 4.91 / 2.18  guides [0.0]  max rays 3  min Phi -6.0e-08  nv 32001  guide check 1.5e-02
+eps 200 (rough constants) gamma 0.001: Q -7.593003e-10  pred -8.033501e-10  Q/Q_nf 0.954090  R 0.94517  R_nf 0.99065  core -7.9633e-10  tails p 0.33 / 1.73  guides [0.0]  max rays 3  min Phi 0.0e+00  nv 64001  guide check 1.0e-04
+eps 200 (rough constants) gamma 0.00025: Q -8.886869e-11  pred -9.095165e-11  Q/Q_nf 0.986332  R 0.97710  R_nf 0.99064  core -8.8388e-11  tails p 3.37 / 2.71  guides [0.0]  max rays 3  min Phi 0.0e+00  nv 64001  guide check 3.0e-03
+eps 200 (rough constants) gamma 6.25e-05: Q -1.001521e-11  pred -1.029713e-11  Q/Q_nf 0.981825  R 0.97262  R_nf 0.99063  core -1.0065e-11  tails p 1.87 / 0.19  guides [0.0]  max rays 3  min Phi 0.0e+00  nv 64001  guide check 1.7e-02
+total 199832 s

@@ -1,0 +1,34 @@
+{'Q': -1.2408586927447285e-11, 'Q_core': -1.2400365207077971e-11, 'Q_nf': -1.2421789315590963e-11, 'pred': -1.2503363064120149e-11, 'R': 0.9924199484421248, 'R_nf': 0.9934758554069928, 'R_q': 0.9989371589061563, 'guides': [0.0], 'max_nray': 3, 'nv': 32001, 'max_check': 0.00869206968096538}
+tails {-1: {'p': 4.762473318672224, 'tail': -4.889119412965302e-14}, 1: {'p': 8.0519506682852, 'tail': -2.7673984945531026e-15}}
+nf tails {-1: {'p': 4.183864869376494, 'tail': -6.984024887550837e-14}, 1: {'p': 3.3886239446551203, 'tail': -5.2358953610266605e-14}} nf core -1.2402340708473465e-11
+sig_hat  -15.32  ex -2.0570e-07  nf -2.6692e-07  ratio   0.771  check 4.5e-10  maxJ 1.4e-02
+sig_hat  -13.00  ex -6.0478e-07  nf -5.6246e-07  ratio   1.075  check 4.1e-08  maxJ 1.3e-02
+sig_hat  -10.68  ex -1.3237e-06  nf -1.2560e-06  ratio   1.054  check 1.3e-09  maxJ 1.3e-02
+sig_hat   -9.44  ex -2.1682e-06  nf -2.0384e-06  ratio   1.064  check 5.2e-08  maxJ 1.2e-02
+sig_hat   -7.50  ex -5.1514e-06  nf -4.9876e-06  ratio   1.033  check 4.6e-08  maxJ 1.2e-02
+sig_hat   -5.56  ex -1.7120e-05  nf -1.6687e-05  ratio   1.026  check 2.1e-08  maxJ 1.1e-02
+sig_hat   -4.72  ex -3.4488e-05  nf -3.3663e-05  ratio   1.025  check 6.5e-08  maxJ 9.7e-03
+sig_hat   -3.75  ex -1.0709e-04  nf -1.0477e-04  ratio   1.022  check 5.6e-08  maxJ 9.9e-03
+sig_hat   -2.78  ex -6.4732e-04  nf -6.4174e-04  ratio   1.009  check 4.0e-08  maxJ 9.3e-03
+sig_hat   -2.33  ex +4.2773e-04  nf +4.0284e-04  ratio   1.062  check 3.8e-08  maxJ 9.7e-03
+sig_hat   -1.75  ex +4.0190e-03  nf +4.0025e-03  ratio   1.004  check 3.6e-09  maxJ 1.2e-02
+sig_hat   -1.17  ex -2.2263e-04  nf -2.1804e-04  ratio   1.021  check 1.5e-08  maxJ 1.3e-02
+sig_hat   -0.89  ex -2.5079e-03  nf -2.5045e-03  ratio   1.001  check 2.1e-08  maxJ 1.2e-02
+sig_hat   -0.50  ex -3.0280e-03  nf -3.0243e-03  ratio   1.001  check 1.8e-09  maxJ 8.0e-03
+sig_hat   -0.11  ex -1.7595e-03  nf -1.7548e-03  ratio   1.003  check 9.2e-09  maxJ 4.1e-03
+sig_hat   +0.11  ex -1.1364e-03  nf -1.1319e-03  ratio   1.004  check 1.2e-08  maxJ 2.6e-03
+sig_hat   +0.50  ex -5.6809e-04  nf -5.6467e-04  ratio   1.006  check 1.2e-07  maxJ 1.2e-03
+sig_hat   +0.89  ex -3.0595e-04  nf -3.0343e-04  ratio   1.008  check 1.8e-07  maxJ 5.3e-04
+sig_hat   +1.17  ex -2.0305e-04  nf -2.0107e-04  ratio   1.010  check 5.2e-08  maxJ 3.1e-04
+sig_hat   +1.75  ex -9.5767e-05  nf -9.4538e-05  ratio   1.013  check 1.2e-07  maxJ 1.2e-04
+sig_hat   +2.33  ex -5.0254e-05  nf -4.9432e-05  ratio   1.017  check 2.4e-06  maxJ 5.0e-05
+sig_hat   +2.78  ex -3.2302e-05  nf -3.1704e-05  ratio   1.019  check 4.6e-06  maxJ 2.8e-05
+sig_hat   +3.75  ex -1.4349e-05  nf -1.3983e-05  ratio   1.026  check 1.8e-05  maxJ 9.3e-06
+sig_hat   +4.72  ex -7.3212e-06  nf -7.0912e-06  ratio   1.032  check 5.8e-05  maxJ 3.7e-06
+sig_hat   +5.56  ex -4.4081e-06  nf -4.2644e-06  ratio   1.034  check 6.1e-06  maxJ 1.8e-06
+sig_hat   +7.50  ex -1.7307e-06  nf -1.6379e-06  ratio   1.057  check 8.2e-05  maxJ 4.8e-07
+sig_hat   +9.44  ex -8.1665e-07  nf -7.6687e-07  ratio   1.065  check 4.4e-04  maxJ 1.6e-07
+sig_hat  +10.68  ex -6.6283e-07  nf -5.0697e-07  ratio   1.307  check 3.1e-04  maxJ 9.2e-08
+sig_hat  +13.00  ex -3.1228e-07  nf -2.6022e-07  ratio   1.200  check 3.6e-03  maxJ 3.6e-08
+sig_hat  +15.32  ex -1.3123e-08  nf -1.4836e-07  ratio   0.088  check 8.7e-03  maxJ 1.6e-08
+core |sig_hat|<=6: ex -1.21528e-11 nf -1.21656e-11 ratio 0.9989
