@@ -1,0 +1,41 @@
+H6 / F6.13 mixed: is the I3 null failure (C5, T 320) a quadrature limit? Workspace, 15 Dec 2026. Development; decides nothing.
+
+== diag/h6_mixed_null.py (C5)
+k 0.0 T 320.0 mult 1.0 bn 32: {'k': 0.0, 'T': 320.0, 'mult': 1.0, 'J_ab': np.float64(-1.2712467313215613e-05), 'J_c': np.float64(6.251360228082259e-10), 'bnd': np.float64(-1.2094908631842232e-08), 'time': 114.81876301765442}  (115s)
+k 0.0 T 320.0 mult 2.0 bn 64: {'k': 0.0, 'T': 320.0, 'mult': 2.0, 'J_ab': np.float64(-1.2918004265550042e-05), 'J_c': np.float64(-2.501340746075692e-09), 'bnd': np.float64(-8.805128742119529e-09), 'time': 1222.5029301643372}  (1223s)
+k 0.05 T 320.0 mult 2.0 bn 64: {'k': 0.05, 'T': 320.0, 'mult': 2.0, 'J_ab': np.float64(0.0015171665458733512), 'J_c': np.float64(0.0001428080916452209), 'bnd': np.float64(6.343586983066092e-09), 'time': 4767.890666246414, 'Kab': np.float64(0.4955045189614077), 'Kc': np.float64(0.49750322584378115)}  (4768s)
+
+== diag/h6_null_bnd.py (boundary term; s_top/n_per)
+(output of the run in this session follows)
+BD T 40.0 k 0.0 16/32:+1.5518e-08 16/64:+1.5507e-08 24/64:+1.5507e-08 32/64:+1.5507e-08 48/96:+1.5505e-08
+BD T 40.0 k 0.05 16/32:-6.8531e-06 16/64:-6.8536e-06 24/64:-6.8536e-06 32/64:-6.8536e-06 48/96:-6.8548e-06
+BD T 160.0 k 0.0 16/32:-2.5016e-10 16/64:-4.4404e-11 24/64:-4.4404e-11 32/64:-4.4404e-11 48/96:-2.0419e-10
+BD T 160.0 k 0.05 16/32:-4.5774e-07 16/64:-4.5301e-07 24/64:-4.5301e-07 32/64:-4.5301e-07 48/96:-4.5903e-07
+BD T 320.0 k 0.0 16/32:-3.6106e-10 16/64:-5.6667e-10 24/64:-5.6667e-10 32/64:-5.6667e-10 48/96:-6.8005e-10
+BD T 320.0 k 0.05 16/32:-1.5173e-07 16/64:-2.0286e-07 24/64:-2.0286e-07 32/64:-2.0286e-07 48/96:-1.8976e-07
+C5 T 40.0 k 0.0 16/32:-8.0277e-09 16/64:-7.9477e-09 24/64:-7.9477e-09 32/64:-7.9477e-09 48/96:-7.9608e-09
+C5 T 40.0 k 0.05 16/32:+8.4820e-09 16/64:+8.0624e-09 24/64:+8.0624e-09 32/64:+8.0624e-09 48/96:+6.3758e-09
+C5 T 160.0 k 0.0 16/32:-3.3219e-09 16/64:-2.7736e-09 24/64:-2.7736e-09 32/64:-2.7736e-09 48/96:-2.2508e-09
+C5 T 160.0 k 0.05 16/32:-2.3035e-08 16/64:-1.0446e-08 24/64:-1.0446e-08 32/64:-1.0446e-08 48/96:-9.5814e-09
+C5 T 320.0 k 0.0 16/32:-1.2095e-08 16/64:-8.8051e-09 24/64:-8.8051e-09 32/64:-8.8051e-09 48/96:-9.3652e-09
+C5 T 320.0 k 0.05 16/32:+3.3084e-08 16/64:-3.2030e-08 24/64:-3.2030e-08 32/64:-3.2030e-08 48/96:+5.6738e-09
+
+== diag/h6_null_apex.py (k = 0 null J_ab, level 1)
+('C5', 160.0, 'frozen') J_ab -5.5856e-07 J_c +2.9978e-09 (163s)
+('C5', 160.0, 'full') J_ab -7.9671e-07 J_c +3.0130e-09 (354s)
+('C5', 320.0, 'frozen') J_ab -1.2712e-05 J_c +6.2514e-10 (240s)
+('C5', 320.0, 'full') J_ab -1.4266e-05 J_c +6.5715e-10 (563s)
+('BD', 160.0, 'frozen') J_ab -1.1766e-07 J_c +3.4429e-09 (177s)
+('BD', 160.0, 'full') J_ab -1.9825e-07 J_c +3.4478e-09 (366s)
+('BD', 320.0, 'frozen') J_ab -7.9881e-07 J_c +3.8016e-09 (262s)
+('BD', 320.0, 'full') J_ab -1.3675e-06 J_c +3.8176e-09 (392s)
+
+== reading
+- Level 2 (mult 2, bn 64) leaves the C5 null at T 320 unchanged: -1.271e-5 -> -1.292e-5 (PC level 1: -1.3e-5).
+  The quadrature-limit hypothesis is refuted for mult and bn.
+- The boundary term is ~1e-8 and converged in s_top and nodes: not the source.
+- Keeping the far apex panels moves the null by ~10 % (C5) and ~70 % (BD) but does not shrink it.
+- The null grows with T for both kernels; at T 320 C5 is 16x BD (-1.27e-5 vs -8.0e-7; T 160: -5.6e-7 vs -1.2e-7).
+  In K units at k 0.05 (a4/(2k^2) = 326.6): C5 -4.2e-3 (tol 2e-3), BD -2.6e-4.
+- The k 0.05, T 320 row moves with the level: K_ab 0.5001 (level 1, PC) -> 0.4955 (level 2); K_c 0.4975.
+  This row is under-resolved at level 1 by ~4.6e-3, separately from the null.
