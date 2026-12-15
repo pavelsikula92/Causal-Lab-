@@ -39,3 +39,28 @@ C5 T 320.0 k 0.05 16/32:+3.3084e-08 16/64:-3.2030e-08 24/64:-3.2030e-08 32/64:-3
   In K units at k 0.05 (a4/(2k^2) = 326.6): C5 -4.2e-3 (tol 2e-3), BD -2.6e-4.
 - The k 0.05, T 320 row moves with the level: K_ab 0.5001 (level 1, PC) -> 0.4955 (level 2); K_c 0.4975.
   This row is under-resolved at level 1 by ~4.6e-3, separately from the null.
+
+== diag/h6_null_scaling.py (k = 0 null J_ab against the age cut, level 1)
+C5 T 80: J_ab +3.33557e-08 bnd -9.456e-10 (70s)
+BD T 80: J_ab +4.78224e-08 bnd +1.969e-10 (72s)
+C5 T 240: J_ab +1.27218e-06 bnd -6.480e-09 (109s)
+BD T 240: J_ab -2.16616e-07 bnd -3.829e-10 (106s)
+C5 T 480: J_ab +2.22526e-05 bnd -2.716e-08 (167s)
+BD T 480: J_ab +5.81401e-06 bnd -1.088e-09 (163s)
+C5 T 640: J_ab +1.49370e-04 bnd -4.727e-08 (214s)
+BD T 640: J_ab +4.26069e-05 bnd -4.193e-09 (221s)
+== diag/h6_null_roundoff.py (the same rows at T (1 + 1e-13), T (1 + 1e-12))
+C5 T 320 (1 + 1e-13): J_ab -1.64461e-05 (134s)
+C5 T 320 (1 + 1e-12): J_ab -1.28757e-05 (132s)
+C5 T 640 (1 + 1e-13): J_ab +1.03442e-04 (187s)
+BD T 640 (1 + 1e-13): J_ab +1.63147e-05 (196s)
+
+== reading (added after the scaling and rounding runs)
+- The null changes sign from age to age and grows steeply for both kernels (T 480 -> 640: C5 x6.7, BD x7.3).
+- A 1e-13 relative change of T moves it by O(itself): C5 T 320 -1.271e-5 -> -1.645e-5 (1e-13) -> -1.288e-5 (1e-12);
+  C5 T 640 +1.49e-4 -> +1.03e-4; BD T 640 +4.26e-5 -> +1.63e-5.
+- The null of the frozen instrument is therefore rounding noise, not a smooth integral and not an age term. Its
+  amplitude grows with T (cancellation of large near-light-cone terms, AV = 4 dt / tau^2) and is larger with C5
+  (coefficients up to 88). The same noise explains the level-1 / level-2 change of the k 0.05, T 320 row (4.6e-3).
+- Consequence: at T 320 the mixed sector with C5 is beyond this instrument in double precision. INSTRUMENT_FAILED
+  (decision 76) is the right reading; it is no evidence against H6.
