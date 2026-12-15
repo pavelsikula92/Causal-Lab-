@@ -1811,3 +1811,18 @@ I5 a tolerance 1e-5 pro optický řádek I2, jak navrhuješ, a zmraz ji"
   2. I3: F6.8c2's I5 read as |2K0_conf − 1| ≤ 2e-3;
   3. I2 of the optical row to 1e-5 (the other rows stay at 1e-6).
 - No criterion, metric or band changed. Only quick runs had been made before this freeze; no full run.
+
+## 76. F6.13 mixed part stays INSTRUMENT_FAILED (15 Dec, 11:26)
+
+**What led here.** The full mixed run of F6.13 on the author's PC (results/F6_order_dynamics/F6.13/
+20261215T003249Z_mixed_seed0_1954e179) ended INSTRUMENT_FAILED: F6.8b2's I3 null J_ab(k = 0, T = 320) with C5 is
+−1.3e-5, i.e. 4.2e-3 in K units at k 0.05 against the tolerance 2e-3 (BD: 2.6e-4). The workspace checks
+(diag/out/h6_mixed_null_20261215.txt) show the null is not a quadrature limit: level 2 gives −1.29e-5, level 1 in the
+workspace −1.27e-5 (PC −1.3e-5), the boundary term is ~1e-8 and converged, keeping the far apex panels moves it by
+~10 % without shrinking it. The run itself is valid: I2 rel 0.0, kernel probe True (C5 set in every worker).
+
+**The author (11:26):** "Záleží zda ty data jsou validní. Pokud ano klidně bych to nechal jako instrument failed."
+- The data are valid in the sense above, so the mixed part stays INSTRUMENT_FAILED as run. The card is not changed.
+- In the H6 verdict the mixed sector is open (not judged), not a failure of H6.
+- The growth of the null with T (C5 16× BD at T 320) is reported as a finding; its T-scaling is examined in
+  development (diag/h6_null_scaling.py) and, if needed, by a new card after the release.
