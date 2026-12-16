@@ -1731,6 +1731,50 @@ The largest gap: no matter-like structure has yet arisen from the dynamics by it
 
 ## Instrument failures (no conclusion about the theory)
 
+- **F6.13 (H6): the five-layer kernel C5 = (−2, 28, −82, 88, −32) keeps the Einstein–Hilbert stiffness in the
+  conformal and optical sectors, γ = 1 (point lens), β₀ = 0.99955, and has no τ⁶ age term (conformal c_T 7.9e-5
+  against BD 0.10); the mixed sector is beyond its instrument at T 320 (rounding noise). Verdict INSTRUMENT_FAILED,
+  every judged metric holding** (chain, 3+1; card docs/H6_card_draft.md draft 2, frozen 13 Dec by decision 75;
+  decisions 72-77; test phases/F6_order_dynamics/F6_13_h6_kernel_g2.py, sha256 1954e179; kernel, lens, conformal run
+  in the workspace 13 Dec; optical, mixed, beta run by the author 14-16 Dec, 10 workers, 6 593 / 3 849 / 41 137 s;
+  results/F6_order_dynamics/F6.13/20261213T153807Z_kernel, 20261213T153810Z_lens, 20261213T153903Z_conformal,
+  20261214T232839Z_optical, 20261215T003249Z_mixed, 20261216T094616Z_beta, all _seed0_1954e179).
+  - **Verdict by the frozen criteria:** INSTRUMENT_FAILED (the card: PASSED needs every instrument; the I3 null of
+    F6.8b2 failed in S2). The author's reading (16 Dec, decision 77): "Verdikt H6 (F6.13) je INSTRUMENT_FAILED,
+    všechna posouzená kritéria splněna".
+  - **Parts (K in the a₄ normalisation, Einstein–Hilbert 1/2, so judged as 2K):**
+
+    | part | status | judged numbers |
+    |---|---|---|
+    | kernel (K1, K2) | PASSED | moments ≤ 3.1e-14, integers to 5.7e-12; null J₀/J 5.4e-6 (tol 1e-5) |
+    | conformal (S1) | PASSED | M1 2K0 0.999547 (band 0.01); M2 c_T(0.1) 7.86e-5 (≤ 1e-3; BD 0.1017) |
+    | mixed (S2) | INSTRUMENT_FAILED | I3 null at T 320 4.2e-3 in K units at k 0.05 (tol 2e-3); M1 not judged |
+    | optical (S3) | PASSED | M1 2K0_bb(n 8) 1.00808 (band 0.01); F6.8c2 I1-I5 OK, I5 2K0_conf 1.00017 |
+    | beta (S4) | PASSED | M3 β₀ 0.999553 (band 0.01); I3 \|Δβ\| 2.3e-6 (tol 2.5e-4) |
+    | point lens (S5) | PASSED | M4a \|x²j(3000)\| 7.6e-7 ≤ 4.9e-6; M4b ratio 1.01702 (band 1 ± 0.03) |
+
+    I2 (BD rows against their records): every row ≤ 2.1e-7 relative (the optical and mixed rows 0.0).
+  - **The mixed failure is rounding noise, not physics** (diag/out/h6_mixed_null_20261215.txt): the k = 0 null at
+    T 320 is −1.27e-5 at level 1 and −1.29e-5 at level 2; the boundary term (~1e-8) and the far apex panels do not
+    remove it; from T 80 to 640 it changes sign and grows ~T⁷ for both kernels; a 1e-13 relative change of T moves
+    it by O(itself) (−1.27e-5 → −1.64e-5). It is larger with C5 (coefficients up to 88). The same noise moves the
+    k 0.05, T 320 row by 4.6e-3 between levels (0.5001 → 0.4955). The rows at k ≥ 0.07 give K_ab = K_conf to 1e-4.
+  - **Reported (not judged):**
+    - S2 as run: 2K0_ab 0.9867 (fit pulled by the noisy k 0.05, T 320 row); age slopes c_T,ab ≤ 1.4e-3 at k ≥ 0.07.
+    - S3: the fits at n 6 and 10 give 2K0_bb 0.99978 and 0.88674 (k 0.06 at n 10, T 167, is under-resolved: level
+      difference at T 133 already 1.8e-3); D(n) = (K0_bb − K̂_bb)/k² is constant in n for k ≥ 0.085 (a k²
+      correction, not an age term). The rows k 0.12 at n 16 and 24 (T 133, 200) give 0.4784 and 0.4261 against
+      0.4813 at n 8; whether this is the same large-T rounding growth was not checked. The reported γ(0) line uses
+      the BD K0_ab and has no meaning with C5.
+    - S4: β(k) − 1 = −0.0020 … −0.0123 for k 0.045 … 0.12 (BD at k 0.12: −0.081); 2K̂_dir 1.00025 at k 0.045.
+    - S5: x³j(x) of the ring tail 1.3e-3 at x 300, 2.3e-3 at x 3000 (no x⁻² tail).
+  - **What it says:** a kernel with G(2) = 0 keeps every part of the gravitational limit that could be judged
+    (Einstein–Hilbert in two sectors, γ = 1, β = 1) and removes the τ⁶ age term, and with it the laboratory
+    contradiction of the BD kernel (δU/U ~ 4e6 → ~5e-64 at 1 m, f81b_dev §21–23, age_T_review §8). It does not
+    show that C5 is *the* kernel (any kernel with G(2) = 0 and more layers would pass; card §7), and it says nothing
+    about the mixed sector at large ages, which needs an instrument beyond double precision (a new card, after the
+    release). The author chose the B-C5 variant for F8.1b (decision 77).
+
 - **F5.2a: the free fall of a field defect in a 1+1 order of nonuniform density came out UNDECIDED, but the run had an
   implementation error, found after the run: the sprinkling had 0.808 of the density the rule assumes. No conclusion**
   (mechanism, 1+1, 128 sprinklings at rho 800, run by the author 10 Nov, 326 s; results/F5_gravity/F5.2a/).

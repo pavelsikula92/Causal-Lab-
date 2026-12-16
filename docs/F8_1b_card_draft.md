@@ -1,8 +1,9 @@
-# Card F8.1b (draft 1, 15 Dec 2026): the age term of a point mass and its far field
+# Card F8.1b (draft 1, FROZEN 16 Dec 2026): the age term of a point mass and its far field
 
-**Status: draft 1, 15 Dec 2026. Not frozen.** Plan and checks from decision 71 (10 Dec). Draft 1 keeps part A of draft 0
-unchanged and writes part B in two variants, B-BD and B-C5; the author keeps one at the freeze, after the H6 verdict
-(F6.13, docs/H6_card_draft.md). All numbers in section 5 come from development (docs/derivations/f81b_dev.md §8–23,
+**Status: draft 1, FROZEN by the author 16 Dec 2026 with part B-C5 (decision 77).** Plan and checks from decision 71
+(10 Dec). Draft 1 keeps part A of draft 0 unchanged and wrote part B in two variants, B-BD and B-C5; after the H6
+verdict (F6.13, docs/H6_card_draft.md: INSTRUMENT_FAILED, every judged metric holding) the author kept B-C5. No run
+of the test had been made before this freeze. All numbers in section 5 come from development (docs/derivations/f81b_dev.md §8–23,
 docs/derivations/age_T_review.md §8) and decide nothing.
 
 Origin:
@@ -33,12 +34,10 @@ integral is γ³ [(4/3)K ln(1/γ) + finite] with a finite K. PASSED confirms H; 
 ## Two parts
 
 - **Part A (judged): the structure.** The six results A1–A6 of section 1 against the checks of decision 71.
-- **Part B (reported, not judged): the far field and the laboratory.** One of two variants, chosen by the author at
-  the freeze; the input of F8.7b, not a verdict here.
-  - **B-BD (the kernel as frozen in F6.8):** δU/U outside R_E from the linear response (f81b_dev §18), the
-    order-of-magnitude chain inside R_E (§19), and the laboratory estimate with the Earth's cap T_eff = 1.117 D_⊕
-    (§22–23). It rests on c₅ (one constant, F6.8e3) and on the reading of T.
-  - **B-C5 (the kernel of H6, G(½) = G(1) = G(3/2) = G(2) = 0):** the same quantities with the F8.1b tools run on C5
+- **Part B (reported, not judged): the far field and the laboratory, variant B-C5 (chosen by the author at the
+  freeze, decision 77);** the input of F8.7b, not a verdict here.
+  - **B-C5 (the kernel of H6, G(½) = G(1) = G(3/2) = G(2) = 0):** the quantities of B-BD (δU/U outside R_E from
+    the linear response, f81b_dev §18; the chain inside R_E, §19; the laboratory with the Earth's cap, §22–23) with the F8.1b tools run on C5
     (diag/kern_c5_lens.py): G(2/3), G(2) and G(5/2) of C5; the order-M² off-caustic term against
     −(5/4)G(5/2)a₄γ⁴M² (reported ratio at γ 3e-2 and 1e-2); x³j(x) of the ring model at x = 3 … 100; the ratio
     J_C5/J_BD in physical units; the laboratory δU/U at 1 m with the same Earth's cap.
@@ -103,7 +102,7 @@ after the run.
 | K (s_l 1/2); C_r | −4.870e-4; +1.0668e-3 | §19, §20 |
 | x²j at x 3000 | −4.886e-4 (0.3 % from K) | §20 |
 
-Part B-BD (reported): outside R_E, δU/U = −458 c₅(ℓ_k/r)²(T/r)⁵ (§18): −4e-46 at R_E ≈ 2900 AU for Planck ℓ_k, −1.7e-14
+B-BD (not chosen, decision 77; development, for reference): outside R_E, δU/U = −458 c₅(ℓ_k/r)²(T/r)⁵ (§18): −4e-46 at R_E ≈ 2900 AU for Planck ℓ_k, −1.7e-14
 for 1e-19 m. Laboratory at 1 m with the Earth's cap (§23): ~4e6 for Planck ℓ_k; |δU/U| < 1e-5 needs ℓ_k ≲ 2.5e-41 m.
 
 Part B-C5 (reported; age_T_review §8, record diag/out/kern_c5_lens_20261212.txt): G(2/3) 0.11145 (BD 0.08359),
@@ -128,16 +127,16 @@ global action, dominated by b ~ R_E (§20).
 - **Development after draft 0 (f81b_dev §21–23):** outside R_E a point mass is young (ε_pm = R_sT/b²), so the young
   optical kernel applies there with no static cut-off. For an isolated laboratory mass this gives δU/U ~ 1e57 at 1 m
   (Planck ℓ_k, cosmological T); the Earth's background caps the effective age at T_eff = 1.117 D_⊕ ≈ 1.1 light-years
-  and lowers it to ~4e6 (B-BD). With C5 it is ~5e-64 (B-C5). Which variant the card reports is the author's choice
-  after the H6 verdict; part A is the same in both.
+  and lowers it to ~4e6 (B-BD). With C5 it is ~5e-64 (B-C5). The author chose B-C5 (decision 77); part A is the
+  same in both.
 - **H6 state (16 Dec):** all six parts of F6.13 run. Kernel, lens, conformal, optical and beta PASSED (β₀ 0.99955,
   results/F6_order_dynamics/F6.13/20261216T094616Z_beta_seed0_1954e179); mixed INSTRUMENT_FAILED (decision 76; the
   null at T 320 is rounding noise, diag/out/h6_mixed_null_20261215.txt). By the H6 card the verdict is
-  INSTRUMENT_FAILED with every judged metric holding; its reading and the kernel choice are the author's.
+  INSTRUMENT_FAILED with every judged metric holding (the author's reading, decision 77).
 
 ## 7. Files (to be written after the freeze)
 
 - Development: diag/f81b_d1.py, f81b_d2.py, f81b_d2b.py, f81b_d2c.py, f81b_d3a.py, f81b_d3b.py.
 - Development of B-C5: diag/kern_c5_lens.py.
-- Test file: phases/F8_data/F8_01b_point_mass_age.py, built from them (A1–A6 as fixed above, and the chosen part B),
+- Test file: phases/F8_data/F8_01b_point_mass_age.py, built from them (A1–A6 as fixed above, and part B-C5),
   with the bands of section 4 written in before the run.

@@ -1826,3 +1826,20 @@ workspace −1.27e-5 (PC −1.3e-5), the boundary term is ~1e-8 and converged, k
 - In the H6 verdict the mixed sector is open (not judged), not a failure of H6.
 - The growth of the null with T (C5 16× BD at T 320) is reported as a finding; its T-scaling is examined in
   development (diag/h6_null_scaling.py) and, if needed, by a new card after the release.
+
+## 77. H6 verdict read; F8.1b frozen as draft 1 with part B-C5 (16 Dec, 11:27)
+
+**What led here.** All six parts of F6.13 have run: kernel, lens, conformal, optical and beta PASSED (beta on the
+author's PC, results/F6_order_dynamics/F6.13/20261216T094616Z_beta_seed0_1954e179: β₀ 0.999553); mixed
+INSTRUMENT_FAILED (decision 76; the null at T 320 is rounding noise, diag/out/h6_mixed_null_20261215.txt). By the H6
+card, PASSED needs every instrument, so the verdict is INSTRUMENT_FAILED with every judged metric holding. The F8.1b
+card draft 1 (15 Dec) had part A and two variants of part B, B-BD and B-C5.
+
+**The author (11:27):** "Verdikt H6 (F6.13) je INSTRUMENT_FAILED, všechna posouzená kritéria splněna; zapiš ho do
+findings." and "Zmraz kartu F8.1b (docs/F8_1b_card_draft.md) jako draft 1 s variantou části B-C5."
+- Findings: the F6.13 (H6) entry under Instrument failures, with the parts and the rounding-noise analysis.
+- Card docs/F8_1b_card_draft.md draft 1 frozen with part B-C5; B-BD is not chosen and its development numbers stay
+  in section 5 for reference. Part A, the instruments, metrics and bands are as in draft 1. No run of the test had
+  been made before this freeze.
+- Consequence (H6 card §7): the paper and F8.7b use C5 as the candidate kernel, with the number of layers stated as
+  an open axiom-level question and the mixed sector at large ages open.
