@@ -1,0 +1,3 @@
+F8.1b control (instrument I2): the D7 machinery at eps 30, gamma 0.001, F6.8j layout (ns 3, nt 6, 30 rows)
+  Q -1.4060451865e-09 vs F6.8j -1.4060198333e-09: rel 1.8e-05 (tol 1e-05); Q/Q_nf 1.000133; max guide check 5.2e-04; max rays 3
+cost: 2787 s

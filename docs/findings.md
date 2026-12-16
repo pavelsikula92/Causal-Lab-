@@ -1737,14 +1737,22 @@ The largest gap: no matter-like structure has yet arisen from the dynamics by it
   card docs/F8_1b_card_draft.md draft 2, frozen 16 Dec by decision 78; decisions 71, 77, 78; test
   phases/F8_data/F8_01b_point_mass_age.py, sha256 fac48d53; part A run in the workspace 16 Dec, 2 workers, 3 666 s,
   results/F8_data/F8.1b/20261216T121552Z_A_seed0_fac48d53; part B-C5 20261216T121700Z_B_seed0_fac48d53; part control
-  (I2) running in the workspace).
+  20261216T205833Z_control_seed0_fac48d53, workspace, 30 rows in 2-h slices from the row cache).
   - **Verdict by the frozen criteria:** part A INSTRUMENT_FAILED: I1 on the annulus max |A − 1| = 5.9e-4 at M = 0
     against 5e-4. The tolerance 5e-4 (draft 2, decision 78) was set by Claude from a pre-check on a subset of the A2
     layout (6 values per decade, three decades: 2.3e-4); the full layout reached 5.9e-4. This is Claude's error in the
     card, found only by the run; the criterion is not changed after the run. The author's reading is pending.
   - **Instruments:** I1 gridless 2.2e-15 (tol 1e-12), axis grid 9.3e-9 (tol 1e-7), annulus 5.9e-4 (tol 5e-4, FAILS);
     I3 annulus with its 600 × 16 000 nodes per slice doubled 1.2e-4 at the 56 nodes c ≥ 1e-5 (γ 1e-3, x 1; tol 5e-4),
-    with the 24 slices doubled as well 9.2e-5 (reported); gridless 7.3e-15 (tol 1e-12). I2: part control.
+    with the 24 slices doubled as well 9.2e-5 (reported); gridless 7.3e-15 (tol 1e-12).
+  - **Part control (I2): INSTRUMENT_FAILED.** The D7 machinery at ε 30, γ 1e-3 on the F6.8j layout gives
+    Q = −1.4060452e-9 against −1.4060198e-9 of F6.8j: relative 1.8e-5 against the tolerance 1e-5; Q/Q_nf 1.000133
+    (F6.8j 1.000115), largest guide check 5.2e-4, at most 3 rays. The tolerance came from the D7 control of 8 Dec
+    (5.6e-6, f68i_dev §13), which ran D7 version 1; D7 version 2 (9 Dec, commit 0f75352: dense and split needle at
+    every ε) is what the test imports, and its needle at ε 30 differs from version 1. Claude did not recompute the
+    control with the current code before proposing the tolerance: a second error of the same kind as the annulus
+    tolerance. It does not change the F8.1b verdict (part A is already INSTRUMENT_FAILED). It does bear on F6.8i:
+    D7 v2 reproduces F6.8j at ε 30 only to 1.8e-5, which is to be stated wherever D7 is used.
   - **Metrics (all hold):**
 
     | metric | value | band |
