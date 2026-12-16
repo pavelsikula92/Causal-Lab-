@@ -5,6 +5,7 @@ C5 k 0.0 T 320.00000000003195 ld: J_ab +6.315411e-08  J_c +6.0666e-10  (1444 s)
 BD k 0.0 T 320.0 ld: J_ab +6.000031e-08  J_c +3.8016e-09  (1450 s)
 C5 k 0.05 T 320.0 ld: J_ab +1.523180e-03  J_c +1.4281e-04  Kab 0.497468  Kc 0.497501  (3170 s)
 C5 k 0.1 T 80.0 ld: J_ab +6.003074e-03  J_c +5.6279e-04  Kab 0.490149  Kc 0.490150  (1050 s)
+C5 k 0.1 T 80.0 f64: J_ab +6.003074e-03  J_c +5.6279e-04  Kab 0.490149  Kc 0.490150  (836 s)
 
 float64 (frozen code, same rows): C5 null T 320 -1.271e-5 (T(1+1e-13): -1.645e-5); BD null T 320 -7.99e-7; C5 k 0.05 T 320 Kab 0.500149 (PC record), Kc 0.497501
 refit of the F6.13 mixed record with the k 0.05, T 320 row replaced by the long-double value: K_loc_ab(0.05) 0.49733, K0_ab 0.49964, 2K0_ab 0.99929 (as run: 0.98675)
