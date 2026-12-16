@@ -44,5 +44,6 @@ Bounds as in F8.7 (checked 7 Dec): γ − 1 = (2.1 ± 2.3) × 10⁻⁵ (Cassini)
 
 ## Proposed record (RECORDED)
 
-- γ = 1 and β = 1 for the Sun's field at the scale of the planets, with corrections ≲ 1e-50 (C5, ℓ_k ≤ 1e-12 m,
-  estimate), within the Cassini and Mercury bounds; η not computed.
+- γ = 1 and β = 1 for the Sun's field at the scale of the planets, with corrections ≲ 1e-46 (C5, ℓ_k ≤ 1e-12 m:
+  the finite-kℓ_k form factor dominates, the age terms ≲ 1e-50; estimate), within the Cassini and Mercury bounds;
+  η not computed.
