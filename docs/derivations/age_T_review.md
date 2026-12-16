@@ -200,3 +200,23 @@ series in the thinness δ = S − 1 of the spheroid near the light cone (at k = 
 phase averages E0 − W along the straight and broken paths expanded in the transverse displacement), switched in below
 a threshold in δ where the float64 error exceeds, say, 1e-12. Extended precision alone does not suffice at s = 1e-14
 (80-bit long double still loses 1e-19 (dt/τ)² ~ 0.3 at L 300).
+
+## 12. The mixed sector with C5 in long double (16 Dec 2026; diag/h6_mixed_ld.py, record diag/out/h6_mixed_ld_20261216.txt; development, decides nothing)
+
+The F6.8b2 mixed row with the spheroid pieces (and dt, AV, β, γ) in 80-bit long double, the frozen file unchanged:
+
+| row | float64 (frozen code) | long double |
+|---|---|---|
+| C5 null k = 0, T 320 | −1.271e-5 (T(1+1e-13): −1.645e-5) | +5.88e-8 (T(1+1e-13): +6.32e-8) |
+| BD null k = 0, T 320 | −7.99e-7 | +6.00e-8 |
+| C5 k 0.05, T 320: K_ab / K_c | 0.500149 / 0.497501 | 0.497468 / 0.497501 |
+| C5 k 0.1, T 80: K_ab | 0.490149 | 0.490149 |
+
+- The null drops by a factor 200 and no longer moves with a 1e-13 change of T beyond 7 %; the remaining ~6e-8 is
+  the same for both kernels (2e-5 in K units at k 0.05, against the tolerance 2e-3 of F6.8b2's I3).
+- The k 0.05, T 320 row falls in line with T 160 and 240 (0.49743, 0.49726) and agrees with the conformal row to 3e-5.
+- Refitting the F6.13 mixed record with this one row replaced: K_loc_ab(0.05) 0.49733 and **2K0_ab = 0.99929**
+  (as run 0.98675; band 0.01). With an instrument that resolves T 320, the mixed sector with C5 carries Einstein–Hilbert
+  like the other two. This is development; the test is F6.13b (card draft 0).
+- Long double is 80-bit on x86-64 Linux only (on Windows numpy's long double is float64): the run belongs in Linux
+  (the workspace or the author's Linux VM). Cost: 3–5 times float64.
