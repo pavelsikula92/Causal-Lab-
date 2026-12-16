@@ -130,8 +130,10 @@ global action, dominated by b ~ R_E (§20).
   (Planck ℓ_k, cosmological T); the Earth's background caps the effective age at T_eff = 1.117 D_⊕ ≈ 1.1 light-years
   and lowers it to ~4e6 (B-BD). With C5 it is ~5e-64 (B-C5). Which variant the card reports is the author's choice
   after the H6 verdict; part A is the same in both.
-- **H6 state (15 Dec):** F6.13 kernel, lens, conformal and optical PASSED; mixed INSTRUMENT_FAILED (decision 76; the
-  null at T 320 is rounding noise, diag/out/h6_mixed_null_20261215.txt); beta running.
+- **H6 state (16 Dec):** all six parts of F6.13 run. Kernel, lens, conformal, optical and beta PASSED (β₀ 0.99955,
+  results/F6_order_dynamics/F6.13/20261216T094616Z_beta_seed0_1954e179); mixed INSTRUMENT_FAILED (decision 76; the
+  null at T 320 is rounding noise, diag/out/h6_mixed_null_20261215.txt). By the H6 card the verdict is
+  INSTRUMENT_FAILED with every judged metric holding; its reading and the kernel choice are the author's.
 
 ## 7. Files (to be written after the freeze)
 
