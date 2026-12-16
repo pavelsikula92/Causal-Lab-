@@ -1,0 +1,21 @@
+mixed sector of H6 with C5, spheroid pieces in long double; K in the a_4 normalisation (Einstein-Hilbert 1/2)
+  I1 numpy finfo(longdouble).eps 1.084e-19 (tol 1e-18): OK
+  worker probe: the tasks see C5 and the long-double _pair_terms: True
+  I2 (quick) BD row k 0.3, T 6: K_hat_ab 0.4343708452 (no record)
+  I4 null at T 6: J_ab +1.068615e-03; at T(1 + 1e-13): +1.068615e-03; relative change 5.27e-10 (tol 0.3)
+  --- F6.8b2 run with C5 in long double (its own criterion on Delta is not used here) ---
+  | 3+1, eps rho = 1 (l_k = 1); g = e^(2af)(-dt^2 + e^(2bh)dx^2), f = h = cos(k z1), phase-averaged; K_hat_ab = d2E[S]/da db / EH 4k^2; K_hat = conformal (F6.8a) on the same nodes
+  |   I1 geometry: dV/db +0.0573046 vs spherical +0.0573026 (rel 3.5e-05); d2V/da db -0.0737713 vs -0.0737756 (rel 5.8e-05); uniform null 8.6e-14 (tol 0.002, 1e-09)
+  |   I2 conformal K_hat on this grid +0.416919 vs F6.8a row +0.416919 (k = 0.3, T = 6): |diff| 8.4e-13 (tol 0.001)
+  |   I3 null k = 0 at T = 6: J_ab = +1.1e-03; in K_hat units at k = 0.3: 9.7e-03 (tol 0.002)
+  |   I4 k = 0.3, T = 6: K_hat_ab level 1 +0.423374, level 2 +0.423374, |diff| 1.8e-08 (tol 0.002)
+  |   k       ages T                   K_hat_ab(T) | K_hat(T)                              K_loc_ab  K_loc     Delta     c_T,ab   c_T
+  |   0.3     6, 12                    +0.4234|+0.4169 +0.4166|+0.4170          +0.43016  +0.41688  +0.01329  +0.0419  -0.0002
+  |   max over k <= 0.3 of |Delta| = 1.33e-02
+  ---
+  I3 instruments of F6.8b2 with C5: FAIL (its status INSTRUMENT_FAILED)
+  M1 not evaluated (no fit: quick run)
+  reported: k 0.3, T 6: K_ab +0.423374, K_c +0.416919, K_ab - K_c +6.46e-03
+  reported: k 0.3, T 12: K_ab +0.416585, K_c +0.416958, K_ab - K_c -3.74e-04
+  reported: k 0.3: age slope c_T,ab +4.191e-02, c_T -2.437e-04
+cost: 4859 s
