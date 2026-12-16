@@ -183,3 +183,20 @@ differ by more than 1e-3 are left out.
   the fit rests on k = 0.15 … 0.6.
 - Consequence (arithmetic, not a verdict): for any physical k the conformal age prediction drops by (kℓ_k)²; for
   k ~ 1/(10 μm) and Planck ℓ_k that is ~1e-60. With C5 the theory keeps no observable age term in this sector.
+
+## 11. The source of the mixed-sector noise: cancellation in the spheroid average near the light cone (16 Dec 2026; diag/h6_dm_cancel.py, record diag/out/h6_dm_cancel_20261216.txt; development, decides nothing)
+
+F6.13 mixed failed its I3 null at T 320 (decision 76); diag/out/h6_mixed_null_20261215.txt showed the null to be
+rounding noise. The mechanism: F6.8b2 forms β = 3M + AV·Dm with AV = 4dt/τ² (large near the light cone) and
+Dm = mean[(L/dt)D_xy − broken(z)] over the prolate spheroid, a difference of two O(L) numbers whose result is O(Lτ²/dt²).
+At k = 0 Dm has a closed form, L²/dt − L⟨σ⟩ with ⟨σ⟩ = (S⁴/2 − S²/3 − 1/6)/(2S³/3 − 2S/3), S = dt/L. Against it the
+float64 code loses relative precision as **1e-16 (dt/τ)²**: 6e-4 at L 300, s 1e-8; 4e-5 at L 100; 2e-7 at L 10 (the
+table of the record follows 1e-16 (dt/τ)² to a factor 2). The product AV·Dm is O(1), so its absolute error is of the
+same size, and the s panels of F6.8b2 reach down to s = 1e-14. The error grows as L² ≤ T², which is why the null grows
+steeply with the age for both kernels; C5's larger coefficients multiply it.
+
+What a precise instrument (F6.13b) needs: the spheroid pieces Dm and Qm computed without the cancellation, i.e. as a
+series in the thinness δ = S − 1 of the spheroid near the light cone (at k = 0 the closed form above; at k > 0 the
+phase averages E0 − W along the straight and broken paths expanded in the transverse displacement), switched in below
+a threshold in δ where the float64 error exceeds, say, 1e-12. Extended precision alone does not suffice at s = 1e-14
+(80-bit long double still loses 1e-19 (dt/τ)² ~ 0.3 at L 300).
