@@ -822,14 +822,14 @@ so the Einstein–Hilbert action of this family is −2∫|∇L|² d³x plus a b
 term at all**. F6.12 reads β₀ = 1 − κ₃₀/8 from the cubic static part κ₃ of the expected action along this metric. For
 any kernel whose continuum limit is Einstein–Hilbert (the moment conditions; BD and C5 alike), κ₃₀ = 0 and β₀ = 1
 exactly in the local limit. What remains at finite kℓ_k is the collinear form factor of the cubic vertex (F6.12:
-β(k) − 1 from −0.002 to −0.012 with C5, k ℓ_k 0.045 … 0.12), which at k = 1/(1 AU) is of order (kℓ_k)² ln(1/kℓ_k)
-≲ 1e-90 for ℓ_k ≤ 1e-19 m.
+β(k) − 1 from −0.002 to −0.012 with C5, k ℓ_k 0.045 … 0.12), which at k = 1/(1 AU) is of order (kℓ_k)² (the fit coefficients are of order one):
+4e-61 for ℓ_k = 1e-19 m, 4e-47 for 1e-12 m.
 
 Consequences (not a verdict):
 - The fitted intercepts 1.00006 (BD) and 0.99955 (C5) measure the precision of the extrapolation from kℓ_k ≥ 0.045,
   not a departure: they confirm the continuum limit numerically to 6e-5 and 4.5e-4. Mercury's |β − 1| < 8e-5 is met in
   the local limit by the analytic statement, not by the fit.
-- Together with §24, the Sun's field with C5 departs from γ = β = 1 at 1 AU by the finite-kℓ_k form factors (≲ 1e-90)
+- Together with §24, the Sun's field with C5 departs from γ = β = 1 at 1 AU by the finite-kℓ_k form factors (≲ 1e-46 for ℓ_k ≤ 1e-12 m)
   and the age terms (≲ 1e-50 for ℓ_k ≤ 1e-12 m). F8.7b can record this in bookkeeping form.
 - Caveat: the continuum limit of the expected action is the known BD result (Einstein–Hilbert up to boundary terms)
   and was confirmed by the laboratory at second order in three sectors (F6.8a–c2, F6.13) and at third order along this
