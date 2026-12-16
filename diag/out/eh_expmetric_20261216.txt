@@ -1,0 +1,2 @@
+sqrt(-g) R = -2*Derivative(L(x, y, z), x)**2 + 2*Derivative(L(x, y, z), (x, 2)) - 2*Derivative(L(x, y, z), y)**2 + 2*Derivative(L(x, y, z), (y, 2)) - 2*Derivative(L(x, y, z), z)**2 + 2*Derivative(L(x, y, z), (z, 2))
+minus (2 lap L - 2 |grad L|^2): 0
