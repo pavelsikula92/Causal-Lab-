@@ -17,7 +17,7 @@ calibrated on the data it is compared with. The results of the theory fall into 
   theory reproduces general relativity at the linear order and adopts it beyond. Agreement with the
   classical tests is required, not predicted.
 \item \textbf{Predictions of the discreteness.} Deviations from general relativity whose \emph{shape} is
-  fixed by the Benincasa--Dowker kernel and whose \emph{scale} is the single free parameter $\ell_k$.
+  fixed by the kernel of the action (Sec.~\ref{sec:kernel}) and whose \emph{scale} is the single free parameter $\ell_k$.
   These are the predictions of the theory. Data either bound $\ell_k$ or detect the deviation.
 \item \textbf{Structural statements.} Properties of the substrate that hold independently of $\ell_k$:
   Lorentz invariance, sharp images of distant sources, the area law of horizons.
@@ -63,55 +63,43 @@ which is open. If the same $\ell_k$ governs both, $\ell_k\lesssim10^{-19}$\,m. \
 Sec.~\ref{sec:bdaction}, of relative size $(k\ell_k)^2\ln(1/k\ell_k)$, is below $10^{-28}$ at the shortest
 distance at which gravity is measured, $52\,\mu$m~\cite{Lee2020}: unobservable.
 
-\paragraph{Consequence for the age term.} The age term is not suppressed in the same way. Its relative size
-$\delta\simeq c_T\,k^3\ell_k^2\,T$ grows with the age $T$, and with $k=1/L$ it becomes of order one at the length
+\paragraph{Consequence for the age term.} The age term is not suppressed in the same way: it grows with the age $T$
+of the field. How large it is depends on the kernel (Sec.~\ref{sec:kernel}). With the four-layer BD kernel its
+relative size in the conformal sector is $\delta\simeq c_T\,k^3\ell_k^2\,T$, $c_T=0.1035$; with $k=1/L$ it becomes of
+order one at $L_*=(c_T\ell_k^2T)^{1/3}$, which for a cosmological $T$ and $\ell_k=10^{-19}$\,m is $51\,\mu$m, the range of
+current torsion balances. The same kernel, however, gives a laboratory mass an optical age term six orders of
+magnitude above Newton at one metre (Sec.~\ref{sec:kernel}): it is contradicted by the laboratory. With the
+five-layer kernel of H6 the linear term is absent and the conformal age term is the next survivor,
+Eq.~\eqref{eq:C5age},
 \begin{equation}\label{eq:Lstar}
-  L_*=\big(c_T\,\ell_k^2\,T\big)^{1/3},\qquad c_T=0.1035 .
+  \delta\simeq0.0145\,k^5\ell_k^4\,T,\qquad L_*=\big(0.0145\,\ell_k^4\,T\big)^{1/5}.
 \end{equation}
-Requiring $\delta<10^{-2}$ at $L$ gives $\ell_k\lesssim\sqrt{\delta L^3/(c_T T)}$. The outcome depends on what
-$T$ is:
 \begin{center}
 \small
-\begin{tabular}{lcccc}
+\begin{tabular}{lccccc}
 \toprule
-reading of $T$ & $T$ (m) & bound on $\ell_k$ & $L_*$ & $L_*$\\
- & & from $L=52\,\mu$m & ($\ell_k=\ell_P$) & ($\ell_k=10^{-19}$\,m)\\
+reading of $T$ & $T$ (m) & \multicolumn{2}{c}{$L_*$ ($\ell_k=10^{-19}$\,m)} & \multicolumn{2}{c}{bound on $\ell_k$ from $L=52\,\mu$m}\\
+ & & BD & five layers & BD & five layers\\
 \midrule
-age of the universe & $1.3\times10^{26}$ & $1\times10^{-20}$\,m & $1.5\times10^{-15}$\,m & $51\,\mu$m\\
-age of Earth's field & $4.3\times10^{25}$ & $2\times10^{-20}$\,m & $1.0\times10^{-15}$\,m & $35\,\mu$m\\
-one year & $9.5\times10^{15}$ & $1\times10^{-15}$\,m & $6\times10^{-19}$\,m & $21$\,nm\\
-one day & $2.6\times10^{13}$ & $2\times10^{-14}$\,m & $9\times10^{-20}$\,m & $3$\,nm\\
+age of the universe & $1.3\times10^{26}$ & $51\,\mu$m & $4.5\times10^{-11}$\,m & $1\times10^{-20}$\,m & $1.2\times10^{-12}$\,m\\
+age of Earth's field & $4.3\times10^{25}$ & $35\,\mu$m & $3.6\times10^{-11}$\,m & $2\times10^{-20}$\,m & $1.6\times10^{-12}$\,m\\
+one year & $9.5\times10^{15}$ & $21$\,nm & $4.2\times10^{-13}$\,m & $1\times10^{-15}$\,m & $4\times10^{-10}$\,m\\
+one day & $2.6\times10^{13}$ & $3$\,nm & $1.3\times10^{-13}$\,m & $2\times10^{-14}$\,m & $2\times10^{-9}$\,m\\
 \bottomrule
 \end{tabular}
 \end{center}
-If $T$ is cosmological, short-range tests of gravity probe $\ell_k$ at the level of collider bounds, and the
-theory says where the deviation sits: at $L_*$, which for $\ell_k=10^{-19}$\,m lies at tens of micrometres,
-the range of current torsion balances. If $T$ is the age of a laboratory source, the age term is out of reach.
-What $T$ is (Sec.~\ref{sec:discreteness-predictions}, P2) therefore decides whether the theory is testable
-at short distances now (Fig.~\ref{fig:window}). \stat{derived from the conformal term; conditional on the reading
-of $T$ and on the optical term of old fields (caveat (i))}
+With the five-layer kernel the conformal age term is out of reach of short-range tests of gravity for every reading of
+$T$: at $52\,\mu$m it bounds $\ell_k$ only at $10^{-12}$\,m or weaker, far above the collider bound. The observable
+content of the discreteness then moves to old fields, where the cusp term of the optical sector,
+Eq.~\eqref{eq:cuspterm}, is carried by a moment that the five-layer kernel does not remove. The five-layer law is a
+development fit on $k\ell_k=0.15$--$0.6$, the BD column is computed (F6.8a), and the reading of $T$ is open.
+\stat{development}
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\textwidth]{figures/fig_window.pdf}
-  \caption{The window of the non-locality scale, Eq.~\eqref{eq:Lstar}: the length $L_*$ at which the age term becomes of
-order one, against $\ell_k$, for the four readings of $T$. Shaded: excluded by short-range tests of gravity if
-the deviation must stay below $1\%$ at $52\,\mu$m ($L_*>11\,\mu$m). Dotted: the Planck length and the bounds on
-$\ell_k$ from colliders and opto-mechanics (if the same $\ell_k$ governs matter). The curves use the linear age
-term of the conformal sector, $c_T=0.1035$ (caveat (i)).}\label{fig:window}
-\end{figure}
-
-\paragraph{Caveats.} (i) The estimate uses the linear age term of the conformal sector. The optical sector
-grows as $(kT)^5$ at second order (F6.8e3) and faster still at finite amplitude up to $\varepsilon=b\,(kT)^2=4$
-(F6.8f); at $\varepsilon=\pi^2$, an age $T\simeq\pi/(k\sqrt b)$, the second-order form ends
-(Sec.~\ref{sec:optical}). For a laboratory source ($b\sim10^{-25}$ at $L=52\,\mu$m) this age is of order a
-light-second, for the Earth's field about thirty light-minutes; every reading of $T$ in the table lies far beyond
-it. The bounds therefore rest on the conformal term alone; the optical term of old fields, which decides the
-far-field law, is open. (ii) In the mixed sector the age term is $1.78$ times stronger than in the
-conformal one (Sec.~\ref{sec:mixed}); a covariant action cannot do this, and the difference may come from
-the age cut rather than from the action. (iii) At $L_*$ the expansion in the age term breaks down, and what
-happens there (Sec.~\ref{sec:discreteness-predictions}, P3) is open. The numbers above are orders of
-magnitude, not a verdict.
+\paragraph{Caveats.} (i) The estimates use the conformal sector. The optical sector of old fields, which decides
+the far-field law, is open (Sec.~\ref{sec:optical}). (ii) The choice of the five-layer kernel is a candidate, adopted
+because the BD kernel contradicts the laboratory; any kernel with $G(2)=0$ and more layers passes the same test, and
+their surviving age terms differ. (iii) The mixed sector with five layers is not resolved at the largest computed age
+(F6.13). The numbers above are orders of magnitude, not a verdict.
 
 % =============================================================================
 \section{Predictions of the discreteness}\label{sec:discreteness-predictions}
@@ -130,8 +118,10 @@ quadratic form of the action of the order (Sec.~\ref{sec:mixed}), without assumi
   $K_{\rm loc}=1-(k\ell_k)^2[4.0\ln(1/k\ell_k)+0.9]+\dots$ for $k\ell_k\le0.1$ and the values of
   Sec.~\ref{sec:bdaction} beyond; the mixed coefficient $\cB=8\hat K_{ab}(k,T)$, equal to $8\hat K$ at leading
   order and larger by $\simeq8\times0.46\,(k\ell_k)^2$ beyond it (Sec.~\ref{sec:mixed}); the optical coefficient
-  $\cC=2\hat K_{bb}(k,T)$, with $\cC(k\to0)=2.002$ and an age term that grows as $(kT)^5$ at second order
-  (F6.8e3) and faster at finite amplitude up to $\varepsilon=4$ (F6.8f; Sec.~\ref{sec:optical}). For young fields,
+  $\cC=2\hat K_{bb}(k,T)$, with $\cC(k\to0)=2.002$ and, with the BD kernel, an age term that grows as $(kT)^5$ at
+  second order (F6.8e3) and faster at finite amplitude up to $\varepsilon=4$ (F6.8f; Sec.~\ref{sec:optical}). With the
+  five-layer kernel $\cA$ and $\cC$ keep their Einstein--Hilbert limits ($2K_0=0.99955$, $1.00808$) and the linear
+  age term is absent (F6.13). For young fields,
   $kT=4$, all three are measured on the same rows at $k\ell_k=0.045$--$0.12$ (F6.8g), and with the source form
   factors (F6.10b) the field of a dust slab and $\gamma(k)$ follow: $\Phi/\Phi_{\rm GR}=0.809$ and $\gamma=1.12$ at
   $k\ell_k=0.12$ (Sec.~\ref{sec:variation}).
@@ -142,51 +132,41 @@ quadratic form of the action of the order (Sec.~\ref{sec:mixed}), without assumi
 \item \emph{Test:} laboratory searches for deviations from the inverse-square law at sub-millimetre
   distances (torsion balances~\cite{Lee2020}), and light deflection and Shapiro delay at the largest $k$
   accessible. If $\ell_k$ obeys the existing bounds (Sec.~\ref{sec:window}), the local part of P1 is out of
-  reach and its observable content is the age term.
+  reach, and with the five-layer kernel so is the conformal age term; its observable content is the optical term of
+  old fields.
 \item \emph{Falsification:} if the predicted shape is excluded by the data for every $\ell_k$ above the
   discreteness length $\ell$, the theory fails.
 \end{itemize}
 
 \subsection{P2: the age term}
 
-A static field that has existed for a time $T$ responds more weakly at wavenumber $k$ by the relative
-amount
-\begin{equation}
-  \frac{\delta\hat K}{\hat K}\simeq-0.10\,k^3\ell_k^2\,T\qquad(c=1).
-\end{equation}
+A static field that has existed for a time $T$ responds more weakly at wavenumber $k$. With the four-layer BD kernel
+the relative amount is $-0.10\,k^3\ell_k^2T$ in the conformal sector (derived analytically and confirmed to $2\%$,
+F6.8a), $1.78$ times that in the mixed sector (F6.8b2), and in the optical sector it grows as $(kT)^5$ at second order
+(F6.8e3) and faster at finite amplitude (F6.8f). These terms are carried by the moment $G(2)$ of the kernel, and the
+optical one contradicts the laboratory (Sec.~\ref{sec:kernel}). With the five-layer kernel of H6:
 \begin{itemize}
-\item \emph{Status:} derived analytically and confirmed by the full computation to $2\%$, in the static
-  conformal sector (F6.8a). In the mixed sector it is $1.78$ times larger, $c_{T,ab}\simeq0.195$
-  (F6.8b2): the age term does not enter the sectors in covariant proportion. In the optical sector it grows as
-  $(kT)^5$ at second order (F6.8e3) and faster still at finite amplitude up to $\varepsilon=b\,(kT)^2=4$ (F6.8f);
-  it therefore shifts $\gamma$ as well as the strength of the field. At $\varepsilon=\pi^2$ the second-order form
-  ends (first conjugate points). Beyond it, at fixed $\varepsilon$, the leading optical age term is the cusp term
-  of Eq.~\eqref{eq:cuspterm}, which scales as $k^{15/7}$ (F6.8j); whether its integral over the age converges, i.e.\
-  whether an old field has a static response, is open (F6.8i, development: Sec.~\ref{sec:optical}).
-\item \emph{Open:} what $T$ is physically (age of the field, of the source, or the cosmological past),
-  and the form of the term in the full static propagator.
-\item \emph{Consequence} (conformal term only; the optical term of old fields is open, caveat (i) of
-  Sec.~\ref{sec:window}): requiring a relative deviation below $\delta$ at scale $L$ gives
-  \begin{equation}
-    \ell_k\lesssim\sqrt{10\,\delta\,L^3/T},
-  \end{equation}
-  e.g.\ $\ell_k\lesssim1$\,mm from the field of the Earth at the scale of its radius ($\delta=10^{-2}$). At the
-  shortest tested distance, $52\,\mu$m, the bound ranges from $10^{-20}$\,m (cosmological $T$) to
-  $2\times10^{-14}$\,m ($T$ of one day); Sec.~\ref{sec:window}.
-\item \emph{Caveat:} the age term enters the conformal and mixed sectors in a non-covariant proportion; it may
-  come from the way the past is cut at age $T$ rather than from the action. The test of this (F6.8d) failed
-  an instrument check at its largest age and is to be repeated.
-\item \emph{Test:} comparison of the strength of gravity of fields of different ages at the same scale,
-  e.g.\ freshly assembled laboratory masses against the field of the Earth.
+\item \emph{Status:} the linear conformal term is absent ($c_T=7.9\times10^{-5}$ against $0.10$ at $k\ell_k=0.1$,
+  F6.13); the next conformal term is $-0.0145\,k^5\ell_k^4T$ (development); the mixed sector at large ages is beyond
+  its instrument; the cusp term of old fields (Eq.~\eqref{eq:cuspterm}, F6.8j) is carried by a moment the five-layer
+  kernel does not remove, so it survives with a changed coefficient. Whether the age integral of the cusp term
+  converges, i.e.\ whether an old field has a static response, is open (F6.8i, development: Sec.~\ref{sec:optical}).
+\item \emph{Open:} what $T$ is physically (age of the field, of the source, or the cosmological past); the number of
+  layers of the kernel; and the form of the term in the full static propagator.
+\item \emph{Consequence:} the conformal term bounds $\ell_k$ only at $10^{-12}$\,m or weaker from short-range tests
+  (Sec.~\ref{sec:window}); the observable age term, if any, is the optical term of old fields.
+\item \emph{Test:} the old-field response at the scales of the solar system (F8.7b), and a comparison of fields of
+  different ages at the same scale.
 \end{itemize}
 
 \subsection{P3: the static pole of the spin-0 channel}
 
 The spin-0 propagator has a static pole where $\hat K=0$. Without the age term it lies at a wavelength
-of $12.7\,\ell_k$; with it, at the length scale $L_*=(0.1\,\ell_k^2T)^{1/3}$ of Eq.~\eqref{eq:Lstar}, which for
-$T$ equal to the age of the universe is $\sim10^{-15}$\,m for a Planckian $\ell_k$ and $\sim50\,\mu$m for
-$\ell_k=10^{-19}$\,m. Whether the pole signals a standing wave, an
-instability of the static sector, or the limit of validity of the expansion is open. \stat{open}
+of $12.7\,\ell_k$ (BD kernel; the five-layer kernel changes the local correction and has not been computed there).
+With the age term the pole moves to the length $L_*$ of Eq.~\eqref{eq:Lstar}, which with five layers and a
+cosmological $T$ is $\sim10^{-23}$\,m for a Planckian $\ell_k$ and $\sim5\times10^{-11}$\,m for $\ell_k=10^{-19}$\,m.
+Whether the pole signals a standing wave, an instability of the static sector, or the limit of validity of the
+expansion is open. \stat{open}
 
 \subsection{P4: the cosmological constant}
 
@@ -255,8 +235,10 @@ F6.8d & the differences between the sectors beyond leading order: from the age c
 F6.8h & the spin-2 form factor $\varphi_2$ measured independently, in the transverse traceless shear & F6.8g\\
 --- & the entropic correction to the stiffness at quadratic order, from Eq.~\eqref{eq:gammabeta} & F6.9a\\
 --- & the conservation of the Noether energy of a field defect in 3+1, as a frozen test & F6.10b, F3.16b\\
-F8.1b & the far field of a point mass from the old-field response; $\gamma$ and $\beta$ of the Sun's field
-  (F8.7b: Cassini, perihelion, MICROSCOPE) & F6.8i, F6.12\\
+F8.7b & $\gamma$ and $\beta$ of the Sun's field from the old-field response with the chosen kernel (Cassini,
+  perihelion, MICROSCOPE) & F6.8i, F8.1b\\
+F6.13b & the mixed sector with five layers at large ages, with an instrument beyond double precision & F6.13\\
+--- & the number of layers: an argument from the axioms, or a test that separates kernels with $G(2)=0$ & F6.13\\
 F8.1 & $\Phi(r)$, $\gamma(r)$ of a point mass in units of $\ell_k$; comparison with short-range data & F6.8i\\
 F8.8 & the physical meaning of the age $T$; fields of different ages & theory of $T$\\
 F6.11 & the age term in the full static propagator & F6.8c\\

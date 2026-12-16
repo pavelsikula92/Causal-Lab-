@@ -630,12 +630,101 @@ computed age, divided by $k^2$, for all wavenumbers: the conformal points follow
 $c_T\,\Delta(kT)$ of F6.8a, the optical points lie above it and grow faster than linearly.}\label{fig:optical}
 \end{figure}
 
+\subsection{The age term of a point mass}\label{sec:pointmass}
+
+If a point mass had the cusp term of a plane wave, enhanced over the smooth $\gamma^3$ by $\gamma^{-10/7}$, the solar
+system would exclude the theory by tens of orders of magnitude (estimate; development). A point lens has no cusp: its
+critical curve is the Einstein ring and its caustic a point. Test F8.1b computes what the BD moments leave of the
+needle of a point lens, with no exponent assumed. In transverse units $l_E=\sqrt{R_sL}$ and with
+$\gamma=\ell_k^2/(2l_2LR_s)$ for a pair of length $L$ with the mass at its middle:
+\begin{itemize}
+\item \emph{Exact alignment.} The needle diverges as $A\simeq a\,c^{-1/2}$, $a=3.04008$, and the moments leave
+  $J=\tfrac23a^{-2/3}G(\tfrac23)\gamma^{1/3}$, confirmed to $3\times10^{-5}$ at $\gamma=10^{-2}$ to $3\times10^{-4}$.
+\item \emph{Near alignment.} $J=\gamma^{1/3}j(|Y|/\gamma^{4/3})$: at $x=0.3$ and $1$ the values for
+  $\gamma=10^{-3}$, $10^{-4}$, $10^{-5}$ agree to $1.4\,\%$, and a ring model of the needle reproduces them to
+  $0.1\,\%$ and its amplitude $a$ to $1.4\times10^{-5}$. Its tail is $x^2j\to K=-4.870\times10^{-4}$ ($0.3\,\%$ at
+  $x=3000$).
+\item \emph{Off the caustic.} The needle has no part linear in $M$ (doubling $M$ multiplies the change by $3.975$ to
+  $3.980$, against $4$ for a quadratic and $2$ for a linear part); its order $M^2$ is known in closed form (to
+  $8\times10^{-5}$ against the numerical needle), and the moments leave $-M^2a_3\gamma^3$ (ratio $1.0013$).
+\end{itemize}
+The pair integral of the age term is therefore $2\pi\gamma^3[\tfrac43K\ln(1/\gamma)+K\ln Y_1+C_r]$, $C_r=1.067\times10^{-3}$,
+with a weak tail $\propto b^{-10}$: a point lens adds no fractional power of $\gamma$, only a logarithm with a finite
+coefficient. All seven metrics of the frozen card hold; the verdict is \verdict{instrument failed}, because the flat
+check of the off-axis grid ($A=1$ at $M=0$) reached $5.9\times10^{-4}$ against its tolerance $5\times10^{-4}$, a
+tolerance set from an incomplete pre-check (F8.1b). The plane-wave enhancement therefore does not carry over to a point
+mass. What does carry over is the young kernel: outside its Einstein radius a point mass is young, $\varepsilon=R_sT/b^2$
+small, so its far field is the linear response of the young optical sector, which leads to the laboratory problem of the
+next subsection. With the five-layer kernel the same tools give a tail $x^3j\approx10^{-3}$ (no logarithm) and an
+off-caustic term $\propto\gamma^4$, $-(5/4)G(\tfrac52)a_4\gamma^4M^2$ (ratio $1.017$), smaller than with BD by
+$1.33\,(\ell_k/b)^2$ (F8.1b part B, reported).
+
+\subsection{The number of layers of the kernel}\label{sec:kernel}
+
+\paragraph{The laboratory problem.} The age terms above all come from one number. The moment conditions of the BD
+kernel remove the orders $\tau^0$, $\tau^2$, $\tau^4$ of a long interval but not $\tau^6$, whose coefficient is the
+moment $G(2)=1$ of the four-layer kernel, $G(z)=\sum_iC_i\Gamma(i+z)/i!$. The same moment carries the conformal
+($0.10\,k^3\ell_k^2T$), mixed and optical ($(kT)^5$) age terms. For a point mass the optical term has a consequence
+that the BD kernel cannot survive. Outside its Einstein radius a point mass is young, so the young optical kernel
+applies with no static cut-off (Sec.~\ref{sec:pointmass}); for a laboratory mass with the Earth as background, which
+caps the effective age at about one light-year, it gives a deviation from Newton of order $10^{6}$ at $1$\,m for a
+Planckian $\ell_k$ (estimate; development). The age terms are thus the most specific predictions of the BD action and
+also its contradiction with the laboratory.
+
+\paragraph{A kernel with $G(2)=0$ (H6).} Nothing in the axioms fixes the number of layers of the kernel. BD fixes
+four layers by $G(\tfrac12)=G(1)=G(\tfrac32)=0$ in 3+1. The minimal kernel that also has $G(2)=0$ has five layers,
+\begin{equation}\label{eq:C5}
+  C^{(5)}=(-2,\,28,\,-82,\,88,\,-32),\qquad G(\tfrac52)=-2.659,
+\end{equation}
+with the scale fixed by annihilating a constant field. The hypothesis H6 was registered with a frozen criterion: the
+order with $C^{(5)}$ keeps the Einstein--Hilbert limit and has no age term at the order of $G(2)$ (F6.13). The frozen
+codes of F6.8a, F6.8b2, F6.8c2 and F6.12 and the point-lens tools of F8.1b were run with the kernel replaced, each
+with the BD kernel as a control that reproduces its own record ($\le2\times10^{-7}$). In the normalisation of the BD
+operator the Einstein--Hilbert value with $C^{(5)}$ is $\tfrac12$, so each stiffness is quoted as $2K$:
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.4cm}}
+\toprule
+part & result with $C^{(5)}$ & BD\\
+\midrule
+conformal stiffness $2K_0$ & $0.99955$ & $1.00005$\\
+conformal age coefficient $c_T$ at $k\ell_k=0.1$ & $7.9\times10^{-5}$ (bound $10^{-3}$) & $0.10$\\
+optical stiffness $2K_{0,bb}$ ($n=8$) & $1.00808$ & $1.00118$\\
+$\beta_0$ (F6.12 rows) & $0.99955$ & $1.00006$\\
+point lens & no $x^{-2}$ tail; first survivor off the caustic $\propto\gamma^4$ & $x^{-2}$ tail; $\gamma^3$\\
+mixed sector & instrument limit (rounding noise at the largest age) & $7.983$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Every judged metric holds. The mixed part did not pass its instrument: the null row of F6.8b2 at its largest age,
+$T=320\,\ell_k$, exceeds its tolerance. That null is rounding noise of the instrument, not an age term: a relative
+change of $T$ by $10^{-13}$ moves it by its own size, it changes sign from age to age and grows steeply for both
+kernels, and with $C^{(5)}$, whose coefficients are larger, it is larger. The verdict by the frozen criterion is
+therefore \verdict{instrument failed}, with every judged metric holding (F6.13); the mixed sector at large ages needs
+an instrument beyond double precision.
+
+\paragraph{What changes.} With $C^{(5)}$ the conformal age term is not linear in $T$ at order $k^3$ but the next
+survivor, carried by $G(\tfrac52)$:
+\begin{equation}\label{eq:C5age}
+  \frac{\delta\hat K}{\hat K}\simeq-0.0145\,k^5\ell_k^4\,T
+\end{equation}
+(development, fitted on $k\ell_k=0.15$--$0.6$, where the instrument resolves it), smaller than the BD term by
+$0.14\,(k\ell_k)^2$. Off the caustic of a point lens the age term is smaller than with BD by $1.33\,(\ell_k/b)^2$ and of
+opposite sign, and near alignment it is a pure $\gamma^3$ with a finite coefficient; the laboratory estimate falls from
+$\sim10^{6}$ to $\sim10^{-63}$ at $1$\,m (Sec.~\ref{sec:pointmass}). The cusp term of Eq.~\eqref{eq:cuspterm} comes
+from a moment that $C^{(5)}$ does not remove; its coefficient changes. The kernel $C^{(5)}$ is a candidate, not
+\emph{the} kernel: every kernel with $G(2)=0$ and more layers would pass the same test, and choosing the number of
+layers needs either an argument at the level of the axioms or a test that separates the candidates. The results below
+that quote the BD age terms are results of the BD action as computed; Part~\ref{part:predictions} states what remains
+of them with $C^{(5)}$.
+
 \subsection{What remains}
 
 The static response of old fields in the optical sector (F6.8i: the age integral at fixed $\varpi$ against the order
 $\varpi\to0$ first, with the kink model checked against the exact integral); the origin of the differences between
-the sectors beyond the leading order (the age cut or the action); and the field of a point mass by Fourier inversion
-of Eq.~\eqref{eq:gammaABC}, for the old field (F8.1b). These are the next computations (Part~\ref{part:predictions}).
+the sectors beyond the leading order (the age cut or the action); the mixed sector with five layers at large ages, with
+an instrument beyond double precision; and the number of layers of the kernel. These are the next computations
+(Part~\ref{part:predictions}).
 
 % =============================================================================
 \section{The static section to first post-Newtonian order}\label{sec:static}
@@ -846,7 +935,8 @@ linear, static, young field, $k\ell_k\to0$ & Einstein, $\gamma=1$ (F6.8a, b2, c2
 linear, static, young field, finite $k\ell_k$ & $F_0$ and the source form factors measured; $\Phi$, $\gamma(k)$ and the wall computed \\
 linear, time-dependent and tensor sectors & not measured \\
 second order ($\beta$), young field, $k\ell_k\to0$ & $\beta_0=1.00006$ (F6.12) \\
-old fields & open: the age growth $(kT)^5$ (F6.8e3), no saturation at finite amplitude (F6.8f), the cusp term $\varpi^{11/7}$ on $\pi^2<\varepsilon<4\pi^2$ (F6.8j); the static limit (F6.8i, development) \\
+old fields & open: with BD the age growth $(kT)^5$ (F6.8e3), no saturation at finite amplitude (F6.8f), the cusp term $\varpi^{11/7}$ on $\pi^2<\varepsilon<4\pi^2$ (F6.8j); the static limit (F6.8i, development) \\
+kernel with $G(2)=0$ (five layers) & Einstein--Hilbert, $\gamma$, $\beta$ kept, linear age term removed; mixed sector at large ages not resolved (F6.13) \\
 entropic correction to the stiffness & not measured \\
 the value of $G$ & not derived \\
 \bottomrule
