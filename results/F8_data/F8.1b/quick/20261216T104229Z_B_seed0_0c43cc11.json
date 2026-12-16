@@ -1,0 +1,186 @@
+{
+ "id": "F8.1b",
+ "part": "B",
+ "seed": 0,
+ "quick": true,
+ "status": "RECORDED",
+ "test_file": "phases/F8_data/F8_01b_point_mass_age.py",
+ "test_sha256": "0c43cc116f701fd2147a5353b1e756ec4708d1ae1aac3476f6cc7733569c6f6e",
+ "core_sha256": "4bffabab92250f713b62474d22a7741eca9ec922e6b2eaa677a40cdeeaf6e42e",
+ "files_changed_during_run": false,
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.2.6",
+  "scipy": "1.18.1",
+  "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
+  "laboratory": "1.0.0"
+ },
+ "time_utc": "20261216T104229Z",
+ "duration_s": 0.9,
+ "params": {
+  "axis_c": [
+   1e-05,
+   0.1,
+   9
+  ],
+  "axis_nrho": 40000,
+  "amp_cmax": 0.0001,
+  "gam_M2": [
+   0.01
+  ],
+  "tol_M2": 0.001,
+  "gam_A2": [
+   0.01
+  ],
+  "x_A2": [
+   1.0
+  ],
+  "x_M3": [
+   1.0
+  ],
+  "tol_M3": 0.02,
+  "tol_M1": 0.0001,
+  "sl_K": [
+   0.1,
+   0.25,
+   0.5,
+   0.75,
+   0.9
+  ],
+  "sl_sym": [
+   0.1,
+   0.25
+  ],
+  "x_M7": 300.0,
+  "tol_M7": 0.01,
+  "tol_sym": 1e-06,
+  "Y_off": 4.0,
+  "c_A4": [
+   0.1
+  ],
+  "M_A4": [
+   0.01,
+   0.02,
+   0.04
+  ],
+  "tol_M4": 0.05,
+  "c_M5": [
+   0.1
+  ],
+  "tol_M5": 0.0001,
+  "gam_M6": 0.003,
+  "tol_M6": 0.01,
+  "flat_axis_c": [
+   1e-07,
+   1e-05,
+   0.001,
+   0.1
+  ],
+  "tol_I1_axis": 1e-07,
+  "flat_ann": [
+   [
+    0.01,
+    1.0
+   ]
+  ],
+  "tol_I1_ann": 0.0005,
+  "flat_gridless": [
+   [
+    4.0,
+    [
+     0.01,
+     0.1,
+     1.0,
+     4.0
+    ]
+   ],
+   [
+    1.0,
+    [
+     0.001,
+     0.01,
+     0.1
+    ]
+   ]
+  ],
+  "tol_I1_gridless": 1e-12,
+  "I3_ann": [
+   0.01,
+   1.0,
+   [
+    0.001,
+    0.01
+   ]
+  ],
+  "tol_I3_ann": 0.0005,
+  "I3_gridless": [
+   [
+    1.0,
+    0.001
+   ],
+   [
+    4.0,
+    0.01
+   ]
+  ],
+  "tol_I3_gridless": 1e-12,
+  "eps_ctrl": 30.0,
+  "gam_ctrl": 0.001,
+  "Q_f68j": -1.4060198332553175e-09,
+  "tol_I2": 1e-05,
+  "cache": false,
+  "x_B": [
+   3.0
+  ],
+  "gam_B": [
+   0.03,
+   0.01
+  ],
+  "c5_F68e3": 3.05e-07,
+  "l_planck": 1.616e-35,
+  "D_earth": 9200000000000000.0,
+  "Teff_over_D": 1.117,
+  "r_lab": 1.0,
+  "quick_rows": [
+   0,
+   15
+  ]
+ },
+ "lines": [
+  "F8.1b part B-C5 (reported, kernel C5 = (-2, 28, -82, 88, -32)); decision 77",
+  "  G(2/3) +1.114500e-01  G(2) +0.0e+00  G(5/2) -2.658681e+00",
+  "  near alignment, ring model (s_l 1/2): x 3: j +4.8177e-05, x^3 j +1.301e-03",
+  "  off the caustic (Y 4), gamma 0.03: J2 +1.50918059e-13 vs -(5/4) G(5/2) a_4 gamma^4 +1.47746227e-13: ratio 1.02147",
+  "  off the caustic (Y 4), gamma 0.01: J2 +1.85507147e-15 vs -(5/4) G(5/2) a_4 gamma^4 +1.82402749e-15: ratio 1.01702",
+  "  J_C5/J_BD off the caustic = (5/4) G_C5(5/2) (F4/F3) (l_k/b)^2/(2 l2) = -1.3340 (l_k/b)^2 (F3 7.7400e-04, F4 2.2481e-04, s_l 1/2)",
+  "  laboratory at 1 m, Planck l_k, Earth's cap T_eff 1.028e+16 m (f81b_dev sections 22-23): BD estimate 458.4 c5 l_k^2 T_eff^5/r^7 = 4.18e+06; times |J_C5/J_BD| at b = r: 1.5e-63 (order of magnitude; the C5 age dependence is not re-derived here)",
+  "cost: 1 s"
+ ],
+ "data": {
+  "ring": {
+   "3.0": 4.817691038665719e-05
+  },
+  "off": [
+   {
+    "gamma": 0.03,
+    "J2": 1.5091805947112172e-13,
+    "pred": 1.477462266783853e-13
+   },
+   {
+    "gamma": 0.01,
+    "J2": 1.8550714674996593e-15,
+    "pred": 1.824027489856609e-15
+   }
+  ],
+  "G": {
+   "2/3": 0.11145003616675764,
+   "2": 0.0,
+   "5/2": -2.6586807763582603
+  },
+  "F3": 0.0007740041837867068,
+  "F4": 0.00022480973766805963,
+  "coef": -1.3339781248055116,
+  "lab_bd": 4184390.0766574326,
+  "lab_c5": 1.4576846625165694e-63
+ }
+}

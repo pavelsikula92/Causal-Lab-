@@ -1,0 +1,16 @@
+F8.1b part A (kernel BD): the structure of the point-lens age term; f81b_dev geometry, s_l 1/2
+  I1 M = 0: gridless max |A - 1| 2.2e-15 (tol 1e-12); axis grid 9.3e-09 (tol 1e-07); annulus 1.5e-04 (tol 0.0005): OK
+  I3 doubled nodes: annulus (gamma 0.01, x 1, c 0.001 ... 0.01) max rel 2.7e-05 (tol 0.0005); gridless max |dA| 7.3e-15 (tol 1e-12): OK
+  A1/A3 M1: a (axis grid) 3.040076, a (ring) 16 sqrt2 I_s 3.040118: |ratio - 1| 1.4e-05 (tol 0.0001)
+  A1 M2: gamma   1e-02  J +5.72083535e-03  (2/3) a^-2/3 G(2/3) gamma^1/3 +5.72085052e-03  ratio 0.999997
+  M2 max |ratio - 1| 2.7e-06 (band 0.001); G(2/3) 0.08358753
+  A2 j = J/gamma^1/3:  x  gamma 1e-02  ring
+    x  1.0  -2.7751e-03  -2.7770e-03   spread 0.0000, ring/mean - 1 +0.0007 (M3)
+  M3 max 0.0007 (band 0.02)
+  A4 M4 (Y 4): c 0.1: (A(2M)-1)/(A(M)-1) 3.98009 (band 4 +- 0.05); reported (A(4M)-1)/(A(2M)-1) 3.96053
+  A5 M5: c  0.10  A2 closed 5.3515723360e-03  Richardson 5.3513257597e-03  |rel| 4.6e-05
+  A5 M6: gamma 0.003  J2 -2.04349039e-14  -a_3 gamma^3 -2.04083134e-14  ratio 1.001303 (band 1 +- 0.01); a_k(Y 4) 5.329952e-03 2.150294e-04 1.168080e-05 7.558635e-07 5.488519e-08 4.323509e-09
+  A3 M7: K (s_l 1/2) -4.87002149e-04; x^2 j(300) -4.958192e-04: |ratio - 1| 1.8e-02 (tol 0.01); K s_l^2 symmetry 8.9e-16, 6.7e-16 (tol 1e-06)
+  A3 K(s_l): 0.1 -1.174152e-02, 0.25 -1.923041e-03, 0.5 -4.870021e-04, 0.75 -2.136712e-04, 0.9 -1.449570e-04
+  metrics: M1 True M2 True M3 True M4 True M5 True M6 True M7 False
+cost: 1425 s

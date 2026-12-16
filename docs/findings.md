@@ -1731,6 +1731,45 @@ The largest gap: no matter-like structure has yet arisen from the dynamics by it
 
 ## Instrument failures (no conclusion about the theory)
 
+- **F8.1b: a point lens adds no fractional power of γ to the age term: γ^{1/3} on the axis, the collapse
+  γ^{1/3} j(Y/γ^{4/3}) near alignment with a finite K, no part linear in M and γ³ at order M² off the caustic;
+  all seven metrics hold, but the flat check of the annulus failed its tolerance (INSTRUMENT_FAILED)** (chain;
+  card docs/F8_1b_card_draft.md draft 2, frozen 16 Dec by decision 78; decisions 71, 77, 78; test
+  phases/F8_data/F8_01b_point_mass_age.py, sha256 fac48d53; part A run in the workspace 16 Dec, 2 workers, 3 666 s,
+  results/F8_data/F8.1b/20261216T121552Z_A_seed0_fac48d53; part B-C5 20261216T121700Z_B_seed0_fac48d53; part control
+  (I2) running in the workspace).
+  - **Verdict by the frozen criteria:** part A INSTRUMENT_FAILED: I1 on the annulus max |A − 1| = 5.9e-4 at M = 0
+    against 5e-4. The tolerance 5e-4 (draft 2, decision 78) was set by Claude from a pre-check on a subset of the A2
+    layout (6 values per decade, three decades: 2.3e-4); the full layout reached 5.9e-4. This is Claude's error in the
+    card, found only by the run; the criterion is not changed after the run. The author's reading is pending.
+  - **Instruments:** I1 gridless 2.2e-15 (tol 1e-12), axis grid 9.3e-9 (tol 1e-7), annulus 5.9e-4 (tol 5e-4, FAILS);
+    I3 annulus with its 600 × 16 000 nodes per slice doubled 1.2e-4 at the 56 nodes c ≥ 1e-5 (γ 1e-3, x 1; tol 5e-4),
+    with the 24 slices doubled as well 9.2e-5 (reported); gridless 7.3e-15 (tol 1e-12). I2: part control.
+  - **Metrics (all hold):**
+
+    | metric | value | band |
+    |---|---|---|
+    | M1 a_grid / a_ring | 3.040076 / 3.040118, 1.4e-5 | 1e-4 |
+    | M2 J/[(2/3)a^{−2/3}G(2/3)γ^{1/3}] at γ 1e-2, 1e-3, 3e-4 | 1.000016, 1.000004, 0.999968 | 1e-3 |
+    | M3 j at x 0.3 (γ 1e-3 / 1e-4 / 1e-5; ring) | 8.2864e-3 / 8.3357e-3 / 8.3009e-3; 8.3119e-3 (spread 0.6 %) | 2 % |
+    | M3 j at x 1 | −2.7574e-3 / −2.7846e-3 / −2.7958e-3; −2.7770e-3 (spread 1.4 %) | 2 % |
+    | M4 (A(2M) − 1)/(A(M) − 1), c 0.01 … 4 | 3.98017, 3.98009, 3.97923, 3.97493 | 4 ± 0.05 |
+    | M5 closed form vs Richardson, c 0.01, 1, 4 | 4.5e-5, 5.1e-5, 8.1e-5 | 1e-4 |
+    | M6 J2/(−a₃γ³) at γ 3e-3 | 1.001303 | 1 ± 0.01 |
+    | M7 x²j(3000)/K; K s_l² symmetry | 3.2e-3; ≤ 8.9e-16 | 1e-2; 1e-6 |
+
+  - **Reported:** j at x 3: −1.31e-4 / −1.19e-4 / −0.90e-4 (the floor of the collapse); K(s_l) −1.174e-2, −1.923e-3,
+    −4.870e-4, −2.137e-4, −1.450e-4 at s_l 0.1 … 0.9; strong part C_r = 1.06679e-3, weak tail a₃Y¹⁰ = 0.792580284198.
+  - **Part B-C5 (RECORDED, decision 77):** G(2/3) 0.11145, G(2) 0, G(5/2) −2.6587; ring tail x³j = 1.30e-3, 8.3e-4,
+    8.6e-4, 1.06e-3 at x 3, 10, 30, 100 (no x⁻², so no logarithm); off the caustic J2 against −(5/4)G(5/2)a₄γ⁴: 1.0215
+    (γ 3e-2), 1.0170 (γ 1e-2); J_C5/J_BD = −1.334 (ℓ_k/b)²; laboratory at 1 m, Planck ℓ_k, Earth's cap: BD estimate
+    4.2e6, times |J_C5/J_BD| at b = r: 1.5e-63 (order of magnitude; the C5 age dependence not re-derived; development
+    had quoted ~5e-64).
+  - **What it says:** the plane-wave cusp enhancement (γ^{−10/7} over γ³) does not carry over to a point mass; its age
+    term is γ³ times at most a logarithm with the computed K, analytic in M off the caustic and starting at M². It does
+    not give the far field inside R_E as a computation, nor the Sun's field (old; F8.7b). With BD the young region
+    outside R_E still gives the laboratory problem (f81b_dev §21–23); with C5 it is removed (part B).
+
 - **F6.13 (H6): the five-layer kernel C5 = (−2, 28, −82, 88, −32) keeps the Einstein–Hilbert stiffness in the
   conformal and optical sectors, γ = 1 (point lens), β₀ = 0.99955, and has no τ⁶ age term (conformal c_T 7.9e-5
   against BD 0.10); the mixed sector is beyond its instrument at T 320 (rounding noise). Verdict INSTRUMENT_FAILED,

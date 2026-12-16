@@ -1,0 +1,8 @@
+F8.1b part B-C5 (reported, kernel C5 = (-2, 28, -82, 88, -32)); decision 77
+  G(2/3) +1.114500e-01  G(2) +0.0e+00  G(5/2) -2.658681e+00
+  near alignment, ring model (s_l 1/2): x 3: j +4.8177e-05, x^3 j +1.301e-03
+  off the caustic (Y 4), gamma 0.03: J2 +1.50918059e-13 vs -(5/4) G(5/2) a_4 gamma^4 +1.47746227e-13: ratio 1.02147
+  off the caustic (Y 4), gamma 0.01: J2 +1.85507147e-15 vs -(5/4) G(5/2) a_4 gamma^4 +1.82402749e-15: ratio 1.01702
+  J_C5/J_BD off the caustic = (5/4) G_C5(5/2) (F4/F3) (l_k/b)^2/(2 l2) = -1.3340 (l_k/b)^2 (F3 7.7400e-04, F4 2.2481e-04, s_l 1/2)
+  laboratory at 1 m, Planck l_k, Earth's cap T_eff 1.028e+16 m (f81b_dev sections 22-23): BD estimate 458.4 c5 l_k^2 T_eff^5/r^7 = 4.18e+06; times |J_C5/J_BD| at b = r: 1.5e-63 (order of magnitude; the C5 age dependence is not re-derived here)
+cost: 1 s
