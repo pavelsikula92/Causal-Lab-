@@ -1855,3 +1855,17 @@ control at ε 30 against F6.8j to 1e-6) was 5.6e-6 in development (f68i_dev §13
 jehlu bez mřížky, 1e-7 pro osovou mřížku a 5e-4 pro mezikruží; I2 s tolerancí 1e-5; a zmraz ji."
 - Card docs/F8_1b_card_draft.md draft 2 frozen: I1 1e-12 gridless, 1e-7 axis grid, 5e-4 annulus; I2 1e-5.
 - No criterion, metric or band changed; part B stays B-C5. No run of the test had been made before this freeze.
+
+## 79. F6.13b and F8.7b frozen as draft 0 (16 Dec, 18:51)
+
+**What led here.** F6.13b: the mixed sector of H6 with the spheroid pieces in long double (age_T_review §11–12;
+diag/h6_mixed_ld.py removes the rounding noise of the null; 2K0_ab 0.99929 on refit in development). F8.7b: the
+bookkeeping card for γ and β of the Sun's field with C5 after F8.1b. Claude proposed the sentence "Zmraz kartu
+F6.13b (docs/F6_13b_card_draft.md) jako draft 0 a kartu F8.7b (docs/F8_7b_card_draft.md) jako draft 0."
+
+**The author (18:51):** "dobře" (in reply to that sentence).
+- Before the freeze the F6.13b instruments were checked against development: I2 with BD in long double gives
+  K_hat_ab 0.8887728326476201 against the record 0.8887727875872902 (rel 5.1e-8, tol 1e-6); the rows of F6.8b2's
+  I1, I2, I4 pass in float64; the null at T 320 in long double is 1.9e-5 in K units (tol 2e-3); I4 7.5 % (tol 30 %).
+- Card docs/F6_13b_card_draft.md draft 0 frozen; card docs/F8_7b_card_draft.md draft 0 frozen. No run of F6.13b had
+  been made before this freeze; F8.7b is recorded from frozen verdicts and estimates.

@@ -1,6 +1,6 @@
 # Card F8.7b (draft 0, 16 Dec 2026): γ and β of the Sun's field against the solar system
 
-**Status: draft 0, 16 Dec 2026. Not frozen.** Form (b) of F8.7 (decision 68), now possible after F8.1b. A bookkeeping
+**Status: draft 0, FROZEN 16 Dec 2026 (decision 79).** Form (b) of F8.7 (decision 68), now possible after F8.1b. A bookkeeping
 card like F8.7: no code, it reads frozen verdicts and development estimates and records the comparison; status
 RECORDED. Proposed by Claude; the freeze is the author's.
 

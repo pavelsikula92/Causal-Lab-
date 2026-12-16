@@ -1,6 +1,6 @@
 # Card F6.13b (draft 0, 16 Dec 2026): the mixed sector of H6 with an instrument that resolves the largest age
 
-**Status: draft 0, 16 Dec 2026. Not frozen.** Follows F6.13 (decisions 76, 77): the mixed part S2 failed its
+**Status: draft 0, FROZEN 16 Dec 2026 (decision 79).** Follows F6.13 (decisions 76, 77): the mixed part S2 failed its
 instrument I3 because the null of F6.8b2 at T 320 is rounding noise (diag/out/h6_mixed_null_20261215.txt); the source
 is the cancellation in the spheroid average near the light cone (age_T_review §11). Development (age_T_review §12)
 computes the same rows in long double. Numbers in section 4 decide nothing.
@@ -39,6 +39,7 @@ long double; everything else as frozen). Rows cached per (k, T, level) so that a
 | C5 null T 320 | −1.271e-5 | +5.88e-8 (perturbed T: +6.32e-8) |
 | C5 k 0.05, T 320, K_ab (K_c 0.497501) | 0.500149 | 0.497468 |
 | refit 2K0_ab with that row replaced | 0.98675 | 0.99929 |
+| BD k 0.1, T 80, K_hat_ab (I2; record 0.8887727875872902) | 0.8887727875872902 | 0.8887728326476201 (rel 5.1e-8) |
 
 ## 5. What it can say
 

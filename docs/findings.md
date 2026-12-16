@@ -2729,6 +2729,17 @@ The largest gap: no matter-like structure has yet arisen from the dynamics by it
   violation; MICROSCOPE η = (−1.5 ± 2.3 ± 1.5)e-15)** (card docs/F8_7_card_draft.md draft 1, frozen 7 Dec by decision
   68; no code). The solar-system comparison needs the old-field response: F8.7b after F6.8i and F8.1b.
 
+- **F8.7b (RECORDED, bookkeeping): with the five-layer kernel C5 the Sun's field at the scale of the planets has
+  γ = 1 and β = 1, with corrections ≲ 1e-46 for ℓ_k ≤ 1e-12 m (the finite-kℓ_k form factor dominates; the age terms
+  are ≲ 1e-50), far within the Cassini and Mercury bounds; η not computed** (card docs/F8_7b_card_draft.md draft 0,
+  frozen 16 Dec by decision 79; no code). Inputs: γ = 1 in the local limit (F6.8g with BD; F6.13 with C5, 2K0
+  0.99955 conformal, 1.00808 optical); β = 1 for any kernel with the Einstein–Hilbert limit because the density along
+  the exponential metric has no cubic term (f81b_dev §25; fits 1.00006 BD, 0.99955 C5); a point lens has no
+  fractional power of γ in the age term (F8.1b part A, all metrics hold, instrument failed on the flat check); C5
+  point mass γ⁴ off the caustic (F8.1b part B). Not covered: the age corrections are an order-of-magnitude chain
+  (f81b_dev §16–19, §24), not a computation; the inputs carry the instrument caveats of F6.13 (mixed sector at large
+  ages, F6.13b) and F8.1b; with BD the Sun is also fine, but BD contradicts the laboratory (F8.1b part B).
+
 ## Undecided (descriptive)
 
 - **C0 development rows after decision 25 (3+1, counterterm kernels; 14 Nov 2026; decide nothing; card C0 NOT frozen):
