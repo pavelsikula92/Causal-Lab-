@@ -772,3 +772,42 @@ age of the static field in the paper's sense, the young optical kernel of a labo
 six orders of magnitude at 1 m for Planck ℓ_k. What remains to decide is not a computation but a reading: the meaning
 of T for a laboratory field (the time since its source was assembled or last changed), or a revision of the optical
 age term. Both are the author's.
+
+## 24. The Sun's field with the five-layer kernel: an order-of-magnitude chain (16 Dec 2026; estimate from §16–19, F6.13, F8.1b; development, decides nothing)
+
+After F6.13 (decision 77: verdict INSTRUMENT_FAILED with every judged metric holding) and F8.1b (part A: every metric
+holds; part B-C5 recorded), the chain of §16–19 can be repeated with C5. Sun, R_s = 2953 m, T = 1.3e26 m (cosmological
+reading), R_E = √(R_sT/2) = 4.38e14 m = 2929 AU.
+
+**Region 1, r ≳ R_E (weak lens, linear response).** BD: δU/U = −458.4 c₅(ℓ_k/r)²(T/r)⁵ (§18). With C5 the order-M²
+off-caustic term is −(5/4)G(5/2)a₄γ⁴M² instead of −a₃γ³M² (F8.1b part B: ratio 1.017 at γ 1e-2), i.e. the BD value
+times −1.334(ℓ_k/b)² at s_l = 1/2. The factor is independent of L (γ(l_E/b)² = ℓ_k²/(2l₂b²)), so the T⁵ stays; the
+sign flips (C5 strengthens the field where BD weakens it). Taken at b = r (order of magnitude):
+
+| ℓ_k | BD at R_E | C5 at R_E | C5 at 1 AU |
+|---|---|---|---|
+| Planck | 4.4e-46 | 7.9e-145 | 2.7e-148 |
+| 1e-19 m | 1.7e-14 | 1.2e-81 | 4.0e-85 |
+| 1e-12 m | 1.7 (BD perturbation fails) | 1.2e-53 | 4.0e-57 |
+
+**Regions 2–3, inside R_E.** BD: the tail x²j → K makes the relative correction fall inward as (b/R_E)², with the ring
+enhancement (4/3)|K| ln(1/γ) ≈ 0.15 (§19). With C5 the tail is x³j ≈ 1e-3 (F8.1b part B, x 3 … 100): J ∝ b⁻³
+against the Newtonian b⁻⁴, so the relative correction falls inward as b/R_E, and there is no logarithm (§20 with a
+convergent ∫x j dx). The 1 AU column uses the factor 1 AU/R_E = 3.4e-4 with an O(1) coefficient (not computed).
+
+**The conformal and mixed age terms** (not in §16–19): BD conformal 0.1035 k³ℓ_k²T at k = 1/(1 AU): 1e-78 (Planck),
+4e-47 (1e-19 m), 4e-33 (1e-12 m). C5 conformal 0.0145 k⁵ℓ_k⁴T (age_T_review §10): 2e-171, 2e-108, 2e-80. The mixed
+sector with C5 is not resolved at large ages (F6.13); with BD it is 1.78 times the conformal term.
+
+**Reading (not a verdict).**
+- With C5 the age terms of the Sun's field at 1 AU are below 1e-50 for every ℓ_k up to 1e-12 m. The solar-system
+  values of γ and β are then those of the local limit: γ = 1 (F6.8g; with C5 the conformal and optical stiffnesses
+  carry Einstein–Hilbert, F6.13) and β₀ = 1.00006 (BD, F6.12) or 0.99955 (C5, F6.13 S4).
+- The binding number is now β₀ itself, not the age term. Mercury requires |β − 1| < 8e-5; the two fits differ by
+  5e-4 and their intercepts carry the extrapolation from k ℓ_k ≥ 0.045 (F6.12: 1.00006, or 0.99993 without the
+  smallest k). At this precision the numerics do not decide β = 1 to the Mercury level for either kernel. What would:
+  (i) the analytic statement that the cubic static part of an action whose local limit is Einstein–Hilbert vanishes
+  along the exponential metric (then β = 1 exactly in the local limit, for any kernel with the moment conditions),
+  checked against both fits; or (ii) rows at smaller k ℓ_k (cost grows as 1/k⁴ per row).
+- This is an order-of-magnitude chain, as §16–19 were. A card F8.7b would record it in bookkeeping form (like F8.7),
+  with the comparison table against Cassini, Mercury and MICROSCOPE, after the author's choice of how β is settled.
