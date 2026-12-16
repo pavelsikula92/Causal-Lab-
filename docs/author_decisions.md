@@ -1843,3 +1843,15 @@ findings." and "Zmraz kartu F8.1b (docs/F8_1b_card_draft.md) jako draft 1 s vari
   been made before this freeze.
 - Consequence (H6 card §7): the paper and F8.7b use C5 as the candidate kernel, with the number of layers stated as
   an open axiom-level question and the mixed sector at large ages open.
+
+## 78. F8.1b reopened and frozen as draft 2 (16 Dec, 11:37)
+
+**What led here.** While writing the test file of F8.1b (draft 1 frozen with part B-C5, decision 77), two instruments
+turned out to fail on development numbers: I1 (A = 1 at M = 0 to 1e-12 on every needle) holds for the gridless needle
+(3e-15) but not for the grid needles (axis grid of A1 ~1e-8, annulus of A2 ~2.3e-4, checked 16 Dec); I2 (the D7
+control at ε 30 against F6.8j to 1e-6) was 5.6e-6 in development (f68i_dev §13: the needle window).
+
+**The author (11:37):** "Uprav zmrazenou kartu F8.1b (docs/F8_1b_card_draft.md) na draft 2: I1 na 1e-12 jen pro
+jehlu bez mřížky, 1e-7 pro osovou mřížku a 5e-4 pro mezikruží; I2 s tolerancí 1e-5; a zmraz ji."
+- Card docs/F8_1b_card_draft.md draft 2 frozen: I1 1e-12 gridless, 1e-7 axis grid, 5e-4 annulus; I2 1e-5.
+- No criterion, metric or band changed; part B stays B-C5. No run of the test had been made before this freeze.

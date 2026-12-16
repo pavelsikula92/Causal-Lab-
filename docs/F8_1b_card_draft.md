@@ -1,7 +1,11 @@
-# Card F8.1b (draft 1, FROZEN 16 Dec 2026): the age term of a point mass and its far field
+# Card F8.1b (draft 2, FROZEN 16 Dec 2026): the age term of a point mass and its far field
 
-**Status: draft 1, FROZEN by the author 16 Dec 2026 with part B-C5 (decision 77).** Plan and checks from decision 71
-(10 Dec). Draft 1 keeps part A of draft 0 unchanged and wrote part B in two variants, B-BD and B-C5; after the H6
+**Status: draft 2, FROZEN by the author 16 Dec 2026 (decision 78).** Draft 1 was frozen the same day with part B-C5
+(decision 77) and reopened by the author before any run for two instrument corrections found while writing the test:
+I1 (A = 1 at M = 0 to 1e-12) holds only for the gridless needle; the grid needles reach ~1e-8 (axis grid) and
+~2.3e-4 (annulus) at M = 0; and I2 (the D7 control at ε 30 against F6.8j to 1e-6) was 5.6e-6 in development, from the
+needle window (F6.8j builds one needle for its four γ, D7 one per γ). No criterion, metric or band changed. Plan and
+checks from decision 71 (10 Dec). Draft 1 keeps part A of draft 0 unchanged and wrote part B in two variants, B-BD and B-C5; after the H6
 verdict (F6.13, docs/H6_card_draft.md: INSTRUMENT_FAILED, every judged metric holding) the author kept B-C5. No run
 of the test had been made before this freeze. All numbers in section 5 come from development (docs/derivations/f81b_dev.md §8–23,
 docs/derivations/age_T_review.md §8) and decide nothing.
@@ -60,7 +64,7 @@ integral is γ³ [(4/3)K ln(1/γ) + finite] with a finite K. PASSED confirms H; 
 
 | frozen check | where | instrument |
 |---|---|---|
-| M = 0 | grid, annulus and gridless needles | A − 1 ≤ 1e-12 (I1) |
+| M = 0 | grid, annulus and gridless needles | A − 1 ≤ 1e-12 gridless, 1e-7 axis grid, 5e-4 annulus (I1) |
 | plane wave in the same convention | J and the moments are the F6.8j code (g₀, G); the D7 control at ε 30 reproduces F6.8j | I2 |
 | point lens off the axis | A2, A4, A5 | I3, M3–M5 |
 | exact alignment (ring and point caustic) | A1, A3 | M1, M2 |
@@ -70,8 +74,9 @@ integral is γ³ [(4/3)K ln(1/γ) + finite] with a finite K. PASSED confirms H; 
 
 ## 3. Instruments (INSTRUMENT_FAILED if any fails)
 
-- **I1:** M = 0 gives A = 1 to 1e-12 on every needle used.
-- **I2:** the D7 control at ε 30 reproduces the F6.8j value (relative 1e-6).
+- **I1:** M = 0 gives A = 1 to 1e-12 on the gridless needle (A4, A5), to 1e-7 on the axis grid (A1) and to 5e-4 on
+  the annulus (A2).
+- **I2:** the D7 control at ε 30 reproduces the F6.8j value (relative 1e-5: the needle window, see the status).
 - **I3:** doubling the nodes changes the off-axis needle by ≤ 5e-4 at c ≥ 1e-5, and the gridless needle by ≤ 1e-12.
 
 ## 4. Metrics and criterion (proposed)
