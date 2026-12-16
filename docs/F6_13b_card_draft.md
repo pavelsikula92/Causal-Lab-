@@ -48,8 +48,8 @@ layers beyond C5.
 
 ## 6. Cost and where it runs
 
-The F6.8b2 run took 3 849 s with 10 processes in float64 (author's PC); long double costs 3–5 times as much: about
-40–60 CPU-hours, in Linux (the author's VM with 4 cores overnight, or the workspace in 2-hour slices with the cache).
+The F6.8b2 run took 3 849 s with 10 processes in float64 (author's PC, ~11 CPU-hours); long double costs 3–5
+times as much: about 30–55 CPU-hours, in Linux (the author's VM with 4 cores overnight, or the workspace in 2-hour slices with the cache).
 
 ## 7. Files (after the freeze)
 
