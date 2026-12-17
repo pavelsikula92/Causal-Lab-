@@ -1,0 +1,17 @@
+B4 development, 17 Dec (16 dev sprinklings, base 41000 'B4dev'; decides nothing)
+
+== diag/b4_cond_dev.py: shape against the conditional linear reference (realised source events, Poisson-mean MV8 weight)
+kQ 0.01: n 0.941 +- 0.066; n_cond 0.936 +- 0.075; n - n_cond +0.0053 +- 0.0219
+   L/L_cond by bin: [1.0199 1.0047 1.0097 0.9998 0.9949 1.0046 1.0146 1.0098] se 0.0141
+kQ 0.25: n 0.937 +- 0.060; n_cond 0.942 +- 0.071; n - n_cond -0.0048 +- 0.0317
+   L/L_cond by bin: [1.038  1.0118 0.9985 0.9817 0.9926 0.9941 1.0251 1.0427] se 0.0178
+kQ 0.5: n 0.899 +- 0.043; n_cond 0.935 +- 0.064; n - n_cond -0.0364 +- 0.0440
+   L/L_cond by bin: [1.0153 0.9813 0.9691 0.9461 0.9567 0.9742 1.0033 1.0513] se 0.0245
+
+== paired n (scratch b4_npair): n(0.25)-n(0.01) -0.004 +- 0.019; n(0.5)-n(0.01) -0.043 +- 0.036
+
+== diag/b4_mass_dev.py diag/b4_kernel_interior.py: realised source mass (t 2-6) against q-weighted e^-2L
+ctd -0.13546519843140858 c 0.01186270905695295 tc 1.5384759046151093
+kQ 0.01: realised source mass / flat 1.0024 +- 0.0009;  box_g e^-2L 1.0026;  box_g+kernel 1.0034
+kQ 0.25: realised source mass / flat 1.0871 +- 0.0053;  box_g e^-2L 1.0722;  box_g+kernel 1.0940
+kQ 0.5: realised source mass / flat 1.1994 +- 0.0119;  box_g e^-2L 1.1633;  box_g+kernel 1.2113
