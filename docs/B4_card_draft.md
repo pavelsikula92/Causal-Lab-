@@ -88,6 +88,13 @@ UNDECIDED. 32 sprinklings; seed 0 decides.
 Note on the clocks at κQ 0.5: the development offset (−0.027 ± 0.009, 2.9 SE₁₆) nearly fills the tolerance; with the
 rule as it stands a full run may end UNDECIDED on this condition alone. The tolerance is not widened for that.
 
+Smoke run (17 Dec, `--quick`, after these tolerances were committed): instruments run end to end (A0 exact on the full
+geometry: 292 824 earlier candidates unchanged; continuum 1.3e-8 and 5.4e-6; p 1.073 from one sprinkling; density
+fails only by the SE of 2 sprinklings). The quick run uses sprinklings 0 and 1 of the decisive seed set (seed 0), so
+two of the 32 decisive sprinklings have been seen: clocks/cont − 1 = −0.033 ± 0.015 (κQ 0.25) and −0.048 ± 0.007
+(κQ 0.5), η 1.49 ± 0.17 and 1.12 ± 0.08. The tolerances were not changed after seeing them; those two sprinklings
+stay in the full run (cached).
+
 ## 5. Reading declared now
 
 **PASSED:** a growth rule that reads only the realised past makes, around a localised inserted load in 3+1, the 1/r

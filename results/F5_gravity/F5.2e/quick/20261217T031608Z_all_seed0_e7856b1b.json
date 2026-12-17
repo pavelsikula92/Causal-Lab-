@@ -1,0 +1,324 @@
+{
+ "id": "F5.2e",
+ "part": null,
+ "seed": 0,
+ "quick": true,
+ "status": "INSTRUMENT_FAILED",
+ "test_file": "phases/F5_gravity/F5_02e_growth_localised_3p1.py",
+ "test_sha256": "e7856b1b3299eb1838d9325f4757b3c25678cd6760a64aa8eeabde7e2def7128",
+ "core_sha256": "4bffabab92250f713b62474d22a7741eca9ec922e6b2eaa677a40cdeeaf6e42e",
+ "files_changed_during_run": false,
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.2.6",
+  "scipy": "1.18.1",
+  "platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39",
+  "laboratory": "1.0.0"
+ },
+ "time_utc": "20261217T031608Z",
+ "duration_s": 2136.0,
+ "params": {
+  "rho": 30.0,
+  "kappas": [
+   0.0,
+   0.01,
+   0.25,
+   0.5
+  ],
+  "n_dec": 2,
+  "n_a0": 1,
+  "n_cal": 1,
+  "growth": {
+   "R": 5.5,
+   "T": 7.0,
+   "probe_t": [
+    3.5,
+    4.0
+   ],
+   "dt_tgt": [
+    2.5,
+    3.0
+   ],
+   "far": [
+    3.0,
+    3.5
+   ]
+  },
+  "tol_dens": 0.003,
+  "tol_lin_solver": 1e-06,
+  "tol_dr": 0.0001,
+  "p_range": [
+   1.05,
+   1.2
+  ],
+  "tol_M1": [
+   0.06,
+   0.12
+  ],
+  "tol_eta": [
+   0.25,
+   0.5
+  ],
+  "tol_n": [
+   0.15,
+   0.3
+  ],
+  "tol_clock": [
+   0.04,
+   0.08
+  ],
+  "n_se": 2.0
+ },
+ "lines": [
+  "F5.2e (B4a, 3+1 growth around a localised load: density Pi^-2, cones Pi^2 (optical length), potential by the C0 weight MV8 + ct); rho 30, R 5.5, T 7, 2 sprinklings x kappa Q [0.0, 0.01, 0.25, 0.5]; base seed 0; mean +- SE over sprinklings",
+  "  A0: k 0: earlier 292824 of 325360 unchanged True (later realisations changed 16283)",
+  "  calibration (1 flat sprinklings, 219 chains): chain = 2.9436 tau -0.5503; p(2.75) = 1.0729",
+  "  continuum: linear solver against the exact quadrature 1.3e-08; rel_c(0.5) change at dr/2 5.4e-06",
+  "  overflow (L < Lmin -0.4): 0; lowest realised L -0.1752",
+  "  kappa Q 0.01: r_L +1.0159 +- 0.0949 (k_exp 0.9938); n +1.0060 +- 0.1887 against n_c 0.9797; density - 1 -0.0004 +- 0.0012; M1 = r_L/k_exp - 1 +0.0222 +- 0.0955",
+  "  kappa Q 0.25: r_L +1.1286 +- 0.0923 (k_exp 0.9937); n +0.9696 +- 0.1505 against n_c 0.9717; density - 1 -0.0004 +- 0.0011",
+  "     rel +1.1122 +- 0.0130 against rel_c 1.0755: eta +1.4860 +- 0.1723; clocks +0.9312 +- 0.0146 against 0.9630 (ratio - 1 -0.0330 +- 0.0151); profile L/L_lin [1.1427, 1.0373, 1.1292, 1.1638, 1.1493, 1.1532, 1.1383, 1.1163]",
+  "  kappa Q 0.5: r_L +1.2169 +- 0.1000 (k_exp 0.9937); n +1.0202 +- 0.0922 against n_c 0.9629; density - 1 -0.0004 +- 0.0013",
+  "     rel +1.1992 +- 0.0136 against rel_c 1.1783: eta +1.1170 +- 0.0765; clocks +0.8764 +- 0.0059 against 0.9208 (ratio - 1 -0.0483 +- 0.0065); profile L/L_lin [1.2441, 1.1856, 1.232, 1.2077, 1.209, 1.2365, 1.2205, 1.2012]",
+  "instrument: A0 earlier events unchanged: OK; chain exponent p in range: OK; continuum linear solver: OK; continuum dr halving: OK; no overflow: OK; density kappa Q 0.01: OK; density kappa Q 0.25: OK; density kappa Q 0.5: FAILS",
+  "passed conditions: shape n kappa Q 0.01: no; M1 linear amplitude: no; shape n kappa Q 0.25: no; eta kappa Q 0.25: no; clocks kappa Q 0.25: no; clocks slowed kappa Q 0.25: yes; shape n kappa Q 0.5: no; eta kappa Q 0.5: no; clocks kappa Q 0.5: no; clocks slowed kappa Q 0.5: yes",
+  "failed conditions: shape n kappa Q 0.01: no; M1 linear amplitude: no; shape n kappa Q 0.25: no; eta kappa Q 0.25: no; clocks kappa Q 0.25: no; shape n kappa Q 0.5: no; eta kappa Q 0.5: no; clocks kappa Q 0.5: no",
+  "cost: 193 s per growth (2136s)"
+ ],
+ "data": {
+  "instrument": {
+   "A0 earlier events unchanged": true,
+   "chain exponent p in range": true,
+   "continuum linear solver": true,
+   "continuum dr halving": true,
+   "no overflow": true,
+   "density kappa Q 0.01": true,
+   "density kappa Q 0.25": true,
+   "density kappa Q 0.5": false
+  },
+  "passed": {
+   "shape n kappa Q 0.01": false,
+   "M1 linear amplitude": false,
+   "shape n kappa Q 0.25": false,
+   "eta kappa Q 0.25": false,
+   "clocks kappa Q 0.25": false,
+   "clocks slowed kappa Q 0.25": true,
+   "shape n kappa Q 0.5": false,
+   "eta kappa Q 0.5": false,
+   "clocks kappa Q 0.5": false,
+   "clocks slowed kappa Q 0.5": true
+  },
+  "failed": {
+   "shape n kappa Q 0.01": false,
+   "M1 linear amplitude": false,
+   "shape n kappa Q 0.25": false,
+   "eta kappa Q 0.25": false,
+   "clocks kappa Q 0.25": false,
+   "shape n kappa Q 0.5": false,
+   "eta kappa Q 0.5": false,
+   "clocks kappa Q 0.5": false
+  },
+  "summary": {
+   "p": 1.0729362388562944,
+   "refs": {
+    "0.01": {
+     "proj": 1.0027936972719818,
+     "n_c": 0.9797341859346627,
+     "clock": 0.9986093906874102,
+     "rel_c": 1.0
+    },
+    "0.25": {
+     "proj": 1.0784927648982916,
+     "n_c": 0.9717232023187943,
+     "clock": 0.9630432198713722,
+     "rel_c": 1.0754881765135171
+    },
+    "0.5": {
+     "proj": 1.1816171422581356,
+     "n_c": 0.9629255419563864,
+     "clock": 0.9208313866802399,
+     "rel_c": 1.1783252581987984
+    }
+   },
+   "stats": {
+    "0.01": {
+     "ref_rel": 1.0,
+     "k_exp": [
+      0.9937766219417496,
+      0.00010135470847544291,
+      2
+     ],
+     "n_cont": [
+      0.9799566852115449,
+      8.583761501895769e-05,
+      2
+     ],
+     "dens": [
+      0.9996000637267946,
+      0.0012494564438297329,
+      2
+     ],
+     "over": 0,
+     "sd": {
+      "r_L": 0.13422698223142404,
+      "rel": null,
+      "n": 0.2668783537843756,
+      "clocks": 0.004123071610417248
+     },
+     "r_L": [
+      1.015878889324064,
+      0.09491280935404615,
+      2
+     ],
+     "n": [
+      1.0060464552007475,
+      0.18871149371283447,
+      2
+     ],
+     "clocks": [
+      0.9970845481049562,
+      0.0029154518950437747,
+      2
+     ],
+     "rel": [
+      null,
+      null,
+      0
+     ],
+     "ref": [
+      1.0027944422146404,
+      0.998533208516376
+     ],
+     "prof": [
+      1.011,
+      0.9554,
+      1.0344,
+      1.056,
+      1.0431,
+      1.026,
+      1.0324,
+      0.9669
+     ]
+    },
+    "0.25": {
+     "ref_rel": 1.0755124536766958,
+     "k_exp": [
+      0.9937478029602064,
+      8.874721174845224e-05,
+      2
+     ],
+     "n_cont": [
+      0.9799475934659374,
+      0.00010556327954508447,
+      2
+     ],
+     "dens": [
+      0.9995880017835614,
+      0.001147538675750015,
+      2
+     ],
+     "over": 0,
+     "sd": {
+      "r_L": 0.1306022125957018,
+      "rel": 0.01838940568252205,
+      "n": 0.21281316243743534,
+      "clocks": 0.02059541464006323
+     },
+     "r_L": [
+      1.1285988652940522,
+      0.09234971016438787,
+      2
+     ],
+     "n": [
+      0.9695652076070604,
+      0.15048163028526476,
+      2
+     ],
+     "clocks": [
+      0.9312379587043458,
+      0.014563157353337408,
+      2
+     ],
+     "rel": [
+      1.112172970993331,
+      0.013003273460101772,
+      2
+     ],
+     "ref": [
+      1.0785179110796215,
+      0.9611218749705094
+     ],
+     "prof": [
+      1.1427,
+      1.0373,
+      1.1292,
+      1.1638,
+      1.1493,
+      1.1532,
+      1.1383,
+      1.1163
+     ]
+    },
+    "0.5": {
+     "ref_rel": 1.1783967791169063,
+     "k_exp": [
+      0.9937198650813839,
+      8.608857045117047e-05,
+      2
+     ],
+     "n_cont": [
+      0.9798973142426741,
+      9.982652248202717e-05,
+      2
+     ],
+     "dens": [
+      0.999602224052102,
+      0.001342722972947796,
+      2
+     ],
+     "over": 0,
+     "sd": {
+      "r_L": 0.14137345841555557,
+      "rel": 0.01928418536989252,
+      "n": 0.13035202766490483,
+      "clocks": 0.008405725677411964
+     },
+     "r_L": [
+      1.2169390930501502,
+      0.09996613112543372,
+      2
+     ],
+     "n": [
+      1.0201715049621805,
+      0.09217280270327065,
+      2
+     ],
+     "clocks": [
+      0.8763712500214338,
+      0.005943745627291885,
+      2
+     ],
+     "rel": [
+      1.1991914930570347,
+      0.01363597824470941,
+      2
+     ],
+     "ref": [
+      1.181689740822067,
+      0.9162764302975067
+     ],
+     "prof": [
+      1.2441,
+      1.1856,
+      1.232,
+      1.2077,
+      1.209,
+      1.2365,
+      1.2205,
+      1.2012
+     ]
+    }
+   }
+  }
+ }
+}
