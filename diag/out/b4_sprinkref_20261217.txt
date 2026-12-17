@@ -1,0 +1,5 @@
+sprinked-geometry clock references, 100 sprinklings per row (base 43000 "B4sref"; diag/b4_sprinkref_batch.py); box = box_g, ker = box_g + kappa dg(r)
+kQ 0.25 box: sprinkled clocks 0.9693 +- 0.0046 (n 100, sd 0.046)
+kQ 0.25 ker: sprinkled clocks 0.9601 +- 0.0047 (n 100, sd 0.047)
+kQ 0.5 box: sprinkled clocks 0.9382 +- 0.0060 (n 100, sd 0.060)
+kQ 0.5 ker: sprinkled clocks 0.9165 +- 0.0060 (n 100, sd 0.060)
