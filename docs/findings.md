@@ -1264,6 +1264,32 @@ The largest gap: no matter-like structure has yet arisen from the dynamics by it
     sectors of the H6 kernel C5 now hold within 1 % of Einstein–Hilbert, and none has a τ⁶ age term. The verdict of
     F6.13 stays INSTRUMENT_FAILED as recorded (decision 77); F6.13b is the separate test that closes its mixed part.
 
+- **F5.2f (B4b): a 3+1 order that grows around an inserted localised load carries the 1/r amplitude, an exterior that
+  follows its realised source, the active mass of its own density e^(−2L) and the clocks of its own geometry: PASSED**
+  (growth, 3+1; card docs/B4b_card_draft.md draft 0, frozen 17 Dec by decision 82; decisive follow-up of F5.2e by
+  decision 81; test phases/F5_gravity/F5_02f_growth_localised_3p1_b.py, sha256 00d7f9ca; run by the author 17 Dec,
+  10 workers, 10 898 s; results/F5_gravity/F5.2f/20261217T133128Z_all_seed0_00d7f9ca; ρ 30, 64 sprinklings, κQ 0, 0.01,
+  0.25, 0.5, 400 sprinkled clock references).
+  - **Instruments, all OK:** A0 exact (292 547 and 292 932 earlier candidates unchanged); no overflow (lowest L −0.208);
+    density − 1 +0.0005 ± 0.0002; realised events match the regenerated sprinklings; static grid 6.2e-9; static
+    approximation 2.8e-4 and 1.3e-3; box_g linear solver 1.3e-8; reference SE 0.0023 and 0.0028.
+  - **Linear (κQ 0.01):** M1 −0.001 ± 0.011 (tol 0.045); A − 1 +0.002 ± 0.002; dn +0.017 ± 0.010.
+  - **Active mass:** 1.0935 ± 0.0025 and 1.2097 ± 0.0042 against m_pred 1.0940 and 1.2123 (m/m_pred − 1 −0.0004 and
+    −0.0022, tol 0.02); the continuum without the kernel's interior response (1.0723, 1.1644) is excluded at κQ 0.5 by
+    11 SE. The source is heavier exactly by the order's own density with its own interior potential.
+  - **Exterior given the source:** A − 1 +0.004 ± 0.003 and −0.013 ± 0.004 (tol 0.025); dn −0.019 ± 0.012 and
+    −0.054 ± 0.017 (tol 0.095).
+  - **Clocks:** 0.957 ± 0.005 and 0.894 ± 0.006 against the sprinkled geometry 0.955 and 0.908 (ratio − 1 +0.002 and
+    −0.015 ± 0.007, tol 0.025).
+  - **Reported, not judged:** under the largest load the exterior given the source is 1.3 % shallower on average
+    (A − 1 −0.013, 3.2 SE) and falls more slowly (dn −0.054, 3.3 SE; development −0.043); the clocks at κQ 0.5 are
+    1.5 % slower than the sprinkled geometry (2.2 SE). These are second-order effects of the curved order on its own
+    Green weight that the harmonic static reference does not carry; B4b does not resolve them.
+  - **What it says:** with an inserted source, the active side of step 2 holds in 3+1: linear 1/r, the nonlinear
+    source renormalisation through the order's density, and the slowed clocks. The kernel's interior response is a
+    resolution property of the C0 instrument (it falls with density as about ρ^−0.65), not a departure of the theory.
+    F5.2e stays UNDECIDED as recorded (decision 81).
+
 ## Does not hold
 
 - **F6.8f: the optical static response of the expected BD action at finite amplitude does not bend towards saturation;
@@ -2792,7 +2818,7 @@ The largest gap: no matter-like structure has yet arisen from the dynamics by it
     interior ratio); the decisive run has −0.013 ± 0.008 and η 1.22 / 1.06, so it explains the sign and part of the
     size, not all of it. Claude's earlier expectation that the clock condition at κQ 0.5 would not pass was wrong.
   - **Verdict by the frozen criteria:** UNDECIDED. The author (17 Dec, decision 81): the verdict stays as recorded;
-    the answer comes from a follow-up test (B4b, F5.2f).
+    the answer comes from a follow-up test (B4b, F5.2f). F5.2f: PASSED (see Holds).
 
 - **C0 development rows after decision 25 (3+1, counterterm kernels; 14 Nov 2026; decide nothing; card C0 NOT frozen):
   the linear modes k = 0–3 follow the continuum expectation of the kernel predicted before the run; the nonlinear

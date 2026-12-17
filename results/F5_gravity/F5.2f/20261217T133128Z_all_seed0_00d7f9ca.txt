@@ -1,0 +1,13 @@
+F5.2f (B4b, decisive follow-up of F5.2e): rho 30, R 5.5, T 7, 64 sprinklings x kappa Q [0.0, 0.01, 0.25, 0.5]; base seed 0; mean +- SE
+  A0: k 0: earlier 292547 of 325053 unchanged True (later realisations changed 16203); k 1: earlier 292932 of 325481 unchanged True (later realisations changed 16171)
+  overflow (L < Lmin -0.4): 0; lowest realised L -0.2075
+  continuum: box_g linear solver 1.3e-08; static mass grid 101/201 6.2e-09; static approximation kappa Q 0.25: box_g 1.0720 against static 1.0723 (2.8e-04); kappa Q 0.5: box_g 1.1629 against static 1.1644 (1.3e-03)
+  sprinkled clock references (box_g + kernel interior): kappa Q 0.25 +0.9552 +- 0.0023; kappa Q 0.5 +0.9077 +- 0.0028 (400 sprinklings)
+  kappa Q 0.01: A - 1 +0.0016 +- 0.0020; dn +0.0170 +- 0.0101; density - 1 +0.0005 +- 0.0002; M1 -0.0012 +- 0.0113
+  kappa Q 0.25: A - 1 +0.0036 +- 0.0029; dn -0.0191 +- 0.0121; density - 1 +0.0005 +- 0.0002
+     active mass +1.0935 +- 0.0025 against m_pred 1.0940 (continuum alone 1.0723): m/m_pred - 1 -0.0004 +- 0.0023; clocks +0.9569 +- 0.0049 against 0.9552: ratio - 1 +0.0017 +- 0.0052
+  kappa Q 0.5: A - 1 -0.0130 +- 0.0041; dn -0.0540 +- 0.0166; density - 1 +0.0005 +- 0.0002
+     active mass +1.2097 +- 0.0042 against m_pred 1.2123 (continuum alone 1.1644): m/m_pred - 1 -0.0022 +- 0.0035; clocks +0.8940 +- 0.0061 against 0.9077: ratio - 1 -0.0151 +- 0.0067
+instrument: A0 earlier events unchanged: OK; no overflow: OK; box_g linear solver: OK; static mass grid: OK; static approximation kappa Q 0.25: OK; static approximation kappa Q 0.5: OK; sprinkled clock reference SE kappa Q 0.25: OK; sprinkled clock reference SE kappa Q 0.5: OK; realised events match the regenerated sprinkling: OK; density kappa Q 0.01: OK; density kappa Q 0.25: OK; density kappa Q 0.5: OK
+conditions: A - 1 kappa Q 0.01: holds; dn kappa Q 0.01: holds; M1 linear amplitude: holds; A - 1 kappa Q 0.25: holds; dn kappa Q 0.25: holds; active mass kappa Q 0.25: holds; clocks kappa Q 0.25: holds; A - 1 kappa Q 0.5: holds; dn kappa Q 0.5: holds; active mass kappa Q 0.5: holds; clocks kappa Q 0.5: holds
+cost: 320 s per growth (10898s)

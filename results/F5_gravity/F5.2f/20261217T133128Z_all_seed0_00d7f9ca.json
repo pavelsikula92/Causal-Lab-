@@ -1,0 +1,205 @@
+{
+ "id": "F5.2f",
+ "part": null,
+ "seed": 0,
+ "quick": false,
+ "status": "PASSED",
+ "test_file": "phases\\F5_gravity\\F5_02f_growth_localised_3p1_b.py",
+ "test_sha256": "00d7f9caa24b8c1b2615e4a4c49347f6f818c8bfcb742e62ca092a8e6d237278",
+ "core_sha256": "6eac15c4cdf18132ba1c7aa4bd7b13110f1fae807e768aa63339cc74bf53363d",
+ "files_changed_during_run": false,
+ "versions": {
+  "python": "3.13.6",
+  "numpy": "2.2.6",
+  "scipy": "1.16.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "laboratory": "1.0.0"
+ },
+ "time_utc": "20261217T133128Z",
+ "duration_s": 10898.7,
+ "params": {
+  "rho": 30.0,
+  "kappas": [
+   0.0,
+   0.01,
+   0.25,
+   0.5
+  ],
+  "n_dec": 64,
+  "n_a0": 2,
+  "n_sref": 400,
+  "growth": {
+   "R": 5.5,
+   "T": 7.0,
+   "probe_t": [
+    3.5,
+    4.0
+   ],
+   "dt_tgt": [
+    2.5,
+    3.0
+   ],
+   "far": [
+    3.0,
+    3.5
+   ]
+  },
+  "tol_dens": 0.003,
+  "tol_static_grid": 0.0001,
+  "tol_static_approx": 0.002,
+  "tol_lin_solver": 1e-06,
+  "tol_sref_se": 0.004,
+  "tol_M1": 0.045,
+  "tol_A": 0.025,
+  "tol_dn": 0.095,
+  "tol_m": 0.02,
+  "tol_clk": 0.025,
+  "n_se_dens": 3.0
+ },
+ "lines": [
+  "F5.2f (B4b, decisive follow-up of F5.2e): rho 30, R 5.5, T 7, 64 sprinklings x kappa Q [0.0, 0.01, 0.25, 0.5]; base seed 0; mean +- SE",
+  "  A0: k 0: earlier 292547 of 325053 unchanged True (later realisations changed 16203); k 1: earlier 292932 of 325481 unchanged True (later realisations changed 16171)",
+  "  overflow (L < Lmin -0.4): 0; lowest realised L -0.2075",
+  "  continuum: box_g linear solver 1.3e-08; static mass grid 101/201 6.2e-09; static approximation kappa Q 0.25: box_g 1.0720 against static 1.0723 (2.8e-04); kappa Q 0.5: box_g 1.1629 against static 1.1644 (1.3e-03)",
+  "  sprinkled clock references (box_g + kernel interior): kappa Q 0.25 +0.9552 +- 0.0023; kappa Q 0.5 +0.9077 +- 0.0028 (400 sprinklings)",
+  "  kappa Q 0.01: A - 1 +0.0016 +- 0.0020; dn +0.0170 +- 0.0101; density - 1 +0.0005 +- 0.0002; M1 -0.0012 +- 0.0113",
+  "  kappa Q 0.25: A - 1 +0.0036 +- 0.0029; dn -0.0191 +- 0.0121; density - 1 +0.0005 +- 0.0002\n     active mass +1.0935 +- 0.0025 against m_pred 1.0940 (continuum alone 1.0723): m/m_pred - 1 -0.0004 +- 0.0023; clocks +0.9569 +- 0.0049 against 0.9552: ratio - 1 +0.0017 +- 0.0052",
+  "  kappa Q 0.5: A - 1 -0.0130 +- 0.0041; dn -0.0540 +- 0.0166; density - 1 +0.0005 +- 0.0002\n     active mass +1.2097 +- 0.0042 against m_pred 1.2123 (continuum alone 1.1644): m/m_pred - 1 -0.0022 +- 0.0035; clocks +0.8940 +- 0.0061 against 0.9077: ratio - 1 -0.0151 +- 0.0067",
+  "instrument: A0 earlier events unchanged: OK; no overflow: OK; box_g linear solver: OK; static mass grid: OK; static approximation kappa Q 0.25: OK; static approximation kappa Q 0.5: OK; sprinkled clock reference SE kappa Q 0.25: OK; sprinkled clock reference SE kappa Q 0.5: OK; realised events match the regenerated sprinkling: OK; density kappa Q 0.01: OK; density kappa Q 0.25: OK; density kappa Q 0.5: OK",
+  "conditions: A - 1 kappa Q 0.01: holds; dn kappa Q 0.01: holds; M1 linear amplitude: holds; A - 1 kappa Q 0.25: holds; dn kappa Q 0.25: holds; active mass kappa Q 0.25: holds; clocks kappa Q 0.25: holds; A - 1 kappa Q 0.5: holds; dn kappa Q 0.5: holds; active mass kappa Q 0.5: holds; clocks kappa Q 0.5: holds",
+  "cost: 320 s per growth (10898s)"
+ ],
+ "data": {
+  "instrument": {
+   "A0 earlier events unchanged": true,
+   "no overflow": true,
+   "box_g linear solver": true,
+   "static mass grid": true,
+   "static approximation kappa Q 0.25": true,
+   "static approximation kappa Q 0.5": true,
+   "sprinkled clock reference SE kappa Q 0.25": true,
+   "sprinkled clock reference SE kappa Q 0.5": true,
+   "realised events match the regenerated sprinkling": true,
+   "density kappa Q 0.01": true,
+   "density kappa Q 0.25": true,
+   "density kappa Q 0.5": true
+  },
+  "conditions": {
+   "A - 1 kappa Q 0.01": true,
+   "dn kappa Q 0.01": true,
+   "M1 linear amplitude": true,
+   "A - 1 kappa Q 0.25": true,
+   "dn kappa Q 0.25": true,
+   "active mass kappa Q 0.25": true,
+   "clocks kappa Q 0.25": true,
+   "A - 1 kappa Q 0.5": true,
+   "dn kappa Q 0.5": true,
+   "active mass kappa Q 0.5": true,
+   "clocks kappa Q 0.5": true
+  },
+  "summary": {
+   "0.01": {
+    "A-1": [
+     0.0016071854011560447,
+     0.0020126217620986594
+    ],
+    "dn": [
+     0.016971480383279627,
+     0.01009892049248791
+    ],
+    "dens-1": [
+     0.0004711585505647077,
+     0.00023456552141121238
+    ],
+    "M1": [
+     -0.0011800615622638653,
+     0.01125228639669579
+    ]
+   },
+   "0.25": {
+    "A-1": [
+     0.003573670588947593,
+     0.0029099080584820552
+    ],
+    "dn": [
+     -0.01913771813012652,
+     0.012117828894231852
+    ],
+    "dens-1": [
+     0.0004690094085306896,
+     0.00023221278368838513
+    ],
+    "m/m_pred-1": [
+     -0.00041180254497880965,
+     0.0022865207130778565
+    ],
+    "clk/ref-1": [
+     0.0017439801914453223,
+     0.005153665989878139
+    ],
+    "m": [
+     1.093508906617429,
+     0.002501360831672264
+    ],
+    "clk": [
+     0.9568847564526421,
+     0.004922879022063446
+    ]
+   },
+   "0.5": {
+    "A-1": [
+     -0.013000725402878771,
+     0.004087929415570854
+    ],
+    "dn": [
+     -0.0540182320608721,
+     0.016598655678576803
+    ],
+    "dens-1": [
+     0.00046871431738032543,
+     0.000229424979053985
+    ],
+    "m/m_pred-1": [
+     -0.002160467782968382,
+     0.003481200109757983
+    ],
+    "clk/ref-1": [
+     -0.01509202429429076,
+     0.006685269824654384
+    ],
+    "m": [
+     1.2097028002817387,
+     0.004220335419823177
+    ],
+    "clk": [
+     0.8939669157329301,
+     0.0060679882724134415
+    ]
+   },
+   "m_pred": {
+    "0.01": {
+     "kernel": 1.0033990235221615,
+     "continuum": 1.0026074701455685
+    },
+    "0.25": {
+     "kernel": 1.0939594018832282,
+     "continuum": 1.0723246516669
+    },
+    "0.5": {
+     "kernel": 1.2123219828683103,
+     "continuum": 1.164383722740446
+    }
+   },
+   "sref": {
+    "0.25": [
+     0.955218873658487,
+     0.0023000954297936185
+    ],
+    "0.5": [
+     0.9076654243685885,
+     0.0027851386931484314
+    ]
+   }
+  }
+ }
+}
