@@ -1,0 +1,14 @@
+F5.2e (B4a, 3+1 growth around a localised load: density Pi^-2, cones Pi^2 (optical length), potential by the C0 weight MV8 + ct); rho 30, R 5.5, T 7, 32 sprinklings x kappa Q [0.0, 0.01, 0.25, 0.5]; base seed 0; mean +- SE over sprinklings
+  A0: k 0: earlier 292824 of 325360 unchanged True (later realisations changed 16283); k 1: earlier 293012 of 325569 unchanged True (later realisations changed 16282)
+  calibration (8 flat sprinklings, 1628 chains): chain = 2.9906 tau -0.7439; p(2.75) = 1.0995
+  continuum: linear solver against the exact quadrature 1.3e-08; rel_c(0.5) change at dr/2 5.4e-06
+  overflow (L < Lmin -0.4): 0; lowest realised L -0.1940
+  kappa Q 0.01: r_L +1.0027 +- 0.0120 (k_exp 0.9938); n +0.9308 +- 0.0334 against n_c 0.9797; density - 1 +0.0004 +- 0.0003; M1 = r_L/k_exp - 1 +0.0089 +- 0.0121
+  kappa Q 0.25: r_L +1.0945 +- 0.0120 (k_exp 0.9938); n +0.8888 +- 0.0343 against n_c 0.9717; density - 1 +0.0004 +- 0.0003
+     rel +1.0924 +- 0.0054 against rel_c 1.0755: eta +1.2244 +- 0.0715; clocks +0.9557 +- 0.0087 against 0.9621 (ratio - 1 -0.0067 +- 0.0090); profile L/L_lin [1.0582, 1.0607, 1.0773, 1.0815, 1.0857, 1.1046, 1.1256, 1.1633]
+  kappa Q 0.5: r_L +1.1902 +- 0.0129 (k_exp 0.9937); n +0.8647 +- 0.0316 against n_c 0.9629; density - 1 +0.0004 +- 0.0003
+     rel +1.1884 +- 0.0082 against rel_c 1.1783: eta +1.0565 +- 0.0458; clocks +0.9071 +- 0.0074 against 0.9190 (ratio - 1 -0.0129 +- 0.0080); profile L/L_lin [1.1555, 1.1618, 1.153, 1.1442, 1.1632, 1.1982, 1.2449, 1.3011]
+instrument: A0 earlier events unchanged: OK; chain exponent p in range: OK; continuum linear solver: OK; continuum dr halving: OK; no overflow: OK; density kappa Q 0.01: OK; density kappa Q 0.25: OK; density kappa Q 0.5: OK
+passed conditions: shape n kappa Q 0.01: yes; M1 linear amplitude: yes; shape n kappa Q 0.25: no; eta kappa Q 0.25: no; clocks kappa Q 0.25: yes; clocks slowed kappa Q 0.25: yes; shape n kappa Q 0.5: no; eta kappa Q 0.5: yes; clocks kappa Q 0.5: yes; clocks slowed kappa Q 0.5: yes
+failed conditions: shape n kappa Q 0.01: no; M1 linear amplitude: no; shape n kappa Q 0.25: no; eta kappa Q 0.25: no; clocks kappa Q 0.25: no; shape n kappa Q 0.5: no; eta kappa Q 0.5: no; clocks kappa Q 0.5: no
+cost: 315 s per growth (4457s)

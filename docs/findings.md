@@ -2768,6 +2768,31 @@ The largest gap: no matter-like structure has yet arisen from the dynamics by it
 
 ## Undecided (descriptive)
 
+- **F5.2e (B4a): a 3+1 order that grows around an inserted localised load carries the linear 1/r amplitude and the
+  slowed clocks; the radial shape and the nonlinear correction at κQ 0.25 stay open: UNDECIDED** (growth, 3+1; card
+  docs/B4_card_draft.md draft 0, frozen 17 Dec by decision 80; test phases/F5_gravity/F5_02e_growth_localised_3p1.py,
+  sha256 e7856b1b; run by the author 17 Dec, 10 workers, 4 458 s; results/F5_gravity/F5.2e/
+  20261217T080526Z_all_seed0_e7856b1b; ρ 30, 32 sprinklings, κQ 0, 0.01, 0.25, 0.5).
+  - **Instruments, all OK:** A0 exact (292 824 and 293 012 earlier candidates unchanged); chain exponent p 1.0995;
+    continuum solver 1.3e-8, dr halving 5.4e-6; no overflow (lowest L −0.194); density − 1 +0.0004 ± 0.0003 at each
+    load.
+  - **Passed:** M1 = r_L(0.01)/k_exp − 1 +0.009 ± 0.012 (tol 0.06); n at κQ 0.01 0.931 ± 0.033 against n_c 0.980;
+    η at κQ 0.5 1.057 ± 0.046 (rel 1.1884 against rel_c 1.1783); clocks against box_g −0.007 ± 0.009 (κQ 0.25) and
+    −0.013 ± 0.008 (κQ 0.5), slowed at both (0.956 and 0.907).
+  - **Not passed, not failed:** η at κQ 0.25 1.224 ± 0.072 (|η − 1| + 2 SE 0.37 against 0.25); n 0.889 ± 0.034 against
+    0.972 (0.151 against 0.15) and 0.865 ± 0.032 against 0.963 (0.161) at κQ 0.25 and 0.5. Nothing reached the FAILED side.
+  - **Reported:** the profile L/L_lin over the band rises outward, 1.058 → 1.163 (κQ 0.25) and 1.156 → 1.301 (κQ 0.5);
+    n − n_c is −0.049, −0.083, −0.098 at κQ 0.01, 0.25, 0.5, so the grown exterior falls more slowly than the continuum
+    and more so with the load.
+  - **Development reading (decides nothing; diag/b4_kernel_interior.py, diag/out/b4_kernel_interior_20261217.txt):**
+    inside the ball the linear response of the C0 instrument (Poisson-mean MV8 weight plus the counterterm ctd q) is
+    deeper than the continuum: −0.061 κQ on r < 0.5 at ρ 30, against −0.065 κQ measured on the 16 development orders
+    (linear in κQ); it falls with density as about ρ^−0.65 (−0.095 at ρ 15, −0.015 at ρ 240). The card's clock reference
+    and η use box_g without it. It predicts a clock offset −0.033 at κQ 0.5 and η ≈ 1.30 at both loads (q-weighted
+    interior ratio); the decisive run has −0.013 ± 0.008 and η 1.22 / 1.06, so it explains the sign and part of the
+    size, not all of it. Claude's earlier expectation that the clock condition at κQ 0.5 would not pass was wrong.
+  - **Verdict by the frozen criteria:** UNDECIDED. The author's reading is pending.
+
 - **C0 development rows after decision 25 (3+1, counterterm kernels; 14 Nov 2026; decide nothing; card C0 NOT frozen):
   the linear modes k = 0–3 follow the continuum expectation of the kernel predicted before the run; the nonlinear
   modes deviate from it exactly as the noise renormalizes the source, μ sin φ → μ e^(−s²/2) sin φ; the noise grows as
