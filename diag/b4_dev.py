@@ -54,6 +54,39 @@ def reference(P, k):
     return proj, (clock(*P["near"]) / clock(*P["far"])) ** P_CHAIN
 
 
+def kernel_factor(P):
+    """the finite-density expectation of the flat order's static exterior: the mean MV8 Green weight over the past
+    shell tau <= tc (Poisson interval counts, no counterterm outside the source) convolved with the ball, over the
+    continuum 1/(4 pi d) convolved with the ball; returns a function of r (the linear continuum times it is the
+    expectation of L at kappa -> 0)."""
+    from scipy.integrate import quad
+    from scipy.stats import poisson
+    rho = P["rho"]
+    W, _, c, tc2 = G.kernel(rho, P["mv"])
+    tc = math.sqrt(tc2)
+    kk = np.arange(P["kmax"] + 1)
+
+    def wbar(s):
+        return float(np.sum(W[:kk.size] * poisson.pmf(kk, rho * math.pi * s ** 4 / 24.0)))
+    ds = np.linspace(0.005, 8.0, 1600)
+    gs = np.array([c * rho * quad(lambda s: wbar(s) * s / math.sqrt(s * s + d * d), 0, tc, limit=200)[0] for d in ds])
+    a = P["a"]
+    rp = np.linspace(0, a, 201)[1:]
+    qq = (1 - rp ** 2 / a ** 2) ** 2
+    mu = np.linspace(-1, 1, 401)
+    rr = np.linspace(1.05, 5.05, 81)
+    F = []
+    for r in rr:
+        num = den = 0.0
+        for x, w in zip(rp, qq):
+            d = np.sqrt(r * r + x * x - 2 * r * x * mu)
+            num += w * x * x * np.trapezoid(np.interp(d, ds, gs), mu)
+            den += w * x * x * np.trapezoid(1 / (4 * np.pi * d), mu)
+        F.append(num / den)
+    F = np.array(F)
+    return lambda r: np.interp(r, rr, F)
+
+
 def stats(rows, P, kappas):
     """per kappa: r_L (projection on the linear continuum), the shape exponent n (fit of log|L| on log r over the band,
     event means per radial bin), clocks near/far paired with kappa = 0; mean and SE over sprinklings."""
@@ -62,10 +95,12 @@ def stats(rows, P, kappas):
         by.setdefault(kappa, {})[seed] = o
     seeds = sorted(set(s for s, _, _, _ in rows))
     res = {}
+    kf = kernel_factor(P)
+    ref01 = reference(P, 0.01)[0]
     for k in kappas:
         if k == 0:
             continue
-        rL, nexp, clk, prof, rel = [], [], [], [], []
+        rL, nexp, clk, prof, rel, kexp, ncont, dens, over = [], [], [], [], [], [], [], [], []
         for s in seeds:
             o = by.get(k, {}).get(s)
             o0 = by.get(0.0, {}).get(s)
@@ -76,6 +111,9 @@ def stats(rows, P, kappas):
             m = (r >= BAND_R[0]) & (r < BAND_R[1]) & (t >= BAND_T[0]) & (t < BAND_T[1])
             Lc = G.cont_linear(t[m], r[m], Pk)
             rL.append(np.sum(L[m] * Lc) / np.sum(Lc * Lc))
+            kexp.append(np.sum(kf(r[m]) * Lc * Lc) / np.sum(Lc * Lc))
+            dens.append(float(o["dens"]))
+            over.append(int(o["over"]))
             ob = by.get(0.01, {}).get(s)
             if ob is not None and k != 0.01:
                 tb, rb, Lb = ob["t"].astype(float), ob["r"].astype(float), ob["L"].astype(float)
@@ -91,6 +129,8 @@ def stats(rows, P, kappas):
                 Lcm.append(np.mean(G.cont_linear(t[mm], r[mm], Pk)))
             prof.append(np.array(Lm) / np.array(Lcm))
             Lm = np.array(Lm)
+            Lk = np.array(Lcm) * kf(np.array(rc))
+            ncont.append(-np.polyfit(np.log(rc), np.log(-Lk), 1)[0])
             if np.all(Lm < 0):
                 nexp.append(-np.polyfit(np.log(rc), np.log(-Lm), 1)[0])
             if o0 is not None:
@@ -101,7 +141,13 @@ def stats(rows, P, kappas):
             a = a[np.isfinite(a)]
             return (float(a.mean()), float(a.std(ddof=1) / math.sqrt(a.size)) if a.size > 1 else float("nan"),
                     int(a.size))
-        res[k] = {"r_L": ms(rL), "n": ms(nexp), "clocks": ms(clk), "rel": ms(rel), "ref": reference(P, k),
+        rq = reference(P, k)
+        res[k] = {"ref_rel": rq[0] / ref01, "k_exp": ms(kexp), "n_cont": ms(ncont), "dens": ms(dens), "over": int(np.max(over)),
+                  "sd": {"r_L": float(np.std(rL, ddof=1)) if len(rL) > 1 else None,
+                         "rel": float(np.std(rel, ddof=1)) if len(rel) > 1 else None,
+                         "n": float(np.std(nexp, ddof=1)) if len(nexp) > 1 else None,
+                         "clocks": float(np.std(clk, ddof=1)) if len(clk) > 1 else None},
+                  "r_L": ms(rL), "n": ms(nexp), "clocks": ms(clk), "rel": ms(rel), "ref": rq,
                   "prof": np.mean(prof, axis=0).round(4).tolist() if prof else None}
     return res
 
@@ -129,6 +175,10 @@ def main():
         print(f"kQ {k}: r_L {v['r_L'][0]:.4f} +- {v['r_L'][1]:.4f}  rel(0.01) {v['rel'][0]:.4f} +- {v['rel'][1]:.4f}  "
               f"[box_g {v['ref'][0]:.4f}]  n {v['n'][0]:.3f} +- {v['n'][1]:.3f}  clocks {v['clocks'][0]:.4f} +- "
               f"{v['clocks'][1]:.4f} [box_g {v['ref'][1]:.4f}]  (n {v['r_L'][2]})  prof {v['prof']}")
+        print(f"   box_g rel to 0.01: {v['ref_rel']:.4f}  eta {(v['rel'][0] - 1) / (v['ref_rel'] - 1):.3f} +- "
+              f"{v['rel'][1] / (v['ref_rel'] - 1):.3f}  r_L(.01)/k_exp {v['r_L'][0] / v['k_exp'][0]:.4f}")
+        print(f"   k_exp {v['k_exp'][0]:.4f}  n_cont {v['n_cont'][0]:.4f}  dens-1 {v['dens'][0] - 1:+.4f} +- "
+              f"{v['dens'][1]:.4f}  max over {v['over']}  sd {v['sd']}")
 
 
 if __name__ == "__main__":
