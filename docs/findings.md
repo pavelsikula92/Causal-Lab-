@@ -1246,6 +1246,24 @@ The largest gap: no matter-like structure has yet arisen from the dynamics by it
   hash of this run (20971f3c) differs from seed 0 (d80b9514) only by the CRLF line endings of the Windows checkout; the
   LF-normalised file is the frozen one.
 
+- **F6.13b (H6, mixed sector in long double): with C5 the mixed sector carries the Einstein–Hilbert stiffness,
+  2K0_ab = 1.00024 (|2K0_ab − 1| 2.4e-4, band 0.01): PASSED** (chain, 3+1; card docs/F6_13b_card_draft.md draft 0,
+  frozen 16 Dec by decision 79; test phases/F6_order_dynamics/F6_13b_mixed_ld.py, sha256 92e14d57, with
+  diag/h6_mixed_ld.py sha256 5f272486; run in the workspace 16-17 Dec, 2 workers, resumed from the row cache over six
+  2-hour slices, last slice 2 714 s; results/F6_order_dynamics/F6.13b/20261217T062525Z_main_seed0_92e14d57).
+  - **Instruments:** I1 long-double eps 1.08e-19 (tol 1e-18); I2 BD row k 0.1, T 80: K_hat_ab 0.88877283 against the
+    F6.8b2 record, rel 5.1e-8 (tol 1e-6); I3 F6.8b2 I1-I4 with C5 all OK, the null at T 320 now 5.9e-8 in J_ab and
+    1.9e-5 in K units at k 0.05 (tol 2e-3; F6.13 in float64 had 4.2e-3); I4 null at T 320 changes by 7.3 % under
+    T(1 + 1e-13) (tol 30 %), so it is no longer rounding noise.
+  - **Metric:** fit K_loc_ab = K0 − k²(c₁ ln(1/k) + c₀) over k ≤ 0.14: K0_ab 0.500120, c₁ 0.045, c₀ 0.893, rms 2.6e-6;
+    mixed coefficient as printed by the test, 8K0_ab = 4.0010. Conformal and mixed agree to |Δ| ≤ 2.5e-5 for k ≤ 0.1.
+  - **Reported (not judged):** the float64 drift of F6.13 is gone; at k 0.05, T 320 the mixed row is 0.497468 in long
+    double against 0.500149 in float64 (conformal 0.497501). Age slopes c_T,ab 2.0e-3 at k 0.05, 1.2e-4 at k 0.1,
+    1.4e-3 at k 0.3; the conformal c_T is at most 6.5e-4.
+  - **What it says:** together with F6.13 (conformal 2K0 0.99955, optical 1.00808, β₀ 0.99955, γ = 1), all four
+    sectors of the H6 kernel C5 now hold within 1 % of Einstein–Hilbert, and none has a τ⁶ age term. The verdict of
+    F6.13 stays INSTRUMENT_FAILED as recorded (decision 77); F6.13b is the separate test that closes its mixed part.
+
 ## Does not hold
 
 - **F6.8f: the optical static response of the expected BD action at finite amplitude does not bend towards saturation;
@@ -1795,7 +1813,7 @@ The largest gap: no matter-like structure has yet arisen from the dynamics by it
     |---|---|---|
     | kernel (K1, K2) | PASSED | moments ≤ 3.1e-14, integers to 5.7e-12; null J₀/J 5.4e-6 (tol 1e-5) |
     | conformal (S1) | PASSED | M1 2K0 0.999547 (band 0.01); M2 c_T(0.1) 7.86e-5 (≤ 1e-3; BD 0.1017) |
-    | mixed (S2) | INSTRUMENT_FAILED | I3 null at T 320 4.2e-3 in K units at k 0.05 (tol 2e-3); M1 not judged |
+    | mixed (S2) | INSTRUMENT_FAILED | I3 null at T 320 4.2e-3 in K units at k 0.05 (tol 2e-3); M1 not judged; closed by F6.13b (PASSED, 2K0_ab 1.00024) |
     | optical (S3) | PASSED | M1 2K0_bb(n 8) 1.00808 (band 0.01); F6.8c2 I1-I5 OK, I5 2K0_conf 1.00017 |
     | beta (S4) | PASSED | M3 β₀ 0.999553 (band 0.01); I3 \|Δβ\| 2.3e-6 (tol 2.5e-4) |
     | point lens (S5) | PASSED | M4a \|x²j(3000)\| 7.6e-7 ≤ 4.9e-6; M4b ratio 1.01702 (band 1 ± 0.03) |

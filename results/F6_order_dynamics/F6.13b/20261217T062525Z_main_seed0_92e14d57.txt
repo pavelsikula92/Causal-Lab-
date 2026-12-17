@@ -1,0 +1,50 @@
+mixed sector of H6 with C5, spheroid pieces in long double; K in the a_4 normalisation (Einstein-Hilbert 1/2)
+  I1 numpy finfo(longdouble).eps 1.084e-19 (tol 1e-18): OK
+  worker probe: the tasks see C5 and the long-double _pair_terms: True
+  I2 BD row k 0.1, T 80 (long double): K_hat_ab 0.8887728326476201 vs record 0.8887727875872902, rel 5.1e-08 (tol 1e-06)
+  I4 null at T 320: J_ab +5.884467e-08; at T(1 + 1e-13): +6.315411e-08; relative change 7.32e-02 (tol 0.3)
+  --- F6.8b2 run with C5 in long double (its own criterion on Delta is not used here) ---
+  | 3+1, eps rho = 1 (l_k = 1); g = e^(2af)(-dt^2 + e^(2bh)dx^2), f = h = cos(k z1), phase-averaged; K_hat_ab = d2E[S]/da db / EH 4k^2; K_hat = conformal (F6.8a) on the same nodes
+  |   I1 geometry: dV/db +0.0573046 vs spherical +0.0573026 (rel 3.5e-05); d2V/da db -0.0737713 vs -0.0737756 (rel 5.8e-05); uniform null 8.6e-14 (tol 0.002, 1e-09)
+  |   I2 conformal K_hat on this grid +0.461575 vs F6.8a row +0.461575 (k = 0.2, T = 40): |diff| 4.5e-10 (tol 0.001)
+  |   I3 null k = 0 at T = 40, 160, 320: J_ab = +3.0e-08, +4.6e-08, +5.9e-08; in K_hat units at k = 0.05: 1.9e-05 (tol 0.002)
+  |   I4 k = 0.05, T = 160: K_hat_ab level 1 +0.497508, level 2 +0.497504, |diff| 4.2e-06 (tol 0.002)
+  |   I4 k = 0.1, T = 80: K_hat_ab level 1 +0.490149, level 2 +0.490147, |diff| 2.3e-06 (tol 0.002)
+  |   I4 k = 0.2, T = 40: K_hat_ab level 1 +0.461554, level 2 +0.461554, |diff| 2.0e-08 (tol 0.002)
+  |   k       ages T                   K_hat_ab(T) | K_hat(T)                              K_loc_ab  K_loc     Delta     c_T,ab   c_T
+  |   0.05    160, 240, 320            +0.4975|+0.4975 +0.4975|+0.4975 +0.4975|+0.4975 +0.49755  +0.49753  +0.00003  +0.0020  +0.0006
+  |   0.07    114.286, 171.429, 228.571 +0.4952|+0.4952 +0.4951|+0.4951 +0.4951|+0.4951 +0.49517  +0.49516  +0.00001  +0.0004  +0.0001
+  |   0.1     80, 120, 160             +0.4901|+0.4901 +0.4901|+0.4901 +0.4901|+0.4901 +0.49016  +0.49015  +0.00001  +0.0001  +0.0000
+  |   0.14    57.1429, 85.7143, 114.286 +0.4809|+0.4809 +0.4808|+0.4809 +0.4808|+0.4808 +0.48090  +0.48089  +0.00001  +0.0002  +0.0001
+  |   0.2     40, 60, 80               +0.4616|+0.4616 +0.4615|+0.4615 +0.4614|+0.4615 +0.46170  +0.46166  +0.00004  +0.0005  +0.0003
+  |   0.3     40, 60, 80               +0.4158|+0.4160 +0.4151|+0.4156 +0.4142|+0.4153 +0.41729  +0.41669  +0.00060  +0.0014  +0.0007
+  |   max over k <= 0.1 of |Delta| = 2.53e-05
+  |   fit K_loc_ab = K0 - k^2 (c1 ln(1/k) + c0) over k <= 0.14: K0_ab = 0.50012, c1 = 0.045, c0 = 0.893, rms 2.6e-06; mixed coefficient c_mix = 8 K0_ab = 4.0010 (EH 8)
+  ---
+  I3 instruments of F6.8b2 with C5: OK (its status PASSED)
+  M1 K0_ab 0.500120, 2 K0_ab 1.000239 (|2K0 - 1| 2.4e-04, band 0.01; FAILED above 0.02)
+  reported: k 0.05, T 160: K_ab +0.497508, K_c +0.497513, K_ab - K_c -4.83e-06; float64 (F6.13) K_ab +0.497430, K_c +0.497513
+  reported: k 0.05, T 240: K_ab +0.497498, K_c +0.497510, K_ab - K_c -1.14e-05; float64 (F6.13) K_ab +0.497257, K_c +0.497510
+  reported: k 0.05, T 320: K_ab +0.497468, K_c +0.497501, K_ab - K_c -3.25e-05; float64 (F6.13) K_ab +0.500149, K_c +0.497501
+  reported: k 0.07, T 114.286: K_ab +0.495150, K_c +0.495150, K_ab - K_c +1.67e-07; float64 (F6.13) K_ab +0.495151, K_c +0.495150
+  reported: k 0.07, T 171.429: K_ab +0.495149, K_c +0.495149, K_ab - K_c -5.13e-07; float64 (F6.13) K_ab +0.495161, K_c +0.495149
+  reported: k 0.07, T 228.571: K_ab +0.495136, K_c +0.495145, K_ab - K_c -8.54e-06; float64 (F6.13) K_ab +0.495239, K_c +0.495145
+  reported: k 0.1, T 80: K_ab +0.490149, K_c +0.490150, K_ab - K_c -1.04e-06; float64 (F6.13) K_ab +0.490149, K_c +0.490150
+  reported: k 0.1, T 120: K_ab +0.490146, K_c +0.490149, K_ab - K_c -2.36e-06; float64 (F6.13) K_ab +0.490153, K_c +0.490149
+  reported: k 0.1, T 160: K_ab +0.490139, K_c +0.490146, K_ab - K_c -6.81e-06; float64 (F6.13) K_ab +0.490124, K_c +0.490146
+  reported: k 0.14, T 57.1429: K_ab +0.480861, K_c +0.480866, K_ab - K_c -5.20e-06; float64 (F6.13) K_ab +0.480861, K_c +0.480866
+  reported: k 0.14, T 85.7143: K_ab +0.480846, K_c +0.480857, K_ab - K_c -1.14e-05; float64 (F6.13) K_ab +0.480845, K_c +0.480857
+  reported: k 0.14, T 114.286: K_ab +0.480826, K_c +0.480845, K_ab - K_c -1.99e-05; float64 (F6.13) K_ab +0.480821, K_c +0.480845
+  reported: k 0.2, T 40: K_ab +0.461554, K_c +0.461575, K_ab - K_c -2.15e-05; float64 (F6.13) K_ab +0.461554, K_c +0.461575
+  reported: k 0.2, T 60: K_ab +0.461490, K_c +0.461537, K_ab - K_c -4.68e-05; float64 (F6.13) K_ab +0.461490, K_c +0.461537
+  reported: k 0.2, T 80: K_ab +0.461407, K_c +0.461488, K_ab - K_c -8.13e-05; float64 (F6.13) K_ab +0.461406, K_c +0.461488
+  reported: k 0.3, T 40: K_ab +0.415750, K_c +0.415985, K_ab - K_c -2.35e-04; float64 (F6.13) K_ab +0.415750, K_c +0.415985
+  reported: k 0.3, T 60: K_ab +0.415101, K_c +0.415629, K_ab - K_c -5.29e-04; float64 (F6.13) K_ab +0.415101, K_c +0.415629
+  reported: k 0.3, T 80: K_ab +0.414243, K_c +0.415282, K_ab - K_c -1.04e-03; float64 (F6.13) K_ab +0.414243, K_c +0.415282
+  reported: k 0.05: age slope c_T,ab +1.970e-03, c_T +5.862e-04
+  reported: k 0.07: age slope c_T,ab +3.564e-04, c_T +1.344e-04
+  reported: k 0.1: age slope c_T,ab +1.206e-04, c_T +4.844e-05
+  reported: k 0.14: age slope c_T,ab +2.279e-04, c_T +1.339e-04
+  reported: k 0.2: age slope c_T,ab +4.591e-04, c_T +2.721e-04
+  reported: k 0.3: age slope c_T,ab +1.396e-03, c_T +6.514e-04
+cost: 2714 s
