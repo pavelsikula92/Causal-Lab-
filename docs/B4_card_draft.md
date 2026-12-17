@@ -1,6 +1,6 @@
 # Card B4a (draft 0, 17 Dec 2026): the potential of a localised load in a growing 3+1 order (active side, 1/r)
 
-**Status: draft 0, NOT frozen.** Roadmap step 2 (decision 64: F3.14a → B4 → F5.4 → F5.5/F5.7; F3.14a is done as F3.14b,
+**Status: draft 0, FROZEN 17 Dec 2026 (decision 80).** Roadmap step 2 (decision 64: F3.14a → B4 → F5.4 → F5.5/F5.7; F3.14a is done as F3.14b,
 decision 69). The 3+1 continuation of B3a (F5.2d, decision 23) with a compact source and the C0 Green weight (MV8 +
 counterterm, F3.16b, decision 26). The source is **inserted** (a smooth ball of load; step 2 says "here the structure is
 still inserted"); the localised defect as a candidate for matter stays the separate programme B4-O/B4-S
@@ -140,3 +140,14 @@ phases/F5_gravity/F5_02e_growth_localised_3p1.py, test ID F5.2e (written before 
 from its own evaluation code). It imports diag/b4_growth.py, diag/b4_continuum.py, diag/b4_chaincal.py, diag/b4_a0.py
 and diag/b4_dev.py as F5.2d imports diag/b3_growth.py; their sha256 is recorded at the freeze and they are not changed
 afterwards. Seeds derived from "F5.2e"; seed 0 decides.
+
+sha256 at the freeze (17 Dec, LF):
+
+| file | sha256 |
+|---|---|
+| phases/F5_gravity/F5_02e_growth_localised_3p1.py | e7856b1b3299eb1838d9325f4757b3c25678cd6760a64aa8eeabde7e2def7128 |
+| diag/b4_growth.py | 60a298ff5f230aedaa921226eb82c3a63fc8a77fd15d1482a12db90cc1f9d560 |
+| diag/b4_continuum.py | 950e34358447bdc97c727e41a140710da95a995ed0e9c025a71edca604b5e1e5 |
+| diag/b4_chaincal.py | 441391aa7e7e876e30ab2a0feccbbbd38cd242829dbf2386b1820bea6255b622 |
+| diag/b4_a0.py | 4e59d377a08f1daf969d2025b660b7ca7f92c67b7541520fc2ecfe8b09961eb1 |
+| diag/b4_dev.py | b805e87b4047451f45f629707014f3d575f356e56195e105ea8f4d1854091ddf |

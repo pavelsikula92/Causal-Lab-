@@ -1869,3 +1869,19 @@ F6.13b (docs/F6_13b_card_draft.md) jako draft 0 a kartu F8.7b (docs/F8_7b_card_d
   I1, I2, I4 pass in float64; the null at T 320 in long double is 1.9e-5 in K units (tol 2e-3); I4 7.5 % (tol 30 %).
 - Card docs/F6_13b_card_draft.md draft 0 frozen; card docs/F8_7b_card_draft.md draft 0 frozen. No run of F6.13b had
   been made before this freeze; F8.7b is recorded from frozen verdicts and estimates.
+
+## 80. B4a frozen as draft 0 with test F5.2e (17 Dec, 07:49)
+
+**What led here.** Roadmap step 2 (decision 64): B4 after F3.14b. Card docs/B4_card_draft.md (B4a: an inserted
+localised load in a growing 3+1 order, ρ 30, loads κQ 0, 0.01, 0.25, 0.5) and test
+phases/F5_gravity/F5_02e_growth_localised_3p1.py were written and smoke-tested on 17 Dec. The tolerances come from the
+16 development sprinklings read by the test's own evaluation code. Claude proposed the sentence "Zmraz kartu B4a
+(docs/B4_card_draft.md) jako draft 0 s testem F5.2e (phases/F5_gravity/F5_02e_growth_localised_3p1.py)."
+
+**The author (07:49):** "Dobře. zmraž to a vrhnem se na to ať tu fyziku vyřešíme."
+- Card docs/B4_card_draft.md draft 0 frozen; the sha256 of the test file and of diag/b4_growth.py, b4_continuum.py,
+  b4_chaincal.py, b4_a0.py and b4_dev.py are recorded in its section 8.
+- Disclosed before the freeze: the quick run used decisive sprinklings 0 and 1 (clocks/cont − 1 −0.033 ± 0.015 and
+  −0.048 ± 0.007; η 1.49 ± 0.17 and 1.12 ± 0.08); the tolerances, committed before that run, were not changed. The
+  clock condition at κQ 0.5 may end UNDECIDED or FAILED; that is a physics question, not a reason to change the card.
+- Run: `python run.py F5.2e --workers 10` on the author's PC (32 sprinklings, seed 0 decides).
