@@ -46,8 +46,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rho", type=float, default=30.0)
     ap.add_argument("--seeds", type=int, default=4)
+    ap.add_argument("--seed0", type=int, default=0)
     a = ap.parse_args()
-    D = np.vstack([one(a.rho, derive_seed(42000, "B4cal", s)) for s in range(a.seeds)])
+    D = np.vstack([one(a.rho, derive_seed(42000, "B4cal", s)) for s in range(a.seed0, a.seed0 + a.seeds)])
     edges = np.arange(1.0, 4.21, 0.25)
     tc, fm = [], []
     for lo, hi in zip(edges[:-1], edges[1:]):

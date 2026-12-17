@@ -175,8 +175,10 @@ def main():
         print(f"kQ {k}: r_L {v['r_L'][0]:.4f} +- {v['r_L'][1]:.4f}  rel(0.01) {v['rel'][0]:.4f} +- {v['rel'][1]:.4f}  "
               f"[box_g {v['ref'][0]:.4f}]  n {v['n'][0]:.3f} +- {v['n'][1]:.3f}  clocks {v['clocks'][0]:.4f} +- "
               f"{v['clocks'][1]:.4f} [box_g {v['ref'][1]:.4f}]  (n {v['r_L'][2]})  prof {v['prof']}")
-        print(f"   box_g rel to 0.01: {v['ref_rel']:.4f}  eta {(v['rel'][0] - 1) / (v['ref_rel'] - 1):.3f} +- "
-              f"{v['rel'][1] / (v['ref_rel'] - 1):.3f}  r_L(.01)/k_exp {v['r_L'][0] / v['k_exp'][0]:.4f}")
+        if k != 0.01:
+            print(f"   box_g rel to 0.01: {v['ref_rel']:.4f}  eta {(v['rel'][0] - 1) / (v['ref_rel'] - 1):.3f} +- "
+                  f"{v['rel'][1] / (v['ref_rel'] - 1):.3f}")
+        print(f"   r_L/k_exp {v['r_L'][0] / v['k_exp'][0]:.4f}")
         print(f"   k_exp {v['k_exp'][0]:.4f}  n_cont {v['n_cont'][0]:.4f}  dens-1 {v['dens'][0] - 1:+.4f} +- "
               f"{v['dens'][1]:.4f}  max over {v['over']}  sd {v['sd']}")
 
