@@ -1900,3 +1900,19 @@ myslel, nechtěl jsem zpětně přepisovat výsledek."
 - The verdict of F5.2e stays UNDECIDED as recorded; nothing in the card or the result is changed.
 - The decisive answer for B4 comes from the follow-up test (B4b, F5.2f), to be designed, checked against development
   and frozen before its run.
+
+## 82. B4b frozen as draft 0 with test F5.2f (17 Dec, 11:28)
+
+**What led here.** Decision 81 asked for the answer to B4 from a follow-up test. Development after F5.2e found the two
+instrument properties that B4a's references lacked (the source's shot noise; the C0 kernel's interior response) and a
+clock reference on the order's own geometry (sprinkled fields, diag/b4_sprinkref.py). Card docs/B4b_card_draft.md and
+test phases/F5_gravity/F5_02f_growth_localised_3p1_b.py were written; the tolerances come from the test's own
+`evaluate` on 48 development orders (all conditions hold there) and were committed before the smoke run (`--quick
+--seed 7`, no decisive sprinkling seen). Disclosed in the card: 8 non-decisive sprinklings of base 7 give the active mass
+at κQ 0.5 2.4 SE above development (tolerances not changed). Claude proposed the sentence "Zmraz kartu B4b
+(docs/B4b_card_draft.md) jako draft 0 s testem F5.2f (phases/F5_gravity/F5_02f_growth_localised_3p1_b.py)."
+
+**The author (11:28):** "„Zmraz kartu B4b (docs/B4b_card_draft.md) jako draft 0 s testem F5.2f"
+- Card docs/B4b_card_draft.md draft 0 frozen; the sha256 of the test and of the six diag files it imports are in the card.
+- One boundary per condition: PASSED if all hold, FAILED if any does not, INSTRUMENT_FAILED before both.
+- Run: `python run.py F5.2f --workers 10` on the author's PC (64 sprinklings, seed 0 decides).

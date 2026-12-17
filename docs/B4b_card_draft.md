@@ -1,6 +1,6 @@
 # Card B4b (draft 0, 17 Dec 2026): the localised load in a growing 3+1 order, decisive (active mass, exterior, clocks)
 
-**Status: draft 0, NOT frozen.** Follow-up of B4a by decision 81: F5.2e (card docs/B4_card_draft.md, decision 80) ended
+**Status: draft 0, FROZEN 17 Dec 2026 (decision 82).** Follow-up of B4a by decision 81: F5.2e (card docs/B4_card_draft.md, decision 80) ended
 UNDECIDED and the author asked for the answer from a further test, not by rewriting that verdict. Test F5.2f
 (phases/F5_gravity/F5_02f_growth_localised_3p1_b.py). Same model, geometry and loads as B4a, new sprinklings, references
 fixed in advance, one boundary per condition. Numbers in section 5 decide nothing.
@@ -128,3 +128,15 @@ come from its own evaluation code). It imports diag/b4_growth.py, b4_a0.py, b4_c
 decision 80) and diag/b4b_metrics.py, b4_sprinkref.py (new); their sha256 is recorded at the freeze. Seeds derived from
 "F5.2f", "F5.2f-A0", "F5.2f-sref"; seed 0 decides. Smoke runs use `--quick --seed 7`, never seed 0, so that no decisive
 sprinkling is seen before the run. Cost about 19 core-hours (about 2.2 h with 10 workers).
+
+sha256 at the freeze (17 Dec, LF):
+
+| file | sha256 |
+|---|---|
+| phases/F5_gravity/F5_02f_growth_localised_3p1_b.py | 00d7f9caa24b8c1b2615e4a4c49347f6f818c8bfcb742e62ca092a8e6d237278 |
+| diag/b4_growth.py | 60a298ff5f230aedaa921226eb82c3a63fc8a77fd15d1482a12db90cc1f9d560 |
+| diag/b4_a0.py | 4e59d377a08f1daf969d2025b660b7ca7f92c67b7541520fc2ecfe8b09961eb1 |
+| diag/b4_continuum.py | 950e34358447bdc97c727e41a140710da95a995ed0e9c025a71edca604b5e1e5 |
+| diag/b4_dev.py | b805e87b4047451f45f629707014f3d575f356e56195e105ea8f4d1854091ddf |
+| diag/b4b_metrics.py | 71863a25262c05f980d1e74984c7d23c83d9b55acae0a88bb3e7014bd771ccd1 |
+| diag/b4_sprinkref.py | b78b08f3db762930b948f8ad6c32346f3eab73d134d84f06fc61795069164593 |
