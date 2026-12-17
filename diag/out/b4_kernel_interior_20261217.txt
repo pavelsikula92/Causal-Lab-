@@ -1,0 +1,15 @@
+ctd -0.13546519843140858 c 0.01186270905695295 tc 1.5384759046151093
+r 0.00: L_disc/kQ -0.2638  L_cont/kQ -0.1741  diff -0.0897  ratio 1.515  (ctd term -0.1415)
+r 0.25: L_disc/kQ -0.2417  L_cont/kQ -0.1636  diff -0.0781  ratio 1.477  (ctd term -0.1244)
+r 0.50: L_disc/kQ -0.1840  L_cont/kQ -0.1367  diff -0.0473  ratio 1.346  (ctd term -0.0796)
+r 0.75: L_disc/kQ -0.1151  L_cont/kQ -0.1048  diff -0.0103  ratio 1.099  (ctd term -0.0271)
+r 1.00: L_disc/kQ -0.0729  L_cont/kQ -0.0796  diff +0.0067  ratio 0.916  (ctd term -0.0000)
+r 1.50: L_disc/kQ -0.0518  L_cont/kQ -0.0531  diff +0.0013  ratio 0.976  (ctd term -0.0000)
+r 2.00: L_disc/kQ -0.0394  L_cont/kQ -0.0398  diff +0.0003  ratio 0.991  (ctd term -0.0000)
+r 3.00: L_disc/kQ -0.0265  L_cont/kQ -0.0265  diff +0.0000  ratio 0.998  (ctd term -0.0000)
+0 0.5 mean diff -0.06099053480884046
+3 3.5 mean diff 3.3116167578864704e-05
+
+realised L - box_g at r<0.5, t 3.5-7, 16 dev sprinklings: kQ 0.25 -0.0163 (= -0.065 kQ), kQ 0.5 -0.033 (= -0.066 kQ); far window |.| < 0.001
+interior diff (r<0.5 mean) vs rho: 15 -0.095, 30 -0.061, 60 -0.039, 120 -0.024, 240 -0.015 (x kQ)
+clock reference box_g vs box_g + kernel (p 1.110): kQ 0.25 0.9617 -> 0.9451; kQ 0.5 0.9175 -> 0.8862; dev 0.956 +- 0.008, 0.894 +- 0.009: dev/corr - 1 = +0.012, +0.009
