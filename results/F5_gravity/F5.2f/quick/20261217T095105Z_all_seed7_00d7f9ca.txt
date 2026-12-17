@@ -1,0 +1,13 @@
+F5.2f (B4b, decisive follow-up of F5.2e): rho 30, R 5.5, T 7, 2 sprinklings x kappa Q [0.0, 0.01, 0.25, 0.5]; base seed 7; mean +- SE
+  A0: k 0: earlier 294020 of 326689 unchanged True (later realisations changed 16375)
+  overflow (L < Lmin -0.4): 0; lowest realised L -0.1753
+  continuum: box_g linear solver 1.3e-08; static mass grid 101/201 6.2e-09; static approximation kappa Q 0.25: box_g 1.0720 against static 1.0723 (2.8e-04); kappa Q 0.5: box_g 1.1629 against static 1.1644 (1.3e-03)
+  sprinkled clock references (box_g + kernel interior): kappa Q 0.25 +0.9782 +- 0.0117; kappa Q 0.5 +0.9332 +- 0.0344 (4 sprinklings)
+  kappa Q 0.01: A - 1 +0.0102 +- 0.0080; dn +0.0830 +- 0.0666; density - 1 +0.0028 +- 0.0006; M1 -0.0333 +- 0.0364
+  kappa Q 0.25: A - 1 +0.0149 +- 0.0032; dn +0.0531 +- 0.0532; density - 1 +0.0029 +- 0.0006
+     active mass +1.1245 +- 0.0038 against m_pred 1.0940 (continuum alone 1.0723): m/m_pred - 1 +0.0279 +- 0.0035; clocks +0.9846 +- 0.0000 against 0.9782: ratio - 1 +0.0065 +- 0.0000
+  kappa Q 0.5: A - 1 -0.0258 +- 0.0194; dn +0.0282 +- 0.0520; density - 1 +0.0028 +- 0.0005
+     active mass +1.2769 +- 0.0134 against m_pred 1.2123 (continuum alone 1.1644): m/m_pred - 1 +0.0533 +- 0.0110; clocks +0.9532 +- 0.0033 against 0.9332: ratio - 1 +0.0215 +- 0.0035
+instrument: A0 earlier events unchanged: OK; no overflow: OK; box_g linear solver: OK; static mass grid: OK; static approximation kappa Q 0.25: OK; static approximation kappa Q 0.5: OK; sprinkled clock reference SE kappa Q 0.25: FAILS; sprinkled clock reference SE kappa Q 0.5: FAILS; realised events match the regenerated sprinkling: OK; density kappa Q 0.01: FAILS; density kappa Q 0.25: FAILS; density kappa Q 0.5: FAILS
+conditions: A - 1 kappa Q 0.01: holds; dn kappa Q 0.01: holds; M1 linear amplitude: holds; A - 1 kappa Q 0.25: holds; dn kappa Q 0.25: holds; active mass kappa Q 0.25: DOES NOT HOLD; clocks kappa Q 0.25: holds; A - 1 kappa Q 0.5: DOES NOT HOLD; dn kappa Q 0.5: holds; active mass kappa Q 0.5: DOES NOT HOLD; clocks kappa Q 0.5: holds
+cost: 230 s per growth (1346s)

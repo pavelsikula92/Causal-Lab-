@@ -100,6 +100,17 @@ Reported, not judged: dn at κQ 0.5 is −0.043 ± 0.019 (2.3 SE): the exterior 
 slowly than the harmonic field under the largest load (a U-shaped L/L_cond, ±5 % over the band). B4b's tolerance does
 not resolve it; a dedicated test would need more sprinklings or a larger load.
 
+Smoke run (17 Dec, `--quick --seed 7`, after the tolerances were committed; 2 sprinklings, decides nothing): every
+part runs end to end (A0 exact on the full geometry, 294 020 earlier candidates unchanged; static and continuum checks
+as above); INSTRUMENT_FAILED only by the SE of 2 sprinklings (density, sprinkled references from 4 sprinklings). No
+decisive sprinkling (seed 0) has been seen.
+
+Check after the smoke run (decides nothing, tolerances not changed): the active mass at κQ 0.5 on 8 sprinklings of
+base 7 is 1.237 ± 0.013 (sd 0.036), above the 48 development orders (1.204 ± 0.005) by 2.4 SE; the three groups of
+development orders (16 'B4dev' 1.199, 32 F5.2e 1.206, 8 base 7 1.237) scatter with χ² 6.2 on 2 degrees of freedom
+(p 0.045). On all 56 the mean is 1.209 against m_pred 1.212. If the decisive mean falls as high as base 7, the
+active-mass condition at κQ 0.5 fails (m/m_pred − 1 +0.025 against 0.02).
+
 ## 6. What the outcome says
 
 **PASSED:** the grown order around an inserted localised load carries the 1/r amplitude, an exterior that follows its
