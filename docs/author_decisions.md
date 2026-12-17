@@ -1885,3 +1885,18 @@ phases/F5_gravity/F5_02e_growth_localised_3p1.py were written and smoke-tested o
   −0.048 ± 0.007; η 1.49 ± 0.17 and 1.12 ± 0.08); the tolerances, committed before that run, were not changed. The
   clock condition at κQ 0.5 may end UNDECIDED or FAILED; that is a physics question, not a reason to change the card.
 - Run: `python run.py F5.2e --workers 10` on the author's PC (32 sprinklings, seed 0 decides).
+
+## 81. F5.2e stays UNDECIDED; the answer comes from a follow-up test (17 Dec, 09:53-09:54)
+
+**What led here.** F5.2e (B4a, decision 80) ran on the author's PC: UNDECIDED. The instruments, M1, the clocks, η at
+κQ 0.5 and the shape at κQ 0.01 passed; η at κQ 0.25 (1.22 ± 0.07) and the shape n at κQ 0.25 and 0.5 (0.889 against
+0.972, 0.865 against 0.963) were neither passed nor failed. Claude said the verdict cannot be changed after the data
+and proposed a follow-up card B4b (test F5.2f: ρ 60, 64 sprinklings, references with the kernel's linear response,
+one boundary between PASSED and FAILED, all fixed before its run).
+
+**The author (09:53):** "No bud radši failed nebo pased undecided mi nepříjde vhodný. Al ten rozdíl je opravdu
+drobný.." **(09:54):** "dobře tak to necháme takhle a verdikt pro test zjistíme z dalšího testu - tak jsem to i
+myslel, nechtěl jsem zpětně přepisovat výsledek."
+- The verdict of F5.2e stays UNDECIDED as recorded; nothing in the card or the result is changed.
+- The decisive answer for B4 comes from the follow-up test (B4b, F5.2f), to be designed, checked against development
+  and frozen before its run.

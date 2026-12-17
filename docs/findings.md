@@ -2791,7 +2791,8 @@ The largest gap: no matter-like structure has yet arisen from the dynamics by it
     and η use box_g without it. It predicts a clock offset −0.033 at κQ 0.5 and η ≈ 1.30 at both loads (q-weighted
     interior ratio); the decisive run has −0.013 ± 0.008 and η 1.22 / 1.06, so it explains the sign and part of the
     size, not all of it. Claude's earlier expectation that the clock condition at κQ 0.5 would not pass was wrong.
-  - **Verdict by the frozen criteria:** UNDECIDED. The author's reading is pending.
+  - **Verdict by the frozen criteria:** UNDECIDED. The author (17 Dec, decision 81): the verdict stays as recorded;
+    the answer comes from a follow-up test (B4b, F5.2f).
 
 - **C0 development rows after decision 25 (3+1, counterterm kernels; 14 Nov 2026; decide nothing; card C0 NOT frozen):
   the linear modes k = 0–3 follow the continuum expectation of the kernel predicted before the run; the nonlinear
