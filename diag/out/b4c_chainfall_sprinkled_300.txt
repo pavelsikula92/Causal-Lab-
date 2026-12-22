@@ -1,0 +1,5 @@
+B4c development (22 Dec; decides nothing): chain-fall readout on 300 sprinklings of box_g (kappa Q 0.5) and flat; GEO r [1.25,1.75), t_p [2.5,3), Dt [3.5,4), wide 0.3, 600 probes
+flat: per-sprinkling g_hat -0.00015 +- 0.00105 (n 300, sd 0.0182); pairs 108415
+field: per-sprinkling g_hat +0.01820 +- 0.00090 (n 300, sd 0.0156); pairs 120317
+paired field - flat: +0.01835 +- 0.00076 (n 300)
+prediction: mean dL/dr at the pair midpoints 0.02077 (r mean 1.528, t 4.62)

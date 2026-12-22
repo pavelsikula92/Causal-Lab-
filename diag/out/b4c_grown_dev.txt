@@ -1,0 +1,9 @@
+B4c development (22 Dec; decides nothing): chain-fall on cached grown B4 orders (kappa Q 0.5 vs 0, same candidates), GEO as b4c_chainfall_batch
+dev (16 orders): g_hat field +0.02051 +- 0.00386; flat +0.00233 +- 0.00502; paired +0.01818 +- 0.00286
+  own gradient dL/dr (r 1-2, t 3-7) 0.02061 +- 0.00047; Newton k m/(4 pi r^2) k(r) at r 1.525: 0.02005 (m 1.1994)
+f52e (32 orders): g_hat field +0.02054 +- 0.00327; flat +0.00401 +- 0.00351; paired +0.01653 +- 0.00238
+  own gradient dL/dr (r 1-2, t 3-7) 0.02078 +- 0.00024; Newton k m/(4 pi r^2) k(r) at r 1.528: 0.02008 (m 1.2061)
+  own gradient dL/dr (r 1-2, t 3-7) 0.02061 +- 0.00047; Newton k m/(4 pi r^2) k(r) at r 1.525: 0.02005 (m 1.1994)
+f52e (32 orders): g_hat field +0.02054 +- 0.00327; flat +0.00401 +- 0.00351; paired +0.01653 +- 0.00238
+  own gradient dL/dr (r 1-2, t 3-7) 0.02078 +- 0.00024; Newton k m/(4 pi r^2) k(r) at r 1.528: 0.02008 (m 1.2061)
+[exited with code 0]
