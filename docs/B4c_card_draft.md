@@ -1,6 +1,6 @@
 # Card B4c (draft 0, 22 Dec 2026): a free test body falls toward a localised load in a growing 3+1 order
 
-**Status: draft 0, NOT frozen.** Test F5.2g (phases/F5_gravity/F5_02g_chain_fall_3p1.py). Roadmap step 2 (decision 64):
+**Status: draft 0, FROZEN 22 Dec 2026 (decision 83).** Test F5.2g (phases/F5_gravity/F5_02g_chain_fall_3p1.py). Roadmap step 2 (decision 64):
 the passive side in the same order whose active side F5.2f (B4b, decision 82) established. Numbers in section 5 decide
 nothing. F5.4 (the Newtonian limit from structures, without an inserted source) stays reserved for the version in which
 the source is a structure (F5.5).
@@ -103,3 +103,15 @@ b4b_metrics.py (unchanged since decisions 80 and 82), diag/b4c_chainfall.py (new
 interior response dg); their sha256 is recorded at the freeze. Seeds "F5.2g", "F5.2g-ref"; seed 0 decides. The smoke
 run used `--quick --seed 7`; no decisive sprinkling is seen before the run. Cost about 50 core-hours (about 5–6 h with
 10 workers, overnight).
+
+sha256 at the freeze (22 Dec, LF):
+
+| file | sha256 |
+|---|---|
+| phases/F5_gravity/F5_02g_chain_fall_3p1.py | bda092cfe6254cd857b0f89324bdfd46d1684498b1bed42a173d8c3f3ae6802e |
+| diag/b4c_chainfall.py | 1693b4acd239dfe4c52004733d6b2f0518b62725c8c34b78c020256e4cf84954 |
+| diag/b4_growth.py | 60a298ff5f230aedaa921226eb82c3a63fc8a77fd15d1482a12db90cc1f9d560 |
+| diag/b4_continuum.py | 950e34358447bdc97c727e41a140710da95a995ed0e9c025a71edca604b5e1e5 |
+| diag/b4_dev.py | b805e87b4047451f45f629707014f3d575f356e56195e105ea8f4d1854091ddf |
+| diag/b4b_metrics.py | 71863a25262c05f980d1e74984c7d23c83d9b55acae0a88bb3e7014bd771ccd1 |
+| phases/F5_gravity/F5_02f_growth_localised_3p1_b.py | 00d7f9caa24b8c1b2615e4a4c49347f6f818c8bfcb742e62ca092a8e6d237278 |

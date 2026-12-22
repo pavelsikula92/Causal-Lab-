@@ -1,0 +1,23 @@
+F5.2g A free test body (the longest chain) falls toward a localised load in a growing 3+1 order (B4c)
+  QUICK (decides nothing); seed 7; workers 2; level mechanism
+  params {'rho': 30.0, 'kappa': 0.5, 'n_dec': 2, 'n_ref': 4, 'growth': {'R': 5.5, 'T': 7.0, 'probe_t': [3.5, 4.0], 'dt_tgt': [2.5, 3.0], 'far': [3.0, 3.5]}, 'fall': {'r_band': [1.25, 1.75], 't_band': [2.5, 3.0], 'dt_band': [3.5, 4.0], 'wide': 0.3, 'n_probe': 600}, 'tol_dens': 0.003, 'tol_ref_se': 0.0006, 'n_se_null': 3.0, 'tol_fall': 0.2}
+  parallel: 6 tasks on 2 processes
+[F5.2g] 1/6: ref k 0 (25s)
+[F5.2g] 2/6: ref k 1 (29s)
+[F5.2g] 3/6: ref k 2 (53s)
+[F5.2g] 4/6: ref k 3 (59s)
+[F5.2g] 5/6: pair k 1 (771s)
+[F5.2g] 6/6: pair k 0 (805s)
+F5.2g (B4c): rho 30, R 5.5, T 7, kappa Q 0.5, 2 grown sprinklings, 4 reference sprinklings; base seed 7; mean +- SE
+  overflow 0; lowest realised L -0.1798; density - 1 -0.0001 +- 0.00065 (0), -0.0004 +- 0.00096 (0.5)
+  grown: g_hat +0.01047 +- 0.00214 (0.5), -0.00601 +- 0.01434 (0); G +0.01649 +- 0.01219; pairs per order 390
+  reference (box_g + kernel interior): g_hat +0.01817 +- 0.00757, flat +0.00585 +- 0.00683; G_ref +0.01232 +- 0.00662
+  G / G_ref - 1 = +0.3380 +- 1.2231 (tol 0.2)
+  reported: continuum dL/dr of the reference at r 1.544, t 4.62: 0.01801 (G_ref / it 0.684: the readout's discreteness bias); the grown order's own dL/dr (r 1-2, t 3-7) +0.02079 +- 0.00055; Newton kappa m/(4 pi r^2) k(r) with its realised active mass 1.2153: 0.01985
+instrument: no overflow: OK; density kappa Q 0: OK; density kappa Q 0.5: FAILS; grown flat arm carries no fall: OK; reference flat arm carries no fall: OK; reference SE: FAILS; realised events match the regenerated sprinkling: OK
+conditions: fall as the geometry: DOES NOT HOLD
+cost: 352 s per growth (819s)
+
+RESULT F5.2g: INSTRUMENT_FAILED  (quick run)
+saved: results/F5_gravity/F5.2g/quick/20261222T203645Z_all_seed7_bda092cf.json  (819 s)
+

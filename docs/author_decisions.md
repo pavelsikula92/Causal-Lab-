@@ -1916,3 +1916,19 @@ at κQ 0.5 2.4 SE above development (tolerances not changed). Claude proposed th
 - Card docs/B4b_card_draft.md draft 0 frozen; the sha256 of the test and of the six diag files it imports are in the card.
 - One boundary per condition: PASSED if all hold, FAILED if any does not, INSTRUMENT_FAILED before both.
 - Run: `python run.py F5.2f --workers 10` on the author's PC (64 sprinklings, seed 0 decides).
+
+## 83. B4c frozen as draft 0 with test F5.2g (22 Dec, 22:05)
+
+**What led here.** The author (22 Dec, 17:25): "Musíme to dotáhnout jsme velmi blízko". Step 2 of decision 64 needed
+the passive side in the order grown around the source of F5.2f. Walls are not the Newtonian test body in 3+1 (passive
+weight E − 2σ); the free body is the longest chain. Card docs/B4c_card_draft.md and test
+phases/F5_gravity/F5_02g_chain_fall_3p1.py were written; the tolerance (0.20) comes from the test's own task/evaluate on
+56 development orders (G/G_ref − 1 = −0.035 ± 0.100) and was committed before the smoke run (`--quick --seed 7`; no
+decisive sprinkling seen). Claude proposed the sentence "Zmraz kartu B4c (docs/B4c_card_draft.md) jako draft 0 s testem
+F5.2g (phases/F5_gravity/F5_02g_chain_fall_3p1.py)."
+
+**The author (22:05):** "zmraž to a test u sebe pak pustím"
+- Card docs/B4c_card_draft.md draft 0 frozen; the sha256 of the test and of the files it imports are in the card.
+- One boundary: PASSED if |G/G_ref − 1| ≤ 0.20, FAILED otherwise, INSTRUMENT_FAILED before both.
+- Run: `python run.py F5.2g --workers 10` on the author's PC (256 sprinklings, 1000 references, seed 0 decides).
+- F5.4 (the Newtonian limit from structures) stays reserved for the version with a structure as the source (F5.5).

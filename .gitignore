@@ -11,3 +11,4 @@ diag/out/f68f_layer_cache/
 diag/out/f68f_layer_cache_bad_p/
 diag/out/*.log
 results/*/*/cache/
+diag/out/dev/*.pkl
