@@ -1,0 +1,9 @@
+F5.2g (B4c): rho 30, R 5.5, T 7, kappa Q 0.5, 2 grown sprinklings, 4 reference sprinklings; base seed 7; mean +- SE
+  overflow 0; lowest realised L -0.1798; density - 1 -0.0001 +- 0.00065 (0), -0.0004 +- 0.00096 (0.5)
+  grown: g_hat +0.01047 +- 0.00214 (0.5), -0.00601 +- 0.01434 (0); G +0.01649 +- 0.01219; pairs per order 390
+  reference (box_g + kernel interior): g_hat +0.01817 +- 0.00757, flat +0.00585 +- 0.00683; G_ref +0.01232 +- 0.00662
+  G / G_ref - 1 = +0.3380 +- 1.2231 (tol 0.2)
+  reported: continuum dL/dr of the reference at r 1.544, t 4.62: 0.01801 (G_ref / it 0.684: the readout's discreteness bias); the grown order's own dL/dr (r 1-2, t 3-7) +0.02079 +- 0.00055; Newton kappa m/(4 pi r^2) k(r) with its realised active mass 1.2153: 0.01985
+instrument: no overflow: OK; density kappa Q 0: OK; density kappa Q 0.5: FAILS; grown flat arm carries no fall: OK; reference flat arm carries no fall: OK; reference SE: FAILS; realised events match the regenerated sprinkling: OK
+conditions: fall as the geometry: DOES NOT HOLD
+cost: 352 s per growth (819s)
