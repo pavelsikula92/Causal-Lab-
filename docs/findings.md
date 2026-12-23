@@ -1314,7 +1314,7 @@ The largest gap: no matter-like structure has yet arisen from the dynamics by it
     the mean field of the grown orders themselves (binned realised L over 56 development orders) has dL/dr 0.0202 at
     r 1.528, equal to Newton with the realised active mass and 10 % steeper than the F5.2g reference field (0.0184): the
     linear kernel term κ dg lowers the exterior gradient (k(r) rises outward) but omits the larger active mass that
-    the deeper interior produces, and the two nearly cancel in the grown order (its mean field is box_g's to 1 %). On
+    the deeper interior produces, and the two nearly cancel in the grown order (its mean field is box_g's to about 1.5 %). On
     sprinklings of that mean field the readout gives G = 0.0188 ± 0.0011 (0.93 of 0.0202, the readout's bias), and the
     same with the grown scatter of L added per event (0.0187 ± 0.0011): the fluctuations do not matter. Against this
     reference the decisive grown fall is 1.085 ± 0.075. So the 19 % of F5.2g is mostly the reference field, not the
