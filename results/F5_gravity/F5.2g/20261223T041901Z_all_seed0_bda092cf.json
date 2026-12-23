@@ -1,0 +1,119 @@
+{
+ "id": "F5.2g",
+ "part": null,
+ "seed": 0,
+ "quick": false,
+ "status": "PASSED",
+ "test_file": "phases\\F5_gravity\\F5_02g_chain_fall_3p1.py",
+ "test_sha256": "bda092cfe6254cd857b0f89324bdfd46d1684498b1bed42a173d8c3f3ae6802e",
+ "core_sha256": "6eac15c4cdf18132ba1c7aa4bd7b13110f1fae807e768aa63339cc74bf53363d",
+ "files_changed_during_run": false,
+ "versions": {
+  "python": "3.13.6",
+  "numpy": "2.2.6",
+  "scipy": "1.16.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "laboratory": "1.0.0"
+ },
+ "time_utc": "20261223T041901Z",
+ "duration_s": 21678.9,
+ "params": {
+  "rho": 30.0,
+  "kappa": 0.5,
+  "n_dec": 256,
+  "n_ref": 1000,
+  "growth": {
+   "R": 5.5,
+   "T": 7.0,
+   "probe_t": [
+    3.5,
+    4.0
+   ],
+   "dt_tgt": [
+    2.5,
+    3.0
+   ],
+   "far": [
+    3.0,
+    3.5
+   ]
+  },
+  "fall": {
+   "r_band": [
+    1.25,
+    1.75
+   ],
+   "t_band": [
+    2.5,
+    3.0
+   ],
+   "dt_band": [
+    3.5,
+    4.0
+   ],
+   "wide": 0.3,
+   "n_probe": 600
+  },
+  "tol_dens": 0.003,
+  "tol_ref_se": 0.0006,
+  "n_se_null": 3.0,
+  "tol_fall": 0.2
+ },
+ "lines": [
+  "F5.2g (B4c): rho 30, R 5.5, T 7, kappa Q 0.5, 256 grown sprinklings, 1000 reference sprinklings; base seed 0; mean +- SE",
+  "  overflow 0; lowest realised L -0.2101; density - 1 +0.0001 +- 0.00012 (0), +0.0001 +- 0.00012 (0.5)",
+  "  grown: g_hat +0.01786 +- 0.00113 (0.5), -0.00251 +- 0.00117 (0); G +0.02037 +- 0.00076; pairs per order 399",
+  "  reference (box_g + kernel interior): g_hat +0.01795 +- 0.00052, flat +0.00082 +- 0.00059; G_ref +0.01713 +- 0.00040",
+  "  G / G_ref - 1 = +0.1891 +- 0.0525 (tol 0.2)",
+  "  reported: continuum dL/dr of the reference at r 1.528, t 4.62: 0.01835 (G_ref / it 0.933: the readout's discreteness bias); the grown order's own dL/dr (r 1-2, t 3-7) +0.02114 +- 0.00009; Newton kappa m/(4 pi r^2) k(r) with its realised active mass 1.2134: 0.02021",
+  "instrument: no overflow: OK; density kappa Q 0: OK; density kappa Q 0.5: OK; grown flat arm carries no fall: OK; reference flat arm carries no fall: OK; reference SE: OK; realised events match the regenerated sprinkling: OK",
+  "conditions: fall as the geometry: holds",
+  "cost: 364 s per growth (21679s)"
+ ],
+ "data": {
+  "instrument": {
+   "no overflow": true,
+   "density kappa Q 0": true,
+   "density kappa Q 0.5": true,
+   "grown flat arm carries no fall": true,
+   "reference flat arm carries no fall": true,
+   "reference SE": true,
+   "realised events match the regenerated sprinkling": true
+  },
+  "conditions": {
+   "fall as the geometry": true
+  },
+  "summary": {
+   "G": [
+    0.02036867420018932,
+    0.0007592437608627482
+   ],
+   "G_ref": [
+    0.017129979793753,
+    0.0004043941596765186
+   ],
+   "ratio-1": [
+    0.18906586262392522,
+    0.05246381528877142
+   ],
+   "g_flat": [
+    -0.0025131733246082743,
+    0.001167862793952936
+   ],
+   "g_ref_flat": [
+    0.0008157515449400824,
+    0.0005851045818799583
+   ],
+   "grad": [
+    0.02113611119383008,
+    9.489122498293878e-05
+   ],
+   "mass": [
+    1.2134280320737572,
+    0.0021659876358226695
+   ],
+   "dLdr_cont": 0.018351897805958528,
+   "newton": 0.02020833563808674
+  }
+ }
+}

@@ -1290,6 +1290,27 @@ The largest gap: no matter-like structure has yet arisen from the dynamics by it
     resolution property of the C0 instrument (it falls with density as about ρ^−0.65), not a departure of the theory.
     F5.2e stays UNDECIDED as recorded (decision 81).
 
+- **F5.2g (B4c): in the 3+1 order grown around a localised load, a free body (the longest chain) falls toward the
+  source: PASSED, at the edge of its tolerance** (mechanism, 3+1; card docs/B4c_card_draft.md draft 0, frozen 22 Dec by
+  decision 83; test phases/F5_gravity/F5_02g_chain_fall_3p1.py, sha256 bda092cf; run by the author 22-23 Dec,
+  10 workers, 21 679 s; results/F5_gravity/F5.2g/20261223T041901Z_all_seed0_bda092cf; ρ 30, κQ 0 and 0.5, 256 grown
+  sprinklings, 1000 reference sprinklings).
+  - **Instruments, all OK:** no overflow (lowest L −0.210); density − 1 +0.0001 ± 0.0001 at both loads; positions match;
+    flat arms carry no fall (grown −0.0025 ± 0.0012, reference +0.0008 ± 0.0006, both within 3 SE); reference SE 0.0004.
+  - **The fall:** G = g_hat(0.5) − g_hat(0) = 0.0204 ± 0.0008 (26 SE from zero), against the same readout on the
+    theory's geometry G_ref = 0.0171 ± 0.0004: G/G_ref − 1 = +0.189 ± 0.053 (tol 0.20). Development (56 orders) had
+    −0.035 ± 0.100.
+  - **Reported, not judged:** Newton with the realised active mass at r 1.528, κm/(4πr²)·k(r) = 0.0202: G/it 1.008; the
+    continuum dL/dr of the reference field 0.0184 (G_ref/it 0.933, the readout's discreteness bias on the sprinkled
+    geometry); the grown order's own dL/dr fitted over r 1–2 0.0211 (a fit over the band, not the local gradient).
+  - **What it says:** a free body in the order that the source grew around itself falls toward the source; the
+    attraction is there with the right sign and order of size, and with F5.2f it closes in one 3+1 order the chain
+    source → order → free fall for an inserted source. The size is not settled at 20 %: the grown fall is 3.6 SE stronger
+    than the sprinkled reference, and agrees instead with Newton's 1/r² from the realised mass without the readout's
+    bias. Two known gaps in the reference can contribute: it carries the kernel's interior response linearly and so
+    lacks the second-order rise of the active mass outside the ball (about 4 % in g, card section 5), and the sprinkled
+    reference has no fluctuations of L while the grown order has them. Which one closes the rest is open.
+
 ## Does not hold
 
 - **F6.8f: the optical static response of the expected BD action at finite amplitude does not bend towards saturation;
