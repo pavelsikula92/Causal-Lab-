@@ -700,8 +700,11 @@ Every judged metric holds. The mixed part did not pass its instrument: the null 
 $T=320\,\ell_k$, exceeds its tolerance. That null is rounding noise of the instrument, not an age term: a relative
 change of $T$ by $10^{-13}$ moves it by its own size, it changes sign from age to age and grows steeply for both
 kernels, and with $C^{(5)}$, whose coefficients are larger, it is larger. The verdict by the frozen criterion is
-therefore \verdict{instrument failed}, with every judged metric holding (F6.13); the mixed sector at large ages needs
-an instrument beyond double precision.
+therefore \verdict{instrument failed}, with every judged metric holding (F6.13). The mixed sector was then redone in
+long double, with its own frozen card: the null at $T=320$ falls to $1.9\times10^{-5}$ in $K$ units and is no longer
+rounding noise, and the fit gives $2K_{0,ab}=1.00024$, $8K_{0,ab}=4.0010$, with conformal and mixed rows agreeing to
+$2.5\times10^{-5}$ for $k\ell_k\le0.1$ (F6.13b, \verdict{passed}). With $C^{(5)}$ all four sectors carry the
+Einstein--Hilbert limit.
 
 \paragraph{What changes.} With $C^{(5)}$ the conformal age term is not linear in $T$ at order $k^3$ but the next
 survivor, carried by $G(\tfrac52)$:
