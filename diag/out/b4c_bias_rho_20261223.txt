@@ -1,0 +1,7 @@
+B4c development (23 Dec; decides nothing): the chain-fall readout's discreteness bias against density, on sprinklings of box_g (kappa Q 0.5) paired with flat; bias = G / box_g dL/dr at the mean pair radius (diag/b4c_bias_rho.py, chunked; rho 60 with 300 probes per order)
+rho 60: G +0.01727 +- 0.00233 (n 16); box_g dL/dr at r 1.527: 0.02011; bias 0.859 +- 0.116
+rho 60: G +0.01841 +- 0.00165 (n 32); box_g dL/dr at r 1.527: 0.02010; bias 0.916 +- 0.082
+rho 60: G +0.01791 +- 0.00137 (n 48); box_g dL/dr at r 1.527: 0.02009; bias 0.891 +- 0.068
+rho 60: G +0.01917 +- 0.00138 (n 64); box_g dL/dr at r 1.528: 0.02007; bias 0.955 +- 0.069
+rho 30 (diag/out/b4c_chainfall_sprinkled_300.txt, 300 sprinklings): G 0.01835 +- 0.00076; with box_g dL/dr 0.0201 at r 1.528 the same definition gives 0.913 +- 0.038
+reading: 0.913 +- 0.038 (rho 30) and 0.955 +- 0.069 (rho 60): consistent with a bias that falls toward 1 with density, not resolved (the difference is 0.04 +- 0.08)
