@@ -1310,6 +1310,16 @@ The largest gap: no matter-like structure has yet arisen from the dynamics by it
     bias. Two known gaps in the reference can contribute: it carries the kernel's interior response linearly and so
     lacks the second-order rise of the active mass outside the ball (about 4 % in g, card section 5), and the sprinkled
     reference has no fluctuations of L while the grown order has them. Which one closes the rest is open.
+  - **Development after the run (decides nothing; diag/b4c_meanfield_ref.py, diag/out/b4c_meanfield_20261223.txt):**
+    the mean field of the grown orders themselves (binned realised L over 56 development orders) has dL/dr 0.0202 at
+    r 1.528, equal to Newton with the realised active mass and 10 % steeper than the F5.2g reference field (0.0184): the
+    linear kernel term κ dg lowers the exterior gradient (k(r) rises outward) but omits the larger active mass that
+    the deeper interior produces, and the two nearly cancel in the grown order (its mean field is box_g's to 1 %). On
+    sprinklings of that mean field the readout gives G = 0.0188 ± 0.0011 (0.93 of 0.0202, the readout's bias), and the
+    same with the grown scatter of L added per event (0.0187 ± 0.0011): the fluctuations do not matter. Against this
+    reference the decisive grown fall is 1.085 ± 0.075. So the 19 % of F5.2g is mostly the reference field, not the
+    fall: the free body of the grown order falls as Newton's 1/r² of its realised mass, within 8 ± 7 %, times the
+    readout's discreteness bias. Whether that bias (0.93 at ρ 30) vanishes with density is open.
 
 ## Does not hold
 

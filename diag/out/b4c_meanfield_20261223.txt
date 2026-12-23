@@ -1,0 +1,4 @@
+B4c development (23 Dec; decides nothing): the chain-fall readout of F5.2g on 150 sprinklings of the MEAN field of the grown orders (binned realised L over 56 development orders, kappa Q 0.5; diag/b4c_meanfield_ref.py), without and with per-event noise of the grown scatter
+noise: G +0.01873 +- 0.00110 (n 150); mean-field dL/dr at r 1.528, t 4.62: 0.02019; L sd there 0.0129
+mean: G +0.01881 +- 0.00112 (n 150); mean-field dL/dr at r 1.528, t 4.62: 0.02019; L sd there 0.0129
+F5.2g reference field (box_g + kappa dg) dL/dr at the same place: 0.01835; grown G: decisive 0.0204 +- 0.0008, development 0.0165 +- 0.0016
