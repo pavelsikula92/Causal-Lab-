@@ -95,7 +95,30 @@ def run(rho, T, seed, A=3.0, R0=3.0, X=None):
         err = float(np.sqrt(np.mean((phi[core] - phie[core]) ** 2)))
         proj = float(np.sum(phi[core] * phie[core]) / np.sum(phie[core] ** 2))
         rows.append((s0 + 0.25, float(phi[cen].mean()), float(phie[cen].mean()), err, proj, int(core.sum())))
-    return {"N": int(t.size), "sec": sec, "rows": rows, "lmax": int(lmax)}
+    # binned mean field and the within-bin noise of phi - phi_exact (s^2: the variance that softens mu sin phi)
+    tb = np.arange(0.0, T + 1e-9, 0.5)
+    rb = np.arange(0.0, 6.0 + 1e-9, 0.25)
+    nt, nr = tb.size - 1, rb.size - 1
+    mean = np.full((nt, nr), np.nan)
+    mean_ex = np.full((nt, nr), np.nan)
+    s2 = np.full(nt, np.nan)
+    it = np.digitize(t, tb) - 1
+    ir = np.digitize(r, rb) - 1
+    res = phi - phie
+    for i in range(nt):
+        vs, ws = [], []
+        for j in range(nr):
+            m = (it == i) & (ir == j)
+            if m.sum() >= 3:
+                mean[i, j] = phi[m].mean()
+                mean_ex[i, j] = phie[m].mean()
+                if rb[j] < 4.0:
+                    vs.append(res[m].var(ddof=1) * m.sum())
+                    ws.append(m.sum())
+        if ws:
+            s2[i] = sum(vs) / sum(ws)
+    return {"N": int(t.size), "sec": sec, "rows": rows, "lmax": int(lmax), "tb": tb, "rb": rb, "mean": mean,
+            "mean_ex": mean_ex, "s2": s2}
 
 
 def main():
