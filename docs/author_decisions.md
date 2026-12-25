@@ -1932,3 +1932,22 @@ F5.2g (phases/F5_gravity/F5_02g_chain_fall_3p1.py)."
 - One boundary: PASSED if |G/G_ref − 1| ≤ 0.20, FAILED otherwise, INSTRUMENT_FAILED before both.
 - Run: `python run.py F5.2g --workers 10` on the author's PC (256 sprinklings, 1000 references, seed 0 decides).
 - F5.4 (the Newtonian limit from structures) stays reserved for the version with a structure as the source (F5.5).
+
+## 84. Branch R: a recursive field rule on causal diamonds, separate from C0 (25 Dec, 14:58)
+
+**What led here.** The continuum oscillon of 3+1 sine-Gordon is an attractor (E ≈ 400, ω 0.90-0.98, life ≈ 700) but
+needs t ≈ 50-100 to form, while C0 reaches T ≈ 6-8 with noise growing as t (diag/osc/README_osc_20261224.md). The author
+agreed (24 Dec) to look for a rule whose noise does not sum over the whole past, and Claude sketched a Kirchhoff-type
+recursion from a recent slice.
+
+**The author (25 Dec, 14:58)**, in substance: the main problem is what carries the information about the past, i.e.
+the discrete equivalent of the Cauchy data (φ, ∂_t φ); a set that determines the next step uniquely, not merely events
+with a given interval count. The causal diamond D(w, v) is better than a slice (defined by the order, no privileged
+layer), but its boundary is not automatically sufficient data. The derivative term may destroy the gain; √t growth is
+not automatic (ε_{k+1} = A_k ε_k + η_k). C0 and its implementation are not extended or rewritten; the approach is a
+separate experimental branch with tests R1-R5 (reconstruction without source, local source, invariance with boosted
+references, stability of the derivative term, noise scaling). The discrete propagator may carry an effective tail even
+where the continuum has none. The tenfold gain is a testable prediction, not an expected result.
+- Branch R is opened as a separate experimental branch (docs/R_branch_plan.md, diag/rbranch/); card C0 and its code
+  are not changed.
+- R0 (the continuum characteristic identity on the diamond) is recorded there; R1 starts on flat sprinklings.
