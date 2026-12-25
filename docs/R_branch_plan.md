@@ -15,6 +15,17 @@ correlate. Huygens (no tail inside the cone) holds for the continuum massless eq
 have an effective tail (the layer kernels already show an apex deficit and a 1/r² tail of the links removed by
 Σ w = 0), so it is to be checked, not assumed.
 
+**Three mechanisms kept apart (the author, 25 Dec, 15:02).** Branch R is not the five-layer kernel and does not
+address the cusp:
+- the five-layer kernel C5 (H6, F6.13/F6.13b) is a kernel of the gravitational *action*; it removes specific linear
+  age terms of the static response;
+- branch R concerns the *propagation rule* of the source field (C0, whose Green weight MV8 is also a layer kernel,
+  but a different object with a different job): it is meant to limit the accumulation of randomness;
+- neither of them, by itself, settles the persisting cusp tail of old fields (F6.8i, the age term at the first
+  arrival of light, γ^(11/7)).
+They may be related, but no result is carried from one to another without its own test. In this branch "kernel" means
+the C0 Green weight only.
+
 **R0, the continuum identity (done; diag/rbranch/r0_diamond_identity.py).** For a free massless field and any w ≺ v,
 in the frame of the axis w → v (proper time τ), with F(s) = s·M_s and M_s the mean of φ over the 2-sphere of radius s
 on the future light cone of w (at time t_w + s):

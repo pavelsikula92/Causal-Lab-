@@ -1951,3 +1951,8 @@ where the continuum has none. The tenfold gain is a testable prediction, not an 
 - Branch R is opened as a separate experimental branch (docs/R_branch_plan.md, diag/rbranch/); card C0 and its code
   are not changed.
 - R0 (the continuum characteristic identity on the diamond) is recorded there; R1 starts on flat sprinklings.
+- **The author (15:02):** the branch is kept apart from the five-layer kernel: C5 removes specific linear age terms of
+  the gravitational action; the recursive C0 is to limit the accumulation of randomness in the propagation of the
+  source field; neither by itself settles the persisting cusp tail of old fields. They may be related, but results
+  are not carried from one to the other automatically. Recorded in docs/R_branch_plan.md ("Three mechanisms kept
+  apart").
