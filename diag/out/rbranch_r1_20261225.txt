@@ -1,0 +1,14 @@
+R1 (branch R, 25 Dec; decides nothing). Flat 3+1 Poisson sprinkling, box L 4, T 6; exact free massless field (3 plane waves + off-centre spherical pulse, sd 0.98 over events); targets t 4-5.5, |x| < 1; tau 2.5; coordinates place the events (stage a).
+
+R1a, derivative form phi(v) = dF/ds at tau/2 (diag/rbranch/r1_reconstruct.py, r1_avg.py, r1_pool.py):
+- K = 1 diamond, rho 30: error sd 0.70-1.8 with 6-70 events; averaging K = 10-40 diamonds or rho 60 does not lower it below ~0.4-0.55; axis boosts up to 0.85 also truncate diamonds at the box.
+- on exact cone samples (20 000 points, no sprinkling): linear fit over ds 0.25 / 0.75 / 1.25 errs -0.10 / -0.32 / -0.30 (slope at the window centre, not the equator), sd 0.17-0.89; quadratic fit bias -0.12 at ds 0.75 but sd 0.12-0.34: the one-sided generator derivative is intrinsically noisy (angular variance of phi on the equator sphere amplified by 1/ds; ~1e5 events per step for 0.05).
+- reading: the information is there, but this step rule is noisier per step (~0.4 at rho 60) than C0's whole field at t ~ 5 (0.33-0.50): the author's point 3 holds quantitatively.
+
+R1c, derivative-free mean-value form M_eq(w,v) = (1/tau) int_w^v phi along the axis (diag/rbranch/r1c_asgeirsson.py):
+  rho 60 tau 2.5 tau_m 0.8: n 80; equator events 33, max-chain events 29 (L_max 7.7)
+    M_eq - exact axis mean: -0.0348 +- 0.0118 (sd 0.1058); field sd 0.405
+    M_eq - longest-chain mean: -0.0347 +- 0.0204 (sd 0.1827)
+    longest-chain mean - exact axis mean: -0.0001 (sd 0.1444); corr(M_eq, exact) 0.976
+  (tau_m 0.5, rho 60: equator 6 events, M_eq - axis -0.047 +- 0.030, sd 0.26; longest-chain mean - exact axis mean -0.004, sd 0.14)
+- reading: on the sprinkling the mean over the equator of a diamond equals the mean along its longest chains (order-defined axis) without bias: a discrete mean-value (Huygens-type) identity holds statistically. As a step rule it brings the derivative back: solving for phi(v) from a chain average amplifies the noise by about L_max (~8).
