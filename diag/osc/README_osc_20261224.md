@@ -23,3 +23,17 @@ an absorbing sponge beyond 250; initial phi = A exp(-r^2/R0^2) at rest; core ene
 - Consequence for the substrate: in 2+1 an oscillon can be prepared on its attractor, so the order need only carry it
   for a few periods (period ≈ 2π/ω ≈ 7), not through a formation of 50-100. In 3+1 the attractor profile (e.g. the
   A 4, R0 4 state at t ≈ 300) could likewise be taken as initial data; the reach T ≈ 6-8 of C0 is still about one period.
+
+## 25 Dec: step 1 on the 2+1 order (osc_2p1_order.py; rule of B1/B2, chain weight variant B; runs osc_2p1_runs.log)
+
+A 3, R0 3 on a flat 2+1 Poisson sprinkling (pyramid X = T + 7), paired with the exact radial sine-Gordon solution;
+one sprinkling each; decides nothing.
+- ρ 10, T 8 (one period, 89 s): the core rms error rises to ≈ 0.3 by t ≈ 2 and stays 0.27-0.39; the central field
+  follows the exact one through the period (e.g. −3.38 / −3.10 at t 3.25, +3.13 / +2.90 at t 6.75).
+- ρ 20, T 8 (643 s): error 0.20-0.29 after t ≈ 2, projection on the exact field 0.89-1.07: the error falls with
+  density and does not grow over the period.
+- ρ 10, T 16 (two periods, 3187 s): the lump persists and oscillates, but its amplitude falls behind (central 2.5
+  against 2.9 at t ≈ 7, 1.7 against 2.4 at t ≈ 14) and its half-period shortens (3.65, 3.35, 3.25 against 3.6, 3.6,
+  3.45), so by t ≈ 15 the phase is off by about a quarter period (error 0.66-0.73). Consistent in sign with the noise
+  softening μ → μ e^(−s²/2) seen in 3+1 plus the smaller amplitude (ω rises towards the mass); not yet measured.
+- Cost grows about as N²: ρ 10, T 16 has 157 587 events; ρ 20, T 16 would take ≈ 3-4 h per sprinkling (one core).
