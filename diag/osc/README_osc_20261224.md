@@ -37,3 +37,15 @@ one sprinkling each; decides nothing.
   3.45), so by t ≈ 15 the phase is off by about a quarter period (error 0.66-0.73). Consistent in sign with the noise
   softening μ → μ e^(−s²/2) seen in 3+1 plus the smaller amplitude (ω rises towards the mass); not yet measured.
 - Cost grows about as N²: ρ 10, T 16 has 157 587 events; ρ 20, T 16 would take ≈ 3-4 h per sprinkling (one core).
+
+## 25-26 Dec: what the order does to the oscillon (osc_2p1_meanfield.py, osc_damping_fit.py; ρ 10, one sprinkling)
+
+- The noise of the field on the order (within-bin variance of φ − φ_exact in the core) is s² ≈ 0.07-0.15 (rising
+  from 0 over the first ≈ 2), so the Gaussian softening e^(−s²/2) lowers the mass by ≈ 4-5 %. It does not explain the
+  order's oscillon: the softened continuum fits the binned mean field no better than the bare one (T 8: 0.162 against
+  0.149; T 16: 0.368 against 0.337), and it shifts the frequency the wrong way (the order's oscillon runs faster).
+- A weak friction does: φ_tt + γ φ_t = ∇²φ − sin φ with γ ≈ 0.015-0.02 fits the T 16 mean field to 0.165 overall and
+  0.19 over the last four slabs (bare: 0.335 / 0.66; γ 0.04 is too much; a larger mass does not help). At ρ 10 the
+  order acts on the oscillon as the continuum with an energy loss of e-folding time ≈ 50-70, i.e. several periods.
+- Open: whether γ falls with density (the batch at ρ 10/20/30 on the author's PC answers it) and where the loss goes
+  (radiation into the noise, or a dissipative bias of the rule).
