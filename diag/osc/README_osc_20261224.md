@@ -13,3 +13,13 @@ an absorbing sponge beyond 250; initial phi = A exp(-r^2/R0^2) at rest; core ene
   sd 0.33-0.50 at t ≈ 5-7 (findings: C0 development rows, 13-14 Nov), against a signal of a few radians at t ≈ 100: the
   substrate falls short by one to two orders of magnitude in time. An oscillon on the order in 3+1 is out of reach
   without a rule whose noise does not accumulate over the whole past.
+
+## 25 Dec: 2+1 (osc_radial2d.c; phi_tt = phi_rr + phi_r/r - sin phi, same grid and sponge)
+
+- Oscillons of 2+1 are far longer-lived: A 3-5, R0 3-5 keep a core energy E ≈ 55-65 to t 3000 (end of the run), still
+  alive. A 2, R0 5 keeps 60-72 throughout.
+- **A Gaussian of A 3, R0 3 starts practically on the attractor:** E 58.0 → 57.2 (t 20) → 55.1 (t 50) → 54.5 (t 1000):
+  no formation time is needed. Narrow profiles (R0 2) disperse within t ≈ 50-200.
+- Consequence for the substrate: in 2+1 an oscillon can be prepared on its attractor, so the order need only carry it
+  for a few periods (period ≈ 2π/ω ≈ 7), not through a formation of 50-100. In 3+1 the attractor profile (e.g. the
+  A 4, R0 4 state at t ≈ 300) could likewise be taken as initial data; the reach T ≈ 6-8 of C0 is still about one period.
