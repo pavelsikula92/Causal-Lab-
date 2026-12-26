@@ -4,7 +4,8 @@ f vanishes on both vacua of the kink (0 and 2 pi); for an oscillon about the vac
 quadratic in phi (with c = pi the linear pieces pi phi of the load and of the local term must cancel).
 Lextra (per candidate) carries the initial-surface term when gravity is on from t = 0: G * box f = -f + f_free, f_free
 the free massless wave of the initial data (f(0), f_t(0)), so L gets + kappa f_free / 2 (computed, like phi0, from the
-initial data alone)."""
+initial data alone). qext (per candidate): an inserted static load added to q (for the passive test).
+"""
 import math
 import numpy as np
 from diag import b3_growth as B3
@@ -12,7 +13,7 @@ from diag import b3_growth as B3
 _nb = B3._nb
 if _nb is not None:
     @_nb.njit(cache=True)
-    def grow(t, x, y, mark, phi0, rho, mu, kappa, wL, tc2, Lmin, t1, t2, X, Y, bt, bx, by, mid, cvac, Lextra):
+    def grow(t, x, y, mark, phi0, rho, mu, kappa, wL, tc2, Lmin, t1, t2, X, Y, bt, bx, by, mid, cvac, Lextra, qext):
         N = t.size
         nt = int(t[N - 1] / bt) + 2
         Lsum = np.zeros((nt, int(2 * X / bx) + 1, int(2 * Y / by) + 1))
@@ -95,7 +96,7 @@ if _nb is not None:
                 real[v] = True
                 Pi[v] = math.exp(L)
                 V = mu * (1.0 - math.cos(ph))
-                q[v] = s * (3.0 * V + 0.5 * (cvac - ph) * mu * math.sin(ph)) - 0.5 * s2 * fv
+                q[v] = s * (3.0 * V + 0.5 * (cvac - ph) * mu * math.sin(ph)) - 0.5 * s2 * fv + s * qext[v]
                 if tot + nm > cap:
                     new = np.empty(2 * cap, np.int64)
                     new[:tot] = links[:tot]

@@ -117,7 +117,14 @@ def run(rho, T, seed, A=3.0, R0=3.0, X=None):
                     ws.append(m.sum())
         if ws:
             s2[i] = sum(vs) / sum(ws)
-    return {"N": int(t.size), "sec": sec, "rows": rows, "lmax": int(lmax), "tb": tb, "rb": rb, "mean": mean,
+    # centroid of the potential energy density V = 1 - cos(phi) over r < 5, per slab (the oscillon's position readout)
+    cen = []
+    for s0 in np.arange(0.0, T - 0.5 + 1e-9, 0.5):
+        m = (t >= s0) & (t < s0 + 0.5) & (r < 5.0)
+        V = 1.0 - np.cos(phi[m]); Ve = 1.0 - np.cos(phie[m])
+        cen.append((s0 + 0.25, float(np.sum(V * x[m]) / np.sum(V)), float(np.sum(V * y[m]) / np.sum(V)),
+                    float(np.sum(Ve * x[m]) / np.sum(Ve)), float(np.sum(Ve * y[m]) / np.sum(Ve))))
+    return {"N": int(t.size), "sec": sec, "rows": rows, "lmax": int(lmax), "cen": cen, "tb": tb, "rb": rb, "mean": mean,
             "mean_ex": mean_ex, "s2": s2}
 
 

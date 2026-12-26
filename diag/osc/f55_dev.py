@@ -111,7 +111,7 @@ def run(rho, T, kappa, seed, A=3.0, R0=3.0, t1=2.0, t2=3.0, Lmin=-0.7, bin_=0.5,
         tff, rff, ffree = free_wave(f0, rr, T)
         Lextra = 0.5 * kappa * O.interp(tff, rff, ffree, t, r)
     real, phi, L, Pi, q, ls, le, links, over = FG.grow(t, x, y, mark, phi0, float(rho), 1.0, float(kappa), wL, tc * tc,
-                                                       Lmin, t1, t2, X, X, 0.25, bin_, bin_, True, float(cvac), Lextra)
+                                                       Lmin, t1, t2, X, X, 0.25, bin_, bin_, True, float(cvac), Lextra, np.zeros(t.size))
     sec = time.time() - a0
     # continuum
     tg, rg, PH, PT = radial_osc(A, R0, T, rmax=X * 1.5 + 8)
