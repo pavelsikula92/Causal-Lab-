@@ -19,12 +19,13 @@ def radial(A, R0, T, m2, g, dr=0.02, rmax=30.0):
     return np.array(ts), r, np.array(out)
 
 
-d = pickle.load(open(sys.argv[1], "rb"))
-tb, rb, mean = d["tb"], d["rb"], d["mean"]
-tc, rc = 0.5 * (tb[1:] + tb[:-1]), 0.5 * (rb[1:] + rb[:-1]); core = rc < 4.0; T = tb[-1]
-for m2 in (1.0, 1.05, 1.10):
-    for g in (0.0, 0.01, 0.02, 0.04):
-        tg, rg, tab = radial(3.0, 3.0, T, m2, g)
-        pred = np.array([[O.interp(tg, rg, tab, np.array([a]), np.array([b]))[0] for b in rc] for a in tc])
-        dd = (mean - pred)[:, core]
-        print(f"m2 {m2:.2f} damping {g:.3f}: rms overall {np.sqrt(np.nanmean(dd**2)):.3f}; last 4 slabs {np.sqrt(np.nanmean(dd[-4:]**2)):.3f}", flush=True)
+if __name__ == "__main__":
+    d = pickle.load(open(sys.argv[1], "rb"))
+    tb, rb, mean = d["tb"], d["rb"], d["mean"]
+    tc, rc = 0.5 * (tb[1:] + tb[:-1]), 0.5 * (rb[1:] + rb[:-1]); core = rc < 4.0; T = tb[-1]
+    for m2 in (1.0, 1.05, 1.10):
+        for g in (0.0, 0.01, 0.02, 0.04):
+            tg, rg, tab = radial(3.0, 3.0, T, m2, g)
+            pred = np.array([[O.interp(tg, rg, tab, np.array([a]), np.array([b]))[0] for b in rc] for a in tc])
+            dd = (mean - pred)[:, core]
+            print(f"m2 {m2:.2f} damping {g:.3f}: rms overall {np.sqrt(np.nanmean(dd**2)):.3f}; last 4 slabs {np.sqrt(np.nanmean(dd[-4:]**2)):.3f}", flush=True)

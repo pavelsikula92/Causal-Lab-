@@ -49,3 +49,17 @@ one sprinkling each; decides nothing.
   order acts on the oscillon as the continuum with an energy loss of e-folding time ≈ 50-70, i.e. several periods.
 - Open: whether γ falls with density (the batch at ρ 10/20/30 on the author's PC answers it) and where the loss goes
   (radiation into the noise, or a dissipative bias of the rule).
+
+## 26 Dec: the batch on the author's PC (ρ 10 and 20 done, 4 sprinklings each; osc_gamma_rho.py,
+## diag/out/osc2p1_gamma_20261226.txt) — correction of 25-26 Dec
+
+- **The friction of 25 Dec was one sprinkling.** Per sprinkling at ρ 10 the best γ is +0.016 (seed 0, the one of the
+  workspace run), −0.012, −0.003, −0.000: the order makes the oscillon wander in amplitude and phase from sprinkling to
+  sprinkling, without a systematic loss. The ensemble mean of the four fits best with no friction (rms 0.163; γ ±0.005
+  give 0.196 / 0.216; late slabs t > 10: 0.176 at γ = 0).
+- ρ 20: per-sprinkling γ −0.003, +0.004, +0.004, +0.011 (mean +0.004 ± 0.003); the ensemble mean fits to rms 0.087 at
+  γ 0.005 and 0.111 bare (late slabs 0.112 / 0.151). The noise variance falls with density: s² 0.117 (ρ 10), 0.063
+  (ρ 20).
+- Reading: averaged over sprinklings, the order carries the prepared oscillon for two periods as the continuum
+  oscillon of the theory, within rms 0.09-0.16 of a field of about 3 rad; each single sprinkling scatters around it,
+  less at higher density. ρ 30 is still running.
