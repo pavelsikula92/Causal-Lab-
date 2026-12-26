@@ -84,3 +84,20 @@ oscillon the time-averaged integrated trace load is its energy (von Laue), so r_
     continuum to 2-5 % at every radius (−0.0301 / −0.0318 at r 0.5, −0.0061 / −0.0061 at r 6.5).
 - Reading: the oscillon, a localised structure living on the order, sources the order's growth with the active mass the
   theory gives it (its energy), to about 5 ± 3 %, the single sprinklings scattering by ±10 %.
+
+## 26 Dec: rho 30 batch (4 seeds, T 16) and the damping fit over rho 10/20/30
+
+Output: diag/out/osc2p1_gamma_20261226.txt.
+
+| rho | best gamma (4 seeds) | ensemble rms at gamma 0 | per-slab variance s^2 | noise floor sqrt(s^2/4) |
+|---|---|---|---|---|
+| 10 | +0.0001 +- 0.0058 | 0.163 | 0.117 | 0.17 |
+| 20 | +0.0037 +- 0.0027 | 0.111 | 0.063 | 0.13 |
+| 30 | -0.0019 +- 0.0052 | 0.123 | 0.045 | 0.11 |
+
+- No systematic friction at any density: gamma is consistent with 0 everywhere.
+- s^2 falls roughly as 1/rho (s^2 * rho = 1.17, 1.26, 1.35).
+- The ensemble deviation from the bare continuum is at the 4-seed noise floor at every density, so no systematic
+  departure from the continuum oscillon is resolved over 16 time units.
+- Seed 1 at rho 30 is an outlier (bare rms 0.47).
+- Development only; decides nothing.
