@@ -1,0 +1,117 @@
+"""F5.5 development: a copy of diag/b3_growth.grow (which stays unchanged: F5.2d keys its cache on it) with the
+constant c of the identity X = (c - phi) box phi - box f, f = c phi - phi^2/2, as a parameter. B3 uses c = pi, so that
+f vanishes on both vacua of the kink (0 and 2 pi); for an oscillon about the vacuum 0, c = 0 keeps every term of the load
+quadratic in phi (with c = pi the linear pieces pi phi of the load and of the local term must cancel).
+Lextra (per candidate) carries the initial-surface term when gravity is on from t = 0: G * box f = -f + f_free, f_free
+the free massless wave of the initial data (f(0), f_t(0)), so L gets + kappa f_free / 2 (computed, like phi0, from the
+initial data alone)."""
+import math
+import numpy as np
+from diag import b3_growth as B3
+
+_nb = B3._nb
+if _nb is not None:
+    @_nb.njit(cache=True)
+    def grow(t, x, y, mark, phi0, rho, mu, kappa, wL, tc2, Lmin, t1, t2, X, Y, bt, bx, by, mid, cvac, Lextra):
+        N = t.size
+        nt = int(t[N - 1] / bt) + 2
+        Lsum = np.zeros((nt, int(2 * X / bx) + 1, int(2 * Y / by) + 1))
+        Lcnt = np.zeros((nt, int(2 * X / bx) + 1, int(2 * Y / by) + 1), np.int64)
+        real = np.zeros(N, np.bool_)
+        Pi = np.ones(N)
+        phi = np.zeros(N)
+        Lv = np.zeros(N)
+        q = np.zeros(N)
+        rl = np.empty(N, np.int64)
+        nr = 0
+        ls = np.zeros(N, np.int64)
+        le = np.zeros(N, np.int64)
+        cap = 64 * N
+        links = np.empty(cap, np.int64)
+        tot = 0
+        best = np.zeros(N, np.int64)
+        stamp = np.full(N, -1, np.int64)
+        cand = np.empty(N, np.int64)
+        maxi = np.empty(N, np.int64)
+        over = 0
+        for v in range(N):
+            m = 0
+            for a in range(nr - 1, -1, -1):
+                u = rl[a]
+                dt = t[v] - t[u]
+                if dt <= 0.0:
+                    continue
+                d2 = (x[v] - x[u]) ** 2 + (y[v] - y[u]) ** 2
+                if d2 >= dt * dt:
+                    continue
+                c2 = B3._c2(t[u], x[u], y[u], t[v], x[v], y[v], Pi[u], Lsum, Lcnt, X, Y, bt, bx, by) if mid else Pi[u] * Pi[u]
+                if d2 < c2 * c2 * dt * dt:
+                    if c2 * dt * dt - d2 / c2 <= tc2:
+                        cand[m] = u
+                        m += 1
+            nm = 0
+            for i in range(m):
+                k = cand[i]
+                dead = False
+                for j in range(nm):
+                    mm = maxi[j]
+                    dt = t[mm] - t[k]
+                    if dt > 0.0:
+                        d2 = (x[mm] - x[k]) ** 2 + (y[mm] - y[k]) ** 2
+                        c2 = B3._c2(t[k], x[k], y[k], t[mm], x[mm], y[mm], Pi[k], Lsum, Lcnt, X, Y, bt, bx, by) if mid \
+                            else Pi[k] * Pi[k]
+                        if d2 < c2 * c2 * dt * dt:
+                            dead = True
+                            break
+                if not dead:
+                    maxi[nm] = k
+                    nm += 1
+            S1 = 0.0
+            S2 = 0.0
+            for j in range(nm):
+                best[maxi[j]] = 1
+                stamp[maxi[j]] = v
+            for a in range(nr - 1, -1, -1):
+                u = rl[a]
+                if stamp[u] != v:
+                    continue
+                b = best[u]
+                S1 += wL[b] * mu * math.sin(phi[u])
+                S2 += wL[b] * q[u]
+                for e in range(ls[u], le[u]):
+                    p = links[e]
+                    if stamp[p] != v or best[p] < b + 1:
+                        best[p] = b + 1
+                        stamp[p] = v
+            ph = phi0[v] - S1 / rho
+            s, s1, s2 = B3._ramp(t[v], t1, t2)
+            fv = cvac * ph - 0.5 * ph * ph
+            L = -kappa * S2 / rho - 0.5 * kappa * s * fv + Lextra[v]
+            Lv[v] = L
+            phi[v] = ph
+            if L < Lmin:
+                over += 1
+            if mark[v] < math.exp(Lmin - L):
+                real[v] = True
+                Pi[v] = math.exp(L)
+                V = mu * (1.0 - math.cos(ph))
+                q[v] = s * (3.0 * V + 0.5 * (cvac - ph) * mu * math.sin(ph)) - 0.5 * s2 * fv
+                if tot + nm > cap:
+                    new = np.empty(2 * cap, np.int64)
+                    new[:tot] = links[:tot]
+                    links = new
+                    cap *= 2
+                ls[v] = tot
+                for j in range(nm):
+                    links[tot] = maxi[j]
+                    tot += 1
+                le[v] = tot
+                rl[nr] = v
+                nr += 1
+                it = int(t[v] / bt)
+                ix = int((x[v] + X) / bx)
+                iy = int((y[v] + Y) / by)
+                Lsum[it, ix, iy] += L
+                Lcnt[it, ix, iy] += 1
+        return real, phi, Lv, Pi, q, ls, le, links[:tot], over
+

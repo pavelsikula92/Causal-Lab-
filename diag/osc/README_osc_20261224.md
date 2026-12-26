@@ -63,3 +63,24 @@ one sprinkling each; decides nothing.
 - Reading: averaged over sprinklings, the order carries the prepared oscillon for two periods as the continuum
   oscillon of the theory, within rms 0.09-0.16 of a field of about 3 rad; each single sprinkling scatters around it,
   less at higher density. ρ 30 is still running.
+
+## 26 Dec: F5.5 development in 2+1 — the oscillon as the source of the order's growth (f55_dev.py, f55_growth.py)
+
+The B3 growth (F5.2d) with the prepared oscillon as its matter; the load is the trace of T (3V + X/2) through the
+identity X = (c − φ)□φ − □f, f = cφ − φ²/2 (f55_growth.py: a copy of b3_growth.grow with c a parameter; b3_growth is
+unchanged). Continuum reference: L_tt − ∇²L = −κ (3V + X/2) of the flat continuum oscillon, first order in κ. For an
+oscillon the time-averaged integrated trace load is its energy (von Laue), so r_L = 1 means: active mass = E.
+- c = π (as for the kink) gives the wrong sign: the linear pieces πφ of the load and of the local term must cancel,
+  and they do not on the order. c = 0 (f vanishes on the oscillon's vacuum) fixes it.
+- A gravity switch s(t) needs the term −s′ ∂_t f, which the rule does not have (it vanishes for the static kink);
+  for the oscillon it does not vanish, and the 2+1 Green tail carries it: r_L 0.58-0.90 with the switch (κ 0.01 and
+  0.002 alike, ρ 10-30). With gravity on from t = 0 instead, the moved □f term leaves an initial-surface term
+  κ f_free/2 (f_free the free wave of the initial data f(0), f_t(0) = 0), computed from the initial data like φ0.
+- Gravity from t = 0, κ 0.002, T 8 (one sprinkling each): r_L inside (r < 3) / outside (r 4-8), early (t 1-3.5) and
+  late (t 5-8):
+  - ρ 10, seed 0: 0.94 / 0.97 / 1.02 / 0.99; seed 1: 1.10 / 1.22 / 1.10 / 1.15; seed 2: 0.95 / 1.16 / 1.00 / 1.09
+  - ρ 20: 0.99 / 1.16 / 1.00 / 1.06; ρ 30: 1.08 / 1.03 / 1.04 / 1.03
+  - late outside, all five: 1.06 ± 0.03; density 0.997-1.000, no overflow. The late profile at ρ 10 seed 0 follows the
+    continuum to 2-5 % at every radius (−0.0301 / −0.0318 at r 0.5, −0.0061 / −0.0061 at r 6.5).
+- Reading: the oscillon, a localised structure living on the order, sources the order's growth with the active mass the
+  theory gives it (its energy), to about 5 ± 3 %, the single sprinklings scattering by ±10 %.

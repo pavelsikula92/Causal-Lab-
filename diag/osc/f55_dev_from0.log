@@ -1,0 +1,20 @@
+rho 10 T 8 kappa 0.002: N 40394 of 81366, 27 s, overflow 0, min L -0.0523, density 0.9969, E_core 57.53
+  rL_inside_1-3.5: 1.0968
+  rL_inside_5-8: 1.2219
+  rL_outside_1-3.5: 1.1004
+  rL_outside_5-8: 1.1536
+rho 10 T 8 kappa 0.002: N 40131 of 80884, 26 s, overflow 0, min L -0.0521, density 0.9966, E_core 57.53
+  rL_inside_1-3.5: 0.9504
+  rL_inside_5-8: 1.1554
+  rL_outside_1-3.5: 1.0023
+  rL_outside_5-8: 1.0885
+rho 20 T 8 kappa 0.002: N 81064 of 162968, 144 s, overflow 0, min L -0.0486, density 0.9991, E_core 57.53
+  rL_inside_1-3.5: 0.9904
+  rL_inside_5-8: 1.1607
+  rL_outside_1-3.5: 0.9968
+  rL_outside_5-8: 1.0618
+rho 30 T 8 kappa 0.002: N 121847 of 244673, 350 s, overflow 0, min L -0.0415, density 1.0003, E_core 57.53
+  rL_inside_1-3.5: 1.0774
+  rL_inside_5-8: 1.0260
+  rL_outside_1-3.5: 1.0449
+  rL_outside_5-8: 1.0278
