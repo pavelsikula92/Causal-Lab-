@@ -2,13 +2,15 @@
 same sprinkling) of the oscillon centroid against the continuum test-body fall, a one-parameter fit
 drift = r * fall_cont over the late window, and its bootstrap error over sprinklings.
 
-    python -m diag.osc.f57_passive_summary [diag/out/f57p]
+    python -m diag.osc.f57_passive_summary "diag/out/f57p/rho10_T12_*_own0_s*.pkl"
 """
 import glob, math, os, pickle, sys
 import numpy as np
 
-d = sys.argv[1] if len(sys.argv) > 1 else os.path.join("diag", "out", "f57p")
-O = [pickle.load(open(f, "rb")) for f in sorted(glob.glob(os.path.join(d, "*.pkl")))]
+pat = sys.argv[1] if len(sys.argv) > 1 else os.path.join("diag", "out", "f57p", "rho10_T12_*_d5_s*.pkl")
+if os.path.isdir(pat):
+    pat = os.path.join(pat, "*.pkl")
+O = [pickle.load(open(f, "rb")) for f in sorted(glob.glob(pat))]
 a = O[0]["args"]; k = a["kappa"]
 D = np.array([o[k]["cen"] - o[0.0]["cen"] for o in O]); t = O[0]["t"]; fc = O[0]["fall_cont"]
 n = D.shape[0]
