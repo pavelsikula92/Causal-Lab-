@@ -12,7 +12,7 @@ from diag import b0_chain_field as B0, b3_growth as B3
 from diag.osc import f55_growth as FG, f55_dev as F5, osc_2p1_order as O
 
 
-def run(rho, T, kappa, Q, d, seed, A=3.0, R0=3.0, Lmin=-1.2, a=1.5):
+def run(rho, T, kappa, Q, d, seed, A=3.0, R0=3.0, Lmin=-1.2, a=1.5, own=1.0):
     X = T + d + 6.0
     t, x, y = B3.sprinkle_pyramid(rho * math.exp(-Lmin), X, X, T, seed)
     mark = np.random.default_rng(derive_seed(seed, "marks")).uniform(0, 1, t.size)
@@ -28,15 +28,22 @@ def run(rho, T, kappa, Q, d, seed, A=3.0, R0=3.0, Lmin=-1.2, a=1.5):
     tc = 1.15 * (12.0 * 25.0 / (math.pi * rho)) ** (1.0 / 3.0)
     out = {}
     for kap in (kappa, 0.0):
-        Lextra = 0.5 * kap * O.interp(tff, rff, ffree, t, rB)
+        Lextra = own * 0.5 * kap * O.interp(tff, rff, ffree, t, rB)
         a0 = time.time()
         real, phi, L, Pi, q, ls, le, links, over = FG.grow(t, x, y, mark, phi0, float(rho), 1.0, float(kap), wL, tc * tc,
-                                                           Lmin, -2.0, -1.0, X, X, 0.25, 0.5, 0.5, True, 0.0, Lextra, qext)
-        cen = []
+                                                           Lmin, -2.0, -1.0, X, X, 0.25, 0.5, 0.5, True, 0.0, Lextra, qext, float(own))
+        cen, sums = [], []
         for s0 in np.arange(0.0, T - 0.5 + 1e-9, 0.5):
-            m = real & (t >= s0) & (t < s0 + 0.5) & (np.hypot(x - d, y) < 5.0)
+            sl = real & (t >= s0) & (t < s0 + 0.5)
+            m = sl & (rB < 5.0)
             V = 1 - np.cos(phi[m]); cen.append(float(np.sum(V * x[m]) / np.sum(V)))
-        out[kap] = {"cen": np.array(cen), "sec": time.time() - a0, "over": int(over), "minL": float(L[real].min())}
+            row = []
+            for rw in (5.0, 3.0):  # per slab sums (numerator, denominator) of V and phi^2 over r_B < rw
+                mm = sl & (rB < rw); Vm = 1 - np.cos(phi[mm]); P2 = phi[mm] ** 2
+                row += [float(np.sum(Vm * x[mm])), float(np.sum(Vm)), float(np.sum(P2 * x[mm])), float(np.sum(P2))]
+            sums.append(row)
+        out[kap] = {"cen": np.array(cen), "sums": np.array(sums), "sec": time.time() - a0, "over": int(over),
+                    "minL": float(L[real].min())}
     # continuum test-body fall in the inserted load's field
     rg = (np.arange(int((2 * X + 8) / 0.02)) + 0.5) * 0.02
     tg = np.arange(0, T + 1e-9, 0.02)

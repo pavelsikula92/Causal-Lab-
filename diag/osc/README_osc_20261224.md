@@ -101,3 +101,26 @@ Output: diag/out/osc2p1_gamma_20261226.txt.
   departure from the continuum oscillon is resolved over 16 time units.
 - Seed 1 at rho 30 is an outlier (bare rms 0.47).
 - Development only; decides nothing.
+
+## 27 Dec: F5.7 passive batch (40 sprinklings, rho 10, T 12, kappa 0.01, Q 40, a 1.5, d 5), development only
+
+Output: diag/out/f57p_summary_20261227.txt.
+- No overflow; min L -0.88.
+- The paired drift of the V centroid (kappa minus kappa 0, same candidates) is significant: -0.17 +- 0.01 averaged
+  over t 2-6.
+- It does not follow the test-body fall:
+  - late (t 9-12) the drift is +0.05 +- 0.04, while the test body falls -0.27 to -0.44;
+  - a fit of drift = r * fall over t > 8 gives r = -0.02 +- 0.14.
+- Reason found with the continuum reference (diag/osc/f57_continuum_ref.py: the sine-Gordon field on
+  ds^2 = -Pi^2 dt^2 + dx^2 + dy^2 with Pi = exp(L) of the same load, 2D grid; dx 0.1 and 0.07 agree):
+  - the per-slab (0.5) V centroid swings with the breathing (V period about 3.5), by -1.0 / +0.3 at the V minima,
+    in the continuum too;
+  - so it is not a position readout.
+- Averaged over one V period (ratio of sums over 3.5), the continuum oscillon falls smoothly. Around t 10.25:
+  - V r<5: -0.31; energy r<5: -0.26; test body: -0.28.
+  - The extended field oscillon falls like a test body within about 10-20 % in the continuum.
+- The batch run also carried the oscillon's own gravity (kappa on both its own load and the inserted one), which shifts
+  its breathing and hence the per-slab readout.
+- Next: rerun with the own load off (--own 0, pure test field, the exact counterpart of the continuum reference) and
+  per-slab sums stored, so the one-period readout can be formed; diag/osc/f57_passive_summary.py compares it with the
+  continuum field and the test body.
