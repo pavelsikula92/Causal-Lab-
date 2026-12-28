@@ -124,3 +124,38 @@ Output: diag/out/f57p_summary_20261227.txt.
 - Next: rerun with the own load off (--own 0, pure test field, the exact counterpart of the continuum reference) and
   per-slab sums stored, so the one-period readout can be formed; diag/osc/f57_passive_summary.py compares it with the
   continuum field and the test body.
+
+## 28 Dec: F5.7 passive batch with the own load off (--own 0, 40 sprinklings, rho 10), development only
+
+Output: diag/out/f57p_own0_summary_20261228.txt (continuum reference with the order's metric, b = -1).
+
+**The order's metric.** It is ds^2 = -Pi^2 dt^2 + Pi^-2 (dx^2 + dy^2), read off f55_growth:
+- cone test d^2 < Pi^4 dt^2;
+- proper time Pi^2 dt^2 - d^2 / Pi^2;
+- realised density rho / Pi = sqrt(g) rho.
+The first continuum reference had flat space (b = 0); f57_continuum_ref now takes --b, default -1.
+
+**One-period readout (V r<5), t about 9.75:**
+- order: -1.28 +- 0.02;
+- continuum field in the same potential: -0.11;
+- test body: -0.23.
+The order oscillon falls about 5x a test body and about 10x the continuum field. With the core only (r<3), the order
+gives -0.55, about 4x the continuum. The order drift starts at t about 2, when only the near side of the oscillon is in
+the field. Statistically it is far beyond noise.
+
+**Checks:**
+- Not discreteness: rho 6 gives the same (-1.20 at t 9.25, 3 seeds).
+- Decomposition (diag/osc/f57_diag), drift at t 9.25:
+  - geo 1 (thinning only): -0.004;
+  - geo 2 (cones only): -1.19;
+  - geo 3 (model): -1.20;
+  - geo 0: 0.
+  The excess comes entirely from the cone / proper-time structure of the grown order.
+- The flat free wave phi0 of the order runs, modelled in the continuum (--flat-phi0), roughly doubles the continuum
+  fall. That is not enough.
+- In a uniform potential L0 -0.15 the order oscillon slows its breathing about like the continuum (order omega_V
+  1.55 -> 1.25, continuum 1.81 -> 1.30; rough, 9 time units). No gross anomaly without a gradient.
+- The load's own L on the order is 20-40 % deeper than F5.radial_L. Its gradient at r 5 is about the same.
+
+Open: what in the order's field rule (variant B: flat phi0, flat-calibrated Green weights over the order's cones) gives
+the oscillon a response to a cone gradient about 5-10x the covariant one. Not yet determined.

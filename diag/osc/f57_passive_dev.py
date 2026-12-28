@@ -12,7 +12,7 @@ from diag import b0_chain_field as B0, b3_growth as B3
 from diag.osc import f55_growth as FG, f55_dev as F5, osc_2p1_order as O
 
 
-def run(rho, T, kappa, Q, d, seed, A=3.0, R0=3.0, Lmin=-1.2, a=1.5, own=1.0):
+def run(rho, T, kappa, Q, d, seed, A=3.0, R0=3.0, Lmin=-1.2, a=1.5, own=1.0, geo=3):
     X = T + d + 6.0
     t, x, y = B3.sprinkle_pyramid(rho * math.exp(-Lmin), X, X, T, seed)
     mark = np.random.default_rng(derive_seed(seed, "marks")).uniform(0, 1, t.size)
@@ -31,7 +31,7 @@ def run(rho, T, kappa, Q, d, seed, A=3.0, R0=3.0, Lmin=-1.2, a=1.5, own=1.0):
         Lextra = own * 0.5 * kap * O.interp(tff, rff, ffree, t, rB)
         a0 = time.time()
         real, phi, L, Pi, q, ls, le, links, over = FG.grow(t, x, y, mark, phi0, float(rho), 1.0, float(kap), wL, tc * tc,
-                                                           Lmin, -2.0, -1.0, X, X, 0.25, 0.5, 0.5, True, 0.0, Lextra, qext, float(own))
+                                                           Lmin, -2.0, -1.0, X, X, 0.25, 0.5, 0.5, True, 0.0, Lextra, qext, float(own), int(geo))
         cen, sums = [], []
         for s0 in np.arange(0.0, T - 0.5 + 1e-9, 0.5):
             sl = real & (t >= s0) & (t < s0 + 0.5)

@@ -7,6 +7,8 @@ the free massless wave of the initial data (f(0), f_t(0)), so L gets + kappa f_f
 initial data alone). qext (per candidate): an inserted static load added to q (for the passive test).
 own (1 or 0): the field's own load and its local term on or off (0: the field is a pure test field, for the passive
 test; the caller then drops its Lextra too).
+geo (development switch, 3 = the model): bit 1 thins the candidates by L (realised density rho e^-L), bit 2 uses the
+cone and proper time of Pi = e^L; a cleared bit uses the flat value instead.
 """
 import math
 import numpy as np
@@ -15,7 +17,7 @@ from diag import b3_growth as B3
 _nb = B3._nb
 if _nb is not None:
     @_nb.njit(cache=True)
-    def grow(t, x, y, mark, phi0, rho, mu, kappa, wL, tc2, Lmin, t1, t2, X, Y, bt, bx, by, mid, cvac, Lextra, qext, own):
+    def grow(t, x, y, mark, phi0, rho, mu, kappa, wL, tc2, Lmin, t1, t2, X, Y, bt, bx, by, mid, cvac, Lextra, qext, own, geo):
         N = t.size
         nt = int(t[N - 1] / bt) + 2
         Lsum = np.zeros((nt, int(2 * X / bx) + 1, int(2 * Y / by) + 1))
@@ -48,6 +50,8 @@ if _nb is not None:
                 if d2 >= dt * dt:
                     continue
                 c2 = B3._c2(t[u], x[u], y[u], t[v], x[v], y[v], Pi[u], Lsum, Lcnt, X, Y, bt, bx, by) if mid else Pi[u] * Pi[u]
+                if geo // 2 % 2 == 0:
+                    c2 = 1.0
                 if d2 < c2 * c2 * dt * dt:
                     if c2 * dt * dt - d2 / c2 <= tc2:
                         cand[m] = u
@@ -63,6 +67,8 @@ if _nb is not None:
                         d2 = (x[mm] - x[k]) ** 2 + (y[mm] - y[k]) ** 2
                         c2 = B3._c2(t[k], x[k], y[k], t[mm], x[mm], y[mm], Pi[k], Lsum, Lcnt, X, Y, bt, bx, by) if mid \
                             else Pi[k] * Pi[k]
+                        if geo // 2 % 2 == 0:
+                            c2 = 1.0
                         if d2 < c2 * c2 * dt * dt:
                             dead = True
                             break
@@ -94,7 +100,7 @@ if _nb is not None:
             phi[v] = ph
             if L < Lmin:
                 over += 1
-            if mark[v] < math.exp(Lmin - L):
+            if mark[v] < math.exp(Lmin - (L if geo % 2 == 1 else 0.0)):
                 real[v] = True
                 Pi[v] = math.exp(L)
                 V = mu * (1.0 - math.cos(ph))
