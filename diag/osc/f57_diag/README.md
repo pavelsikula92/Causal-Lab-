@@ -7,3 +7,43 @@ Scripts are run from the repo root (python diag/osc/f57_diag/<script>); outputs 
 - decomp_summary.py: one-period (3.5) V r<5 drift per geo.
 - uniform_order.py L0 SEED and uniform_continuum.py: the oscillon in a uniform potential L0 (breathing frequency).
 - L_order_vs_continuum.py: the inserted load's L on the grown order vs F5.radial_L.
+
+## 28 Dec afternoon: the excess is field amplification at the load, not a fall
+
+Data in diag/out/f57_diag/; the axial V profile is stored per slab (hist, |y| < 2.5, bins of 0.5 in x - d).
+
+**scan_run / scan_summary** (rho 6, own 0). The paired difference of the late (t > 8) V profile is not a shift:
+- V piles up on the side facing the load, out to the load itself. At t 11.8, V in x - d in [-6, -3):
+
+  | run | kappa | kappa 0 |
+  |---|---|---|
+  | Q 40, d 5 | 60 | 6 |
+  | Q 20, d 5 | 40 | 3 |
+  | Q 40, d 7 | 62 | 7 |
+
+- The far side is about unchanged; the core moves little.
+- The rigid-shift fit leaves 63-86 % residual.
+- The V r<5 "drift" is this pile-up.
+
+**Linear amplitude** (A 0.3, sin phi ~ phi). The same effect, larger relative to the field: the late V near the load is
+about 10-17x that of kappa 0, and the total V in the window is 2-4x. Amplification of a linear field: no energy
+balance.
+
+**static_well.py** (L held fixed in time; kappa 0). Late V profile, well / flat, A 0.3:
+
+| x - d | -5.8 | -4.8 | -3.8 | -2.8 |
+|---|---|---|---|---|
+| order, flat phi0 | 16 | 7.9 | 3.9 | 3.0 |
+| order, phi0 = the curved free wave (static_well_curvedphi0.py) | 10.5 | 5.7 | 3.4 | 2.4 |
+| continuum, same metric (static_well_continuum.py) | 1.4 | 1.75 | 1.4 | 1.2 |
+
+- So it is not the time dependence of L.
+- The flat free part phi0 is only a minor part of it.
+- It sits in the order's retarded sum in the well: largest inside the load (r < 1.5).
+- In a uniform L0 (no gradient) there is none.
+
+**Curvature coupling ruled out as the explanation.** For this metric, R = -2 e^{2L} |grad L|^2 (the Laplacian of L
+cancels), which is small. A xi R phi term cannot explain it.
+
+**Open.** The mechanism in the B-rule sum over the grown order's cones where L varies, about 7-10x beyond the covariant
+field near and inside the load.

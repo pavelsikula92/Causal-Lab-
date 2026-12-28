@@ -32,7 +32,7 @@ def run(rho, T, kappa, Q, d, seed, A=3.0, R0=3.0, Lmin=-1.2, a=1.5, own=1.0, geo
         a0 = time.time()
         real, phi, L, Pi, q, ls, le, links, over = FG.grow(t, x, y, mark, phi0, float(rho), 1.0, float(kap), wL, tc * tc,
                                                            Lmin, -2.0, -1.0, X, X, 0.25, 0.5, 0.5, True, 0.0, Lextra, qext, float(own), int(geo))
-        cen, sums = [], []
+        cen, sums, hist = [], [], []
         for s0 in np.arange(0.0, T - 0.5 + 1e-9, 0.5):
             sl = real & (t >= s0) & (t < s0 + 0.5)
             m = sl & (rB < 5.0)
@@ -42,7 +42,10 @@ def run(rho, T, kappa, Q, d, seed, A=3.0, R0=3.0, Lmin=-1.2, a=1.5, own=1.0, geo
                 mm = sl & (rB < rw); Vm = 1 - np.cos(phi[mm]); P2 = phi[mm] ** 2
                 row += [float(np.sum(Vm * x[mm])), float(np.sum(Vm)), float(np.sum(P2 * x[mm])), float(np.sum(P2))]
             sums.append(row)
-        out[kap] = {"cen": np.array(cen), "sums": np.array(sums), "sec": time.time() - a0, "over": int(over),
+            mh = sl & (np.abs(y) < 2.5) & (np.abs(x - d) < 6.0)  # V profile along the axis, bins of 0.5 in x - d
+            Vh = 1 - np.cos(phi[mh])
+            hist.append(np.histogram(x[mh] - d, bins=24, range=(-6.0, 6.0), weights=Vh)[0])
+        out[kap] = {"cen": np.array(cen), "sums": np.array(sums), "hist": np.array(hist), "sec": time.time() - a0, "over": int(over),
                     "minL": float(L[real].min())}
     # continuum test-body fall in the inserted load's field
     rg = (np.arange(int((2 * X + 8) / 0.02)) + 0.5) * 0.02
