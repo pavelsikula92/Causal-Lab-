@@ -3,7 +3,7 @@ to sprinkle? Static well (L_extra = the load's continuum L at t = 12), no field.
 with Pi^2 read at the coordinate midpoint of the continuum L (1 = on the metric's null cone), split by whether the
 growth rule could read Pi^2 from a non-empty midpoint bin (else it falls back to the parent's Pi_u^2).
     python diag/osc/f57_diag/link_cones.py RHO [GEO]   (GEO 7: cone from both ends, diagnosis)"""
-import sys, math, numpy as np
+import sys, math, pickle, numpy as np
 sys.path.insert(0, ".")
 from diag.osc import f57_passive_dev as P, f57_continuum_ref as CR
 B3, FG, B0 = P.B3, P.FG, P.B0
@@ -31,8 +31,14 @@ filled = cnt[(tm / bt).astype(int), ((xm + X) / bx).astype(int), ((ym + X) / bx)
 inwell = np.hypot(xm, ym) < 3
 print(f"geo {GEO}, rho {rho:g}: {vs.size} links; link dt mean {dt.mean():.2f}, median {np.median(dt):.2f}; tau_cut {tc:.2f}; "
       f"empty midpoint bins for {np.mean(~filled):.2f} of the links")
+out = {}
 for nm, m in (("midpoint r < 3", inwell), ("midpoint r >= 3", ~inwell)):
     for fn, f in (("bin filled", filled), ("fallback Pi_u", ~filled)):
         mm = m & f
         print(f"  {nm:16s} {fn:14s}: n {mm.sum():7d}  d/(Pi_mid^2 dt) > 1: {np.mean(ratio[mm] > 1):.3f}, > 1.05: "
               f"{np.mean(ratio[mm] > 1.05):.3f}, max {ratio[mm].max():.3f}")
+        out[(nm, fn)] = dict(n=int(mm.sum()), gt1=float(np.mean(ratio[mm] > 1)), gt105=float(np.mean(ratio[mm] > 1.05)),
+                             mx=float(ratio[mm].max()))
+out.update(links=int(vs.size), dt_mean=float(dt.mean()), empty=float(np.mean(~filled)),
+           well_gt1=float(np.mean(ratio[inwell] > 1)), well_gt105=float(np.mean(ratio[inwell] > 1.05)))
+pickle.dump(out, open(f"diag/out/f57_diag/linkcones_rho{rho:g}_g{GEO}.pkl", "wb"))

@@ -6,7 +6,7 @@ on from t = 0, enters as q_ext with a tiny kappa (1e-4), so the order's geometry
 own = 0 and phi0 = 0, the order gives psi = (L - L_extra) / kappa = -(1/rho) sum w(n) J(u) exactly.
 Continuum: box_g psi = J, i.e. p = Pi^(2b-1) psi_t, p_t = div(Pi grad psi) - Pi^(1+2b) J, psi_t = Pi^(1-2b) p (b = -1,
 the order's metric; Pi = 1 for flat), on a 2D grid. Readout: psi averaged in bins along the axis (|y| < 1) per slab.
-    python diag/osc/f57_diag/kernel_response.py order GEOM KIND XS SEED [GEO]   (GEOM well|flat, KIND static|osc; GEO 7 diag.)
+    python diag/osc/f57_diag/kernel_response.py order GEOM KIND XS SEED [GEO [RHO]]   (GEOM well|flat, KIND static|osc; GEO 7 diag.; RHO default 8)
     python diag/osc/f57_diag/kernel_response.py cont  GEOM KIND XS [B]   (B: spatial metric exponent, default -1)
 """
 import sys, math, pickle
@@ -38,6 +38,7 @@ def bin_psi(t, x, y, psi):
 mode, geom, kind, xs = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4])
 if mode == "order":
     s = int(sys.argv[5]); GEO = int(sys.argv[6]) if len(sys.argv) > 6 else 3
+    RHO = float(sys.argv[7]) if len(sys.argv) > 7 else RHO
     seed = derive_seed(49100, "F57a_kernel", RHO, s)
     t, x, y = B3.sprinkle_pyramid(RHO * math.exp(-Lmin), X, X, T, seed)
     mark = np.random.default_rng(derive_seed(seed, "marks")).uniform(0, 1, t.size)
@@ -48,7 +49,8 @@ if mode == "order":
                                                        J(t, x, y, kind, xs), 0.0, GEO)
     psi = (L - Lx) / KAP
     B = bin_psi(t[real], x[real], y[real], psi[real])
-    fn = f"diag/out/f57_diag/kresp_order_{geom}_{kind}_x{xs:g}" + ("" if GEO == 3 else f"_g{GEO}") + f"_s{s}.pkl"
+    fn = (f"diag/out/f57_diag/kresp_order_{geom}_{kind}_x{xs:g}" + ("" if GEO == 3 else f"_g{GEO}")
+          + ("" if RHO == 8.0 else f"_rho{RHO:g}") + f"_s{s}.pkl")
 else:
     b, dx, half = float(sys.argv[5]) if len(sys.argv) > 5 else -1.0, 0.1, X
     xs_ = np.arange(-half, half + 1e-9, dx); Xg, Yg = np.meshgrid(xs_, xs_, indexing="ij")
