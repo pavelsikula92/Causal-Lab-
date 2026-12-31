@@ -127,3 +127,30 @@ Output: kresp_summary.txt.
 - A better, symmetric lookup removes much of it but not all. What remains is the cone of links that cross the well.
 - The fallback fraction should fall with rho (more filled bins).
 - This is the B3a cone rule (frozen design of B3 / F5.2d). Any change is the author's.
+
+## 31 Dec: F5.7a step 3, the density scaling of the frozen B3a rule (geo 3), PC
+
+Output: diag/out/f57_diag/b3a_rho_scan_summary_20261231.txt. 3 sprinklings per rho; the rho 2 row is the smoke run.
+Bins: 0.25 / 0.5 / 0.5, as in all F5.5 / F5.7 runs; frozen F5.2d had dy 2 for the 1D kink.
+
+| rho | parent-read | well links > 1 / > 1.05 | kernel well/cont x -1.75 / -0.75 / +0.25 | flat/cont | packet near load, per seed (median) |
+|---|---|---|---|---|---|
+| 6 | 0.74 | 0.28 / 0.09 | 4.07 / 1.92 / 1.44 | 0.98-1.05 | 6.4 7.7 5.8 (6.4) |
+| 8 | 0.68 | 0.30 / 0.09 | 4.17 / 2.25 / 1.51 | 1.05-1.06 | 6.2 5.6 8.8 (6.2) |
+| 15 | 0.48 | 0.30 / 0.08 | 3.43 / 1.97 / 1.38 | 1.01-1.04 | 6.6 12.8 6.4 (6.6) |
+| 30 | 0.22 | 0.27 / 0.05 | 2.74 / 1.59 / 1.24 | 1.01-1.03 | 5.2 4.0 4.8 (4.8) |
+
+The continuum ratio for the packet near the load is 1.46.
+
+Correction of the 17:15 preliminary note: "the packet amplification grows with rho" came from one seed at rho 15 (12.8).
+The medians are flat at about 6.3 for rho 6-15 and fall to 4.8 at rho 30.
+
+Reading:
+- The flat transport is exact at every rho.
+- In the well, the kernel excess falls from rho 15 to 30. At x +0.25 it goes 0.38 -> 0.24 and at x -0.75 0.97 -> 0.59,
+  about rho^-0.6 to -0.7 there; from rho 8 it is about rho^-0.5.
+- The packet excess over the continuum falls only at the last point.
+- Consistent with a slow convergence beginning at rho 15-30. At rho 30 the error is still a factor 1.2-2.7 (kernel)
+  and about 3 (packet).
+- Not shown: whether it goes to 1. Expectation, unverified: the cone error of a link grows with its length, about
+  tau_cut ~ rho^-1/3.
