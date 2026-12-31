@@ -5,6 +5,7 @@ response to a static source at x = 5 in the well and on the flat order (kernel_r
 outputs are skipped. Summary: diag/osc/f57_diag/b3a_rho_scan_summary.py.
 
     python -m diag.osc.f57_diag.b3a_rho_scan --rhos 6 8 15 30 --seeds 3 --workers 10
+    python -m diag.osc.f57_diag.b3a_rho_scan --rhos 60 --seeds 3 --workers 7 --kernel-only
 """
 import argparse, os, subprocess, sys, time
 from core.stats.parallel import parallel_map
@@ -17,7 +18,7 @@ def tag(r):
     return f"{r:g}"
 
 
-def jobs(rhos, seeds):
+def jobs(rhos, seeds, kernel_only=False):
     J = []
     for r in sorted(rhos, reverse=True):          # the slow ones first
         J.append(([os.path.join(S, "link_cones.py"), tag(r), "3"], os.path.join(OUT, f"linkcones_rho{tag(r)}_g3.pkl")))
@@ -26,6 +27,8 @@ def jobs(rhos, seeds):
                 fn = f"kresp_order_{g}_static_x5" + ("" if r == 8 else f"_rho{tag(r)}") + f"_s{s}.pkl"
                 J.append(([os.path.join(S, "kernel_response.py"), "order", g, "static", "5", str(s), "3", tag(r)],
                           os.path.join(OUT, fn)))
+            if kernel_only:
+                continue
             fn = "static_A0.3" + ("" if r == 6 else f"_rho{tag(r)}") + f"_s{s}.pkl"
             J.append(([os.path.join(S, "static_well.py"), "0.3", str(s), "3", tag(r)], os.path.join(OUT, fn)))
     return J
@@ -45,9 +48,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--rhos", type=float, nargs="+", default=[6.0, 8.0, 15.0, 30.0])
     ap.add_argument("--seeds", type=int, default=3); ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--kernel-only", action="store_true", help="link cones and kernel response only (no packet)")
     a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
-    t0 = time.time(); J = jobs(a.rhos, a.seeds)
+    t0 = time.time(); J = jobs(a.rhos, a.seeds, a.kernel_only)
     res = parallel_map(run, J, a.workers, lambda m: print(m, flush=True),
                        lambda i, r, dn, n: f"[b3a-rho] {dn}/{n}: {os.path.basename(r[0])} {r[1]} ({time.time() - t0:.0f}s)")
     print("done:", len(res))
