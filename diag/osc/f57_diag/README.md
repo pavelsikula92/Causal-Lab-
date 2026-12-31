@@ -76,3 +76,54 @@ that, fed back step by step through the recursive sum, makes the 7-10x amplifica
 Next: the kernel response to a prescribed source on the static-well order against the continuum curved Green solution
 (the source enters through q_ext with a tiny kappa, so the geometry stays the static well), static and oscillating,
 inside and outside the load.
+
+## 31 Dec: F5.7a step 2, the kernel response and the cones of the links
+
+### kernel_response.py: a prescribed source J enters as q_ext with kappa 1e-4
+
+The source is static or oscillating (omega 0.8), Gaussian of width 1, at x = 0 (the load centre) or x = 5. psi =
+(L - L_extra)/kappa = -(1/rho) sum w(n) J exactly; rho 8, 2 sprinklings. Continuum: box_g psi = J, same metric.
+Output: kresp_summary.txt.
+
+- **Flat order:** order / continuum = 1.00 +- 0.05 everywhere, static and oscillating. The flat calibration of w(n)
+  transports the Green function correctly.
+- **Static well:** the response is wrong where the signal crosses the well. Source at x = 5, late (t 8-10):
+
+  | x | -2.75 | -1.75 | -0.75 | +0.25 |
+  |---|---|---|---|---|
+  | order / continuum | 7.6x | 4.6x | 2.4x | 1.5x |
+
+  - The order's front through the well arrives about 1 time unit early, close to the timing of a b = 0 continuum
+    (speed Pi), not the metric's Pi^2.
+  - After the front its amplitude exceeds both.
+  - Source at the load centre: the core is fine (0.9-1.1); the edges are 1.3-1.6x.
+
+### link_cones.py: the links of the well order against the metric's cone (d / (Pi_mid^2 dt), rho 8)
+
+- The links are long: dt mean 2.3, median 2.0 (tau_cut 2.6).
+- 68 % of the links find their midpoint bin (0.25 x 0.5 x 0.5) empty, and the growth rule then reads the cone at the
+  PARENT (Pi_u^2).
+- Those links lie outside the metric's cone:
+  - midpoint in the well: 41 %, by up to 16 %;
+  - outside: 31 %, by up to 10 %.
+- Links with a filled bin: 4-9 %, by at most 4 %.
+- The fallback is directional: links into the well (parent outside) get too wide a cone.
+
+### geo bit 4 (diagnosis only): the cone from both ends, Pi^2 = exp(L(u) + L(v)), for a prescribed static L
+
+- Outside the well: no violations beyond 3 %. Inside: still 22-26 %, up to 15 %, because the midpoint is deeper than the
+  ends.
+- Kernel response at x -0.75 / +0.25: 2.35x / 1.52x -> 1.33x / 0.90x. The front through the well is still early (3-7x
+  at x < -1.75).
+- Linear packet near the load (well / flat): 16 / 7.9 / 3.9 -> 8.1 / 2.7 / 1.6; continuum 1.4 / 1.75 / 1.4. Total
+  2.07 -> 1.72 (continuum 1.12).
+- The far side becomes 1.4-1.5 (continuum 0.6).
+
+### Reading
+
+- The amplification is mainly in the construction of the order's cones in a spatial gradient: the Pi lookup for
+  macroscopically long links, with the parent fallback for empty bins. It is not in w(n): the flat transport is exact
+  and P(n | tau) is unchanged in the bulk.
+- A better, symmetric lookup removes much of it but not all. What remains is the cone of links that cross the well.
+- The fallback fraction should fall with rho (more filled bins).
+- This is the B3a cone rule (frozen design of B3 / F5.2d). Any change is the author's.

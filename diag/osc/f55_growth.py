@@ -8,7 +8,9 @@ initial data alone). qext (per candidate): an inserted static load added to q (f
 own (1 or 0): the field's own load and its local term on or off (0: the field is a pure test field, for the passive
 test; the caller then drops its Lextra too).
 geo (development switch, 3 = the model): bit 1 thins the candidates by L (realised density rho e^-L), bit 2 uses the
-cone and proper time of Pi = e^L; a cleared bit uses the flat value instead.
+cone and proper time of Pi = e^L; a cleared bit uses the flat value instead. Bit 4 (diagnosis only, valid when L =
+L_extra, i.e. kappa ~ 0 in a prescribed static well): the cone's Pi^2 = exp(L_extra(u) + L_extra(v)) from the two ends,
+instead of the binned midpoint with the parent fallback.
 """
 import math
 import numpy as np
@@ -52,6 +54,8 @@ if _nb is not None:
                 c2 = B3._c2(t[u], x[u], y[u], t[v], x[v], y[v], Pi[u], Lsum, Lcnt, X, Y, bt, bx, by) if mid else Pi[u] * Pi[u]
                 if geo // 2 % 2 == 0:
                     c2 = 1.0
+                elif geo // 4 % 2 == 1:
+                    c2 = math.exp(Lextra[u] + Lextra[v])
                 if d2 < c2 * c2 * dt * dt:
                     if c2 * dt * dt - d2 / c2 <= tc2:
                         cand[m] = u
@@ -69,6 +73,8 @@ if _nb is not None:
                             else Pi[k] * Pi[k]
                         if geo // 2 % 2 == 0:
                             c2 = 1.0
+                        elif geo // 4 % 2 == 1:
+                            c2 = math.exp(Lextra[k] + Lextra[mm])
                         if d2 < c2 * c2 * dt * dt:
                             dead = True
                             break
