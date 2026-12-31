@@ -47,3 +47,32 @@ cancels), which is small. A xi R phi term cannot explain it.
 
 **Open.** The mechanism in the B-rule sum over the grown order's cones where L varies, about 7-10x beyond the covariant
 field near and inside the load.
+
+## 31 Dec: F5.7a step 1, the chain statistic P(n | tau) in the static well (chain_stats.py, rho 10, 6 sprinklings)
+
+Setup: the same candidates and marks, ordered as "well" (static L of the load) and as "flat"; no field; 25 targets per
+region at t 6.5-7.5; ancestors within static-frame proper time 3. Output: diag/out/f57_diag/chainstats_rho10_summary.txt.
+
+**tau >= 1, all regions** (the bulk of the kernel):
+- <n> well / flat: 1.00-1.03;
+- ancestor density per proper volume: about 1.00;
+- kernel density (1/rho) sum w per proper volume: 0.95-1.00.
+
+**tau < 1** (near-null and short pairs, where w is largest), well / flat:
+
+| region | <n> | ancestor density | kernel density |
+|---|---|---|---|
+| inside the load (r < 1.5) | 1.05-1.16 | 0.84-0.99 | 0.75-0.88 |
+| r 2.5-4 | 1.01-1.06 | 0.82-1.00 | 0.78-0.95 |
+| r > 7 (L about -0.03) | 1.02-1.05 | 0.85-1.03 | 0.82-1.00 |
+
+Caveat: tau is estimated along the straight segment with Pi averaged on it. For near-null pairs this misses the bending
+of the true cone, so part of the tau < 1 deviation (seen also far out, where L is small) may be the estimator, not the
+order.
+
+Reading: no large shift of P(n | tau) in the bulk; a 10-25 % deficit of kernel weight near the cone in the well. Whether
+that, fed back step by step through the recursive sum, makes the 7-10x amplification is not shown.
+
+Next: the kernel response to a prescribed source on the static-well order against the continuum curved Green solution
+(the source enters through q_ext with a tiny kappa, so the geometry stays the static well), static and oscillating,
+inside and outside the load.
