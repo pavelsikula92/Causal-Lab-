@@ -154,3 +154,25 @@ Reading:
   and about 3 (packet).
 - Not shown: whether it goes to 1. Expectation, unverified: the cone error of a link grows with its length, about
   tau_cut ~ rho^-1/3.
+
+## 1 Jan 2027: rho 60, kernel only (3 sprinklings)
+
+Output: diag/out/f57_diag/b3a_rho_scan_summary_20270101.txt.
+- Links: dt mean 1.86; parent-read 0.03; well links > 1: 0.25, > 1.05: 0.01.
+- Kernel well/cont at x -1.75 / -0.75 / +0.25: 1.47 / 1.31 / 1.16. Flat/cont 1.01-1.05.
+
+Excess over 1, rho 15 -> 30 -> 60:
+
+| x | excess | exponent (15-60) | exponent (30-60) |
+|---|---|---|---|
+| -1.75 | 2.43 -> 1.74 -> 0.47 | -1.2 | -1.9 |
+| -0.75 | 0.97 -> 0.59 -> 0.31 | -0.8 | -0.9 |
+| +0.25 | 0.38 -> 0.24 -> 0.16 | -0.6 | -0.6 |
+
+Reading:
+- B3a converges to the continuum Green transport in the well. The parent fallback almost vanishes at rho 60; the
+  remaining error is that of the binned midpoint cone of long links.
+- Convergence is slow. By these power laws, 5 % needs rho about 400-550.
+- The packet (recursive field) was measured only up to rho 30 (median 4.8x near the load, against the continuum 1.46).
+- Per the author's rule the amplification converges, so the cone-construction test is not forced by
+  non-convergence. It would be a question of accuracy at practical densities. Author's decision.
