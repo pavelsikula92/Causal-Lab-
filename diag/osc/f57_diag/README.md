@@ -176,3 +176,27 @@ Reading:
 - The packet (recursive field) was measured only up to rho 30 (median 4.8x near the load, against the continuum 1.46).
 - Per the author's rule the amplification converges, so the cone-construction test is not forced by
   non-convergence. It would be a question of accuracy at practical densities. Author's decision.
+
+## 1 Jan 2027: cone-construction test, variant S (geo 11), the author's option 2; B3a (geo 3) is the control
+
+f55_growth gained _links (the link search, factored out).
+- geo 3 is bit-identical to before: checked on geo 3 / 1 / 7, own 0 / 1.
+- Variant S on a flat order equals B3a: checked.
+- Variant S: after the B3a links, Lbar = the mean L of v's provisional parents; the cone of (u, v) is redone with
+  Pi^2 = exp(L(u) + Lbar), and between realised events with exp(L(k) + L(m)); two passes, no bins.
+
+rho 8, 2 sprinklings, kernel only (b3a_rho_scan --geo 11), against B3a:
+
+| | well links > 1 / > 1.05 | kernel well/cont, x -1.75 / -0.75 / +0.25 |
+|---|---|---|
+| variant S | 0.40 / 0.11 | 4.96 / 2.25 / 1.53 |
+| B3a | 0.30 / 0.09 | 4.17 / 2.25 / 1.51 |
+
+Flat/cont 1.03-1.07.
+
+Reading: **variant S does not help; it is slightly worse.**
+- The parents of v are spread over its whole past shell (the links are long), so their mean L is an average over a
+  wide region, not the potential at v.
+- The exact-endpoint diagnostic (geo 7, L_extra at both ends) did help (1.33 / 0.90 at x -0.75 / +0.25), so a better
+  estimate of the potential at v is needed.
+- Even exact ends leave the error of long links that cross the well: the ends do not know the middle.
